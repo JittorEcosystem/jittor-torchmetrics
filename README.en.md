@@ -1,32 +1,47 @@
 # Jittor TorchMetrics
 
-[中文](README.md) · [English](README.en.md)
+[中文](README.md) · [Documentation](docs/index.en.md)
 
-Use pinned **TorchMetrics** APIs with **Jittor + jittor-compat**. This repository owns library-specific integration, official test inputs, validation records and common workload benchmarks.
+Integrate a pinned **TorchMetrics** release with **Jittor + jittor-compat**. After installing and activating the Jittor frontend, retain the official `torchmetrics / torchmetrics.functional` APIs within the documented support scope.
 
-| Component | Version |
+## Versions and status
+
+| Component | Compatible version |
 |---|---|
-| torchmetrics | 1.7.4 |
+| TorchMetrics | 1.7.4 |
 | Jittor / jittor-compat | 2.0.2 |
-| jittor-torchmetrics | 2.0.0.dev1 |
+| Adapter | 2.0.0.dev1 (development release) |
 
-Host/tool contracts are checked. Official tests and benchmarks have executable entry points, but there are no accepted candidate device runs or performance numbers yet. Consult [support](docs/support.en.md) before using a feature.
+**45 host contract and tool tests pass**. No official candidate runtime tests, numerical device acceptance or performance results have been recorded. The [feature and hardware support matrix](docs/support.en.md) separates the official capability inventory from local contracts; discovery does not establish support.
 
-- [Installation](docs/quickstart.en.md)
-- [Support](docs/support.en.md)
-- [Tests](docs/testing.en.md)
-- [Benchmarks](docs/benchmarks.en.md)
-- [Official tutorials](docs/upstream-guide.en.md)
-- [Maintenance](docs/development.en.md)
+## Getting started
+
+1. Follow [installation and usage](docs/quickstart.en.md) to install pinned dependencies and activate the Jittor frontend. Framework dependencies install automatically; no manual patches are required.
+2. Use the [pinned official tutorials](docs/upstream-guide.en.md) and the local example, retaining the official APIs.
+3. After checking the support scope, measure common tasks with the [benchmark guide](docs/benchmarks.en.md).
+
+## Documentation
+
+| Task | Guide |
+|---|---|
+| Install and try the integration | [Installation and usage](docs/quickstart.en.md) |
+| Check a feature or chip | [Feature and hardware support](docs/support.en.md) |
+| Run tests and inspect current acceptance | [Testing](docs/testing.en.md) |
+| Compare latency and throughput | [Benchmarks](docs/benchmarks.en.md) |
+| Maintain this integration or start another | [Development](docs/development.en.md) |
+
+## Repository layout
 
 ```text
-jittor_torchmetrics/  Integration runtime
-tests/                Host and runtime regressions
-upstream/             Official files, source lock and discovery
-support/              Scope, evidence and scenario template
-examples/             Official API examples
-tools/                Tests, benchmarks and consistency checks
-docs/                 Usage and maintenance
+jittor_torchmetrics/  TorchMetrics-specific integration
+upstream/             Pinned official tests, documentation and source checks
+tests/                Integration-owned tests
+examples/             Minimal official API examples
+support/              Support claims, current evidence and scenario template
+tools/                Test, benchmark and maintenance tools
+docs/                 User and maintainer documentation
 ```
 
-The [support matrix](docs/support.en.md) starts with the complete discovered official capability groups and expandable source-backed entries; local adapter/tool scenarios are a separate appendix. Discovery is not acceptance.
+Maintain one repository per downstream project. General computation belongs in Jittor; public Torch semantics belong in compat. Other adapters can reuse this layout and maintenance approach, but must establish their own support claims through testing.
+
+[License](LICENSE.txt) · [Official TorchMetrics](https://github.com/Lightning-AI/torchmetrics)

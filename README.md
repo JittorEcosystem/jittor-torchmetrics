@@ -1,32 +1,47 @@
 # Jittor TorchMetrics
 
-[中文](README.md) · [English](README.en.md)
+[English](README.en.md) · [使用文档](docs/index.md)
 
-通过 **Jittor + jittor-compat** 使用固定版本的 **TorchMetrics** 官方 API。本仓维护库专属集成、官方测试输入、验收记录与常用任务测速。
+为固定版本的 **TorchMetrics** 提供 **Jittor + jittor-compat** 集成。安装并启用 Jittor 前端后，在已注明的支持范围内继续使用官方 `torchmetrics / torchmetrics.functional` API。
 
-| 组件 | 版本 |
+## 版本与状态
+
+| 组件 | 配套版本 |
 |---|---|
-| torchmetrics | 1.7.4 |
+| TorchMetrics | 1.7.4 |
 | Jittor / jittor-compat | 2.0.2 |
-| jittor-torchmetrics | 2.0.0.dev1 |
+| 本 adapter | 2.0.0.dev1 （开发版） |
 
-已检查 host/工具契约。官方测试与测速均有执行入口，但当前没有已验收的候选端设备运行或性能数字；使用功能前请查看[支持表](docs/support.md)。
+已通过 **45 项 host 契约与工具测试**。当前尚无已记录的官方候选端运行测试、设备数值验收或性能结果。[功能与芯片支持](docs/support.md) 区分官方能力目录与本仓契约；发现功能不等于支持通过。
 
-- [安装](docs/quickstart.md)
-- [支持范围](docs/support.md)
-- [测试](docs/testing.md)
-- [测速](docs/benchmarks.md)
-- [官方教程](docs/upstream-guide.md)
-- [维护](docs/development.md)
+## 开始使用
+
+1. 按[安装与使用](docs/quickstart.md)安装配套依赖并启用 Jittor 前端。框架依赖自动安装，无需手动补丁。
+2. 参考[固定版本的官方教程](docs/upstream-guide.md)与本仓最小示例，保持官方 API。
+3. 确认功能边界后，按[测速指南](docs/benchmarks.md)测量常用任务。
+
+## 文档
+
+| 我要做什么 | 入口 |
+|---|---|
+| 安装并尝试运行 | [安装与使用](docs/quickstart.md) |
+| 查询某功能、某芯片是否支持 | [功能与芯片支持](docs/support.md) |
+| 运行测试、查看当前验收 | [测试与验证](docs/testing.md) |
+| 比较延迟与吞吐 | [测速](docs/benchmarks.md) |
+| 升级适配或创建其他库的 adapter | [开发与维护](docs/development.md) |
+
+## 仓库结构
 
 ```text
-jittor_torchmetrics/  运行集成
-tests/                host 与运行时回归
-upstream/             官方原件、来源锁与发现目录
-support/              范围、证据与场景模板
-examples/             官方 API 示例
-tools/                测试、测速与一致性检查
-docs/                 使用与维护
+jittor_torchmetrics/  TorchMetrics 专属适配代码
+upstream/             固定版本的官方测试、文档与来源校验
+tests/                adapter 自身测试
+examples/             最小官方 API 示例
+support/              支持声明、当前测试证据及场景模板
+tools/                测试、测速和维护工具
+docs/                 面向使用者与维护者的文档
 ```
 
-[支持表](docs/support.md) 先展示自动发现的官方能力分组及可展开的完整来源条目，本仓 adapter/工具场景另列附表。发现功能不等于验收通过。
+每个下游项目独立维护一个仓库；通用计算能力修回 Jittor，Torch 公共语义修回 compat。本仓的目录职责与维护方式可作为其他 adapter 的参考，支持声明必须由各项目自己的测试产生。
+
+[许可证](LICENSE.txt) · [官方 TorchMetrics](https://github.com/Lightning-AI/torchmetrics)
