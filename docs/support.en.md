@@ -2,13 +2,29 @@
 
 [中文](support.md) · [English](support.en.md)
 
-Version admission is a guard, not a full-library guarantee. The following host contracts are maintained; numerical/device acceptance is unverified for this standalone distribution.
+Hardware acceptance requires real execution. Host fixture contracts and discovered features do not grant numerical support.
 
-| Scenario | Admitted versions | Host contracts | CPU numerics | CUDA | ROCm | Ascend |
-|---|---|---|---|---|---|---|
-| Bounded bincount and concatenation | 1.7.4 | Tested | Unverified | Unverified | Unverified | Unverified |
-| Safe-divide helper and bound aliases | 1.7.4 | Tested | Unverified | Unverified | Unverified | Unverified |
+Current official candidate runs: 0
 
-Host contracts cover helper installation/rollback; actual metric results must be validated separately.
+| Scenario | CPU | CUDA | ROCm | Ascend |
+|---|---|---|---|---|
+| Classification accuracy | Unverified | Unverified | Unverified | Unverified |
+| Precision/recall/F1 | Unverified | Unverified | Unverified | Unverified |
+| Regression errors | Unverified | Unverified | Unverified | Unverified |
+| Streaming aggregation | Unverified | Unverified | Unverified | Unverified |
+| Distributed metrics | Unverified | Unverified | Unverified | Unverified |
+| Audio/image/text metrics | Unverified | Unverified | Unverified | Unverified |
 
-For each new claim, complete `support/case.template.json` with exact upstream commit, test nodes, model/precision, device hardware and raw result references. Never copy support across chips.
+## Host contracts
+
+35 passed; 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only.
+
+## Discovering feature breadth
+
+Pinned upstream discovery: documentation=179, test_module=153
+
+The [catalog](../upstream/catalog.json) is generated from original test paths, documentation and available static registry declarations. Entries overlap; they are neither collected pytest cases nor a support percentage. See [official tests](testing.en.md) for runnable selections.
+
+CPU/CUDA execution tools are available; ROCm/Ascend execution is not implemented and remains unverified. Even CPU/CUDA availability is not evidence until a real run is recorded.
+
+Maintain scope/results under [support](../support/README.en.md), then regenerate this page. Benchmarks are separate from correctness claims.

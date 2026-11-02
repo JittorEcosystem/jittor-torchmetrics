@@ -1,0 +1,7 @@
+pytest==7.4.4
+parameterized==0.9.0
+numpy<3
+scipy
+scikit-learn<1.8
+cachier
+permetrics==2.0.0

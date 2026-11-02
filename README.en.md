@@ -2,21 +2,29 @@
 
 [中文](README.md) · [English](README.en.md)
 
-Version-pinned TorchMetrics integration for the Jittor frontend. Retain official `torchmetrics` APIs; registration uses the public `jittor.module_patches` plugin group.
+Use pinned **TorchMetrics** APIs with **Jittor + jittor-compat**. This repository owns library-specific integration, official test inputs, validation records and common workload benchmarks.
 
-Installable distribution: `jittor-torchmetrics`; Python package: `jittor_torchmetrics`; development version: `2.0.0.dev1`. Framework: Jittor/jittor-compat 2.0.2 at the commit pinned in `compatibility.json`.
+| Component | Version |
+|---|---|
+| torchmetrics | 1.7.4 |
+| Jittor / jittor-compat | 2.0.2 |
+| jittor-torchmetrics | 2.0.0.dev1 |
 
-Host tests cover version/source rejection, registration and lifecycle behavior. They do not establish full-library, model, hardware or performance support.
+Host/tool contracts are checked. Official tests and benchmarks have executable entry points, but there are no accepted candidate device runs or performance numbers yet. Consult [support](docs/support.en.md) before using a feature.
 
 - [Installation](docs/quickstart.en.md)
 - [Support](docs/support.en.md)
-- [Development and tests](docs/development.en.md)
+- [Tests](docs/testing.en.md)
+- [Benchmarks](docs/benchmarks.en.md)
 - [Official tutorials](docs/upstream-guide.en.md)
+- [Maintenance](docs/development.en.md)
 
 ```text
-jittor_torchmetrics/  Runtime integration
-tests/                 Contracts and fixtures
-docs/                  User and maintainer documentation
-support/               Scenario template
-tools/                 Host runner and packaging checks
+jittor_torchmetrics/  Integration runtime
+tests/                Host and runtime regressions
+upstream/             Official files, source lock and discovery
+support/              Scope, evidence and scenario template
+examples/             Official API examples
+tools/                Tests, benchmarks and consistency checks
+docs/                 Usage and maintenance
 ```

@@ -1,0 +1,2152 @@
+{
+  "schema_version": 1,
+  "upstream_commit": "986eb900b8bc660ff8174c95ec8f702e0e5cb6ca",
+  "interpretation": "Static discovery only. Modules/registries/docs overlap and are not executed pytest nodes or supported features.",
+  "entries": [
+    {
+      "id": "docs/source/_templates/autosummary/module.rst",
+      "kind": "documentation",
+      "source": "docs/source/_templates/autosummary/module.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/_templates/autosummary/module.rst"
+    },
+    {
+      "id": "docs/source/_templates/classtemplate.rst",
+      "kind": "documentation",
+      "source": "docs/source/_templates/classtemplate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/_templates/classtemplate.rst"
+    },
+    {
+      "id": "docs/source/aggregation/cat.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/cat.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/cat.rst"
+    },
+    {
+      "id": "docs/source/aggregation/max.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/max.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/max.rst"
+    },
+    {
+      "id": "docs/source/aggregation/mean.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/mean.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/mean.rst"
+    },
+    {
+      "id": "docs/source/aggregation/min.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/min.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/min.rst"
+    },
+    {
+      "id": "docs/source/aggregation/running_mean.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/running_mean.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/running_mean.rst"
+    },
+    {
+      "id": "docs/source/aggregation/running_sum.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/running_sum.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/running_sum.rst"
+    },
+    {
+      "id": "docs/source/aggregation/sum.rst",
+      "kind": "documentation",
+      "source": "docs/source/aggregation/sum.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/aggregation/sum.rst"
+    },
+    {
+      "id": "docs/source/all-metrics.rst",
+      "kind": "documentation",
+      "source": "docs/source/all-metrics.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/all-metrics.rst"
+    },
+    {
+      "id": "docs/source/audio/complex_scale_invariant_signal_noise_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/complex_scale_invariant_signal_noise_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/complex_scale_invariant_signal_noise_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/deep_noise_suppression_mean_opinion_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/deep_noise_suppression_mean_opinion_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/deep_noise_suppression_mean_opinion_score.rst"
+    },
+    {
+      "id": "docs/source/audio/non_intrusive_speech_quality_assessment.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/non_intrusive_speech_quality_assessment.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/non_intrusive_speech_quality_assessment.rst"
+    },
+    {
+      "id": "docs/source/audio/perceptual_evaluation_speech_quality.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/perceptual_evaluation_speech_quality.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/perceptual_evaluation_speech_quality.rst"
+    },
+    {
+      "id": "docs/source/audio/permutation_invariant_training.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/permutation_invariant_training.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/permutation_invariant_training.rst"
+    },
+    {
+      "id": "docs/source/audio/scale_invariant_signal_distortion_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/scale_invariant_signal_distortion_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/scale_invariant_signal_distortion_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/scale_invariant_signal_noise_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/scale_invariant_signal_noise_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/scale_invariant_signal_noise_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/short_time_objective_intelligibility.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/short_time_objective_intelligibility.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/short_time_objective_intelligibility.rst"
+    },
+    {
+      "id": "docs/source/audio/signal_distortion_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/signal_distortion_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/signal_distortion_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/signal_noise_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/signal_noise_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/signal_noise_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/source_aggregated_signal_distortion_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/source_aggregated_signal_distortion_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/source_aggregated_signal_distortion_ratio.rst"
+    },
+    {
+      "id": "docs/source/audio/speech_reverberation_modulation_energy_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/audio/speech_reverberation_modulation_energy_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/audio/speech_reverberation_modulation_energy_ratio.rst"
+    },
+    {
+      "id": "docs/source/classification/accuracy.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/accuracy.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/accuracy.rst"
+    },
+    {
+      "id": "docs/source/classification/auroc.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/auroc.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/auroc.rst"
+    },
+    {
+      "id": "docs/source/classification/average_precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/average_precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/average_precision.rst"
+    },
+    {
+      "id": "docs/source/classification/calibration_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/calibration_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/calibration_error.rst"
+    },
+    {
+      "id": "docs/source/classification/cohen_kappa.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/cohen_kappa.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/cohen_kappa.rst"
+    },
+    {
+      "id": "docs/source/classification/confusion_matrix.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/confusion_matrix.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/confusion_matrix.rst"
+    },
+    {
+      "id": "docs/source/classification/coverage_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/coverage_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/coverage_error.rst"
+    },
+    {
+      "id": "docs/source/classification/eer.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/eer.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/eer.rst"
+    },
+    {
+      "id": "docs/source/classification/exact_match.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/exact_match.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/exact_match.rst"
+    },
+    {
+      "id": "docs/source/classification/f1_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/f1_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/f1_score.rst"
+    },
+    {
+      "id": "docs/source/classification/fbeta_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/fbeta_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/fbeta_score.rst"
+    },
+    {
+      "id": "docs/source/classification/group_fairness.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/group_fairness.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/group_fairness.rst"
+    },
+    {
+      "id": "docs/source/classification/hamming_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/hamming_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/hamming_distance.rst"
+    },
+    {
+      "id": "docs/source/classification/hinge_loss.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/hinge_loss.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/hinge_loss.rst"
+    },
+    {
+      "id": "docs/source/classification/jaccard_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/jaccard_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/jaccard_index.rst"
+    },
+    {
+      "id": "docs/source/classification/label_ranking_average_precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/label_ranking_average_precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/label_ranking_average_precision.rst"
+    },
+    {
+      "id": "docs/source/classification/label_ranking_loss.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/label_ranking_loss.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/label_ranking_loss.rst"
+    },
+    {
+      "id": "docs/source/classification/logauc.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/logauc.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/logauc.rst"
+    },
+    {
+      "id": "docs/source/classification/matthews_corr_coef.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/matthews_corr_coef.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/matthews_corr_coef.rst"
+    },
+    {
+      "id": "docs/source/classification/negative_predictive_value.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/negative_predictive_value.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/negative_predictive_value.rst"
+    },
+    {
+      "id": "docs/source/classification/precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/precision.rst"
+    },
+    {
+      "id": "docs/source/classification/precision_at_fixed_recall.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/precision_at_fixed_recall.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/precision_at_fixed_recall.rst"
+    },
+    {
+      "id": "docs/source/classification/precision_recall_curve.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/precision_recall_curve.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/precision_recall_curve.rst"
+    },
+    {
+      "id": "docs/source/classification/recall.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/recall.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/recall.rst"
+    },
+    {
+      "id": "docs/source/classification/recall_at_fixed_precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/recall_at_fixed_precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/recall_at_fixed_precision.rst"
+    },
+    {
+      "id": "docs/source/classification/roc.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/roc.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/roc.rst"
+    },
+    {
+      "id": "docs/source/classification/sensitivity_at_specificity.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/sensitivity_at_specificity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/sensitivity_at_specificity.rst"
+    },
+    {
+      "id": "docs/source/classification/specificity.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/specificity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/specificity.rst"
+    },
+    {
+      "id": "docs/source/classification/specificity_at_sensitivity.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/specificity_at_sensitivity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/specificity_at_sensitivity.rst"
+    },
+    {
+      "id": "docs/source/classification/stat_scores.rst",
+      "kind": "documentation",
+      "source": "docs/source/classification/stat_scores.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/stat_scores.rst"
+    },
+    {
+      "id": "docs/source/clustering/adjusted_mutual_info_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/adjusted_mutual_info_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/adjusted_mutual_info_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/adjusted_rand_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/adjusted_rand_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/adjusted_rand_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/calinski_harabasz_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/calinski_harabasz_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/calinski_harabasz_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/cluster_accuracy.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/cluster_accuracy.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/cluster_accuracy.rst"
+    },
+    {
+      "id": "docs/source/clustering/completeness_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/completeness_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/completeness_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/davies_bouldin_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/davies_bouldin_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/davies_bouldin_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/dunn_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/dunn_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/dunn_index.rst"
+    },
+    {
+      "id": "docs/source/clustering/fowlkes_mallows_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/fowlkes_mallows_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/fowlkes_mallows_index.rst"
+    },
+    {
+      "id": "docs/source/clustering/homogeneity_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/homogeneity_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/homogeneity_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/mutual_info_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/mutual_info_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/mutual_info_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/normalized_mutual_info_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/normalized_mutual_info_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/normalized_mutual_info_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/rand_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/rand_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/rand_score.rst"
+    },
+    {
+      "id": "docs/source/clustering/v_measure_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/clustering/v_measure_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/clustering/v_measure_score.rst"
+    },
+    {
+      "id": "docs/source/detection/complete_intersection_over_union.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/complete_intersection_over_union.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/complete_intersection_over_union.rst"
+    },
+    {
+      "id": "docs/source/detection/distance_intersection_over_union.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/distance_intersection_over_union.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/distance_intersection_over_union.rst"
+    },
+    {
+      "id": "docs/source/detection/generalized_intersection_over_union.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/generalized_intersection_over_union.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/generalized_intersection_over_union.rst"
+    },
+    {
+      "id": "docs/source/detection/intersection_over_union.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/intersection_over_union.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/intersection_over_union.rst"
+    },
+    {
+      "id": "docs/source/detection/mean_average_precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/mean_average_precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/mean_average_precision.rst"
+    },
+    {
+      "id": "docs/source/detection/modified_panoptic_quality.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/modified_panoptic_quality.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/modified_panoptic_quality.rst"
+    },
+    {
+      "id": "docs/source/detection/panoptic_quality.rst",
+      "kind": "documentation",
+      "source": "docs/source/detection/panoptic_quality.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/detection/panoptic_quality.rst"
+    },
+    {
+      "id": "docs/source/governance.rst",
+      "kind": "documentation",
+      "source": "docs/source/governance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/governance.rst"
+    },
+    {
+      "id": "docs/source/image/arniqa.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/arniqa.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/arniqa.rst"
+    },
+    {
+      "id": "docs/source/image/dists.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/dists.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/dists.rst"
+    },
+    {
+      "id": "docs/source/image/error_relative_global_dimensionless_synthesis.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/error_relative_global_dimensionless_synthesis.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/error_relative_global_dimensionless_synthesis.rst"
+    },
+    {
+      "id": "docs/source/image/frechet_inception_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/frechet_inception_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/frechet_inception_distance.rst"
+    },
+    {
+      "id": "docs/source/image/image_gradients.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/image_gradients.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/image_gradients.rst"
+    },
+    {
+      "id": "docs/source/image/inception_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/inception_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/inception_score.rst"
+    },
+    {
+      "id": "docs/source/image/kernel_inception_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/kernel_inception_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/kernel_inception_distance.rst"
+    },
+    {
+      "id": "docs/source/image/learned_perceptual_image_patch_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/learned_perceptual_image_patch_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/learned_perceptual_image_patch_similarity.rst"
+    },
+    {
+      "id": "docs/source/image/mifid.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/mifid.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/mifid.rst"
+    },
+    {
+      "id": "docs/source/image/multi_scale_structural_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/multi_scale_structural_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/multi_scale_structural_similarity.rst"
+    },
+    {
+      "id": "docs/source/image/peak_signal_noise_ratio.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/peak_signal_noise_ratio.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/peak_signal_noise_ratio.rst"
+    },
+    {
+      "id": "docs/source/image/peak_signal_to_noise_with_block.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/peak_signal_to_noise_with_block.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/peak_signal_to_noise_with_block.rst"
+    },
+    {
+      "id": "docs/source/image/perceptual_path_length.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/perceptual_path_length.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/perceptual_path_length.rst"
+    },
+    {
+      "id": "docs/source/image/quality_with_no_reference.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/quality_with_no_reference.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/quality_with_no_reference.rst"
+    },
+    {
+      "id": "docs/source/image/relative_average_spectral_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/relative_average_spectral_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/relative_average_spectral_error.rst"
+    },
+    {
+      "id": "docs/source/image/root_mean_squared_error_using_sliding_window.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/root_mean_squared_error_using_sliding_window.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/root_mean_squared_error_using_sliding_window.rst"
+    },
+    {
+      "id": "docs/source/image/spatial_correlation_coefficient.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/spatial_correlation_coefficient.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/spatial_correlation_coefficient.rst"
+    },
+    {
+      "id": "docs/source/image/spatial_distortion_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/spatial_distortion_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/spatial_distortion_index.rst"
+    },
+    {
+      "id": "docs/source/image/spectral_angle_mapper.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/spectral_angle_mapper.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/spectral_angle_mapper.rst"
+    },
+    {
+      "id": "docs/source/image/spectral_distortion_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/spectral_distortion_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/spectral_distortion_index.rst"
+    },
+    {
+      "id": "docs/source/image/structural_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/structural_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/structural_similarity.rst"
+    },
+    {
+      "id": "docs/source/image/total_variation.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/total_variation.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/total_variation.rst"
+    },
+    {
+      "id": "docs/source/image/universal_image_quality_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/universal_image_quality_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/universal_image_quality_index.rst"
+    },
+    {
+      "id": "docs/source/image/visual_information_fidelity.rst",
+      "kind": "documentation",
+      "source": "docs/source/image/visual_information_fidelity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/image/visual_information_fidelity.rst"
+    },
+    {
+      "id": "docs/source/index.rst",
+      "kind": "documentation",
+      "source": "docs/source/index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/index.rst"
+    },
+    {
+      "id": "docs/source/links.rst",
+      "kind": "documentation",
+      "source": "docs/source/links.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/links.rst"
+    },
+    {
+      "id": "docs/source/multimodal/clip_iqa.rst",
+      "kind": "documentation",
+      "source": "docs/source/multimodal/clip_iqa.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/multimodal/clip_iqa.rst"
+    },
+    {
+      "id": "docs/source/multimodal/clip_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/multimodal/clip_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/multimodal/clip_score.rst"
+    },
+    {
+      "id": "docs/source/nominal/cramers_v.rst",
+      "kind": "documentation",
+      "source": "docs/source/nominal/cramers_v.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/nominal/cramers_v.rst"
+    },
+    {
+      "id": "docs/source/nominal/fleiss_kappa.rst",
+      "kind": "documentation",
+      "source": "docs/source/nominal/fleiss_kappa.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/nominal/fleiss_kappa.rst"
+    },
+    {
+      "id": "docs/source/nominal/pearsons_contingency_coefficient.rst",
+      "kind": "documentation",
+      "source": "docs/source/nominal/pearsons_contingency_coefficient.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/nominal/pearsons_contingency_coefficient.rst"
+    },
+    {
+      "id": "docs/source/nominal/theils_u.rst",
+      "kind": "documentation",
+      "source": "docs/source/nominal/theils_u.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/nominal/theils_u.rst"
+    },
+    {
+      "id": "docs/source/nominal/tschuprows_t.rst",
+      "kind": "documentation",
+      "source": "docs/source/nominal/tschuprows_t.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/nominal/tschuprows_t.rst"
+    },
+    {
+      "id": "docs/source/pages/implement.rst",
+      "kind": "documentation",
+      "source": "docs/source/pages/implement.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pages/implement.rst"
+    },
+    {
+      "id": "docs/source/pages/lightning.rst",
+      "kind": "documentation",
+      "source": "docs/source/pages/lightning.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pages/lightning.rst"
+    },
+    {
+      "id": "docs/source/pages/overview.rst",
+      "kind": "documentation",
+      "source": "docs/source/pages/overview.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pages/overview.rst"
+    },
+    {
+      "id": "docs/source/pages/plotting.rst",
+      "kind": "documentation",
+      "source": "docs/source/pages/plotting.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pages/plotting.rst"
+    },
+    {
+      "id": "docs/source/pages/quickstart.rst",
+      "kind": "documentation",
+      "source": "docs/source/pages/quickstart.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pages/quickstart.rst"
+    },
+    {
+      "id": "docs/source/pairwise/cosine_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/pairwise/cosine_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pairwise/cosine_similarity.rst"
+    },
+    {
+      "id": "docs/source/pairwise/euclidean_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/pairwise/euclidean_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pairwise/euclidean_distance.rst"
+    },
+    {
+      "id": "docs/source/pairwise/linear_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/pairwise/linear_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pairwise/linear_similarity.rst"
+    },
+    {
+      "id": "docs/source/pairwise/manhattan_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/pairwise/manhattan_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pairwise/manhattan_distance.rst"
+    },
+    {
+      "id": "docs/source/pairwise/minkowski_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/pairwise/minkowski_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/pairwise/minkowski_distance.rst"
+    },
+    {
+      "id": "docs/source/references/metric.rst",
+      "kind": "documentation",
+      "source": "docs/source/references/metric.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/references/metric.rst"
+    },
+    {
+      "id": "docs/source/references/utilities.rst",
+      "kind": "documentation",
+      "source": "docs/source/references/utilities.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/references/utilities.rst"
+    },
+    {
+      "id": "docs/source/regression/concordance_corr_coef.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/concordance_corr_coef.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/concordance_corr_coef.rst"
+    },
+    {
+      "id": "docs/source/regression/cosine_similarity.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/cosine_similarity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/cosine_similarity.rst"
+    },
+    {
+      "id": "docs/source/regression/critical_success_index.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/critical_success_index.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/critical_success_index.rst"
+    },
+    {
+      "id": "docs/source/regression/explained_variance.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/explained_variance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/explained_variance.rst"
+    },
+    {
+      "id": "docs/source/regression/js_divergence.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/js_divergence.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/js_divergence.rst"
+    },
+    {
+      "id": "docs/source/regression/kendall_rank_corr_coef.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/kendall_rank_corr_coef.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/kendall_rank_corr_coef.rst"
+    },
+    {
+      "id": "docs/source/regression/kl_divergence.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/kl_divergence.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/kl_divergence.rst"
+    },
+    {
+      "id": "docs/source/regression/log_cosh_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/log_cosh_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/log_cosh_error.rst"
+    },
+    {
+      "id": "docs/source/regression/mean_absolute_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/mean_absolute_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_absolute_error.rst"
+    },
+    {
+      "id": "docs/source/regression/mean_absolute_percentage_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/mean_absolute_percentage_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_absolute_percentage_error.rst"
+    },
+    {
+      "id": "docs/source/regression/mean_squared_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/mean_squared_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_squared_error.rst"
+    },
+    {
+      "id": "docs/source/regression/mean_squared_log_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/mean_squared_log_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_squared_log_error.rst"
+    },
+    {
+      "id": "docs/source/regression/minkowski_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/minkowski_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/minkowski_distance.rst"
+    },
+    {
+      "id": "docs/source/regression/normalized_root_mean_squared_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/normalized_root_mean_squared_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/normalized_root_mean_squared_error.rst"
+    },
+    {
+      "id": "docs/source/regression/pearson_corr_coef.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/pearson_corr_coef.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/pearson_corr_coef.rst"
+    },
+    {
+      "id": "docs/source/regression/r2_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/r2_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/r2_score.rst"
+    },
+    {
+      "id": "docs/source/regression/rse.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/rse.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/rse.rst"
+    },
+    {
+      "id": "docs/source/regression/spearman_corr_coef.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/spearman_corr_coef.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/spearman_corr_coef.rst"
+    },
+    {
+      "id": "docs/source/regression/symmetric_mean_absolute_percentage_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/symmetric_mean_absolute_percentage_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/symmetric_mean_absolute_percentage_error.rst"
+    },
+    {
+      "id": "docs/source/regression/tweedie_deviance_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/tweedie_deviance_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/tweedie_deviance_score.rst"
+    },
+    {
+      "id": "docs/source/regression/weighted_mean_absolute_percentage_error.rst",
+      "kind": "documentation",
+      "source": "docs/source/regression/weighted_mean_absolute_percentage_error.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/weighted_mean_absolute_percentage_error.rst"
+    },
+    {
+      "id": "docs/source/retrieval/auroc.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/auroc.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/auroc.rst"
+    },
+    {
+      "id": "docs/source/retrieval/fall_out.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/fall_out.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/fall_out.rst"
+    },
+    {
+      "id": "docs/source/retrieval/hit_rate.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/hit_rate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/hit_rate.rst"
+    },
+    {
+      "id": "docs/source/retrieval/map.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/map.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/map.rst"
+    },
+    {
+      "id": "docs/source/retrieval/mrr.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/mrr.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/mrr.rst"
+    },
+    {
+      "id": "docs/source/retrieval/normalized_dcg.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/normalized_dcg.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/normalized_dcg.rst"
+    },
+    {
+      "id": "docs/source/retrieval/precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/precision.rst"
+    },
+    {
+      "id": "docs/source/retrieval/precision_recall_curve.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/precision_recall_curve.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/precision_recall_curve.rst"
+    },
+    {
+      "id": "docs/source/retrieval/r_precision.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/r_precision.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/r_precision.rst"
+    },
+    {
+      "id": "docs/source/retrieval/recall.rst",
+      "kind": "documentation",
+      "source": "docs/source/retrieval/recall.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/retrieval/recall.rst"
+    },
+    {
+      "id": "docs/source/segmentation/dice.rst",
+      "kind": "documentation",
+      "source": "docs/source/segmentation/dice.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/segmentation/dice.rst"
+    },
+    {
+      "id": "docs/source/segmentation/generalized_dice.rst",
+      "kind": "documentation",
+      "source": "docs/source/segmentation/generalized_dice.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/segmentation/generalized_dice.rst"
+    },
+    {
+      "id": "docs/source/segmentation/hausdorff_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/segmentation/hausdorff_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/segmentation/hausdorff_distance.rst"
+    },
+    {
+      "id": "docs/source/segmentation/mean_iou.rst",
+      "kind": "documentation",
+      "source": "docs/source/segmentation/mean_iou.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/segmentation/mean_iou.rst"
+    },
+    {
+      "id": "docs/source/shape/procrustes.rst",
+      "kind": "documentation",
+      "source": "docs/source/shape/procrustes.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/shape/procrustes.rst"
+    },
+    {
+      "id": "docs/source/text/bert_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/bert_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/bert_score.rst"
+    },
+    {
+      "id": "docs/source/text/bleu_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/bleu_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/bleu_score.rst"
+    },
+    {
+      "id": "docs/source/text/char_error_rate.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/char_error_rate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/char_error_rate.rst"
+    },
+    {
+      "id": "docs/source/text/chrf_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/chrf_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/chrf_score.rst"
+    },
+    {
+      "id": "docs/source/text/edit.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/edit.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/edit.rst"
+    },
+    {
+      "id": "docs/source/text/extended_edit_distance.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/extended_edit_distance.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/extended_edit_distance.rst"
+    },
+    {
+      "id": "docs/source/text/infolm.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/infolm.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/infolm.rst"
+    },
+    {
+      "id": "docs/source/text/match_error_rate.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/match_error_rate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/match_error_rate.rst"
+    },
+    {
+      "id": "docs/source/text/perplexity.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/perplexity.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/perplexity.rst"
+    },
+    {
+      "id": "docs/source/text/rouge_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/rouge_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/rouge_score.rst"
+    },
+    {
+      "id": "docs/source/text/sacre_bleu_score.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/sacre_bleu_score.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/sacre_bleu_score.rst"
+    },
+    {
+      "id": "docs/source/text/squad.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/squad.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/squad.rst"
+    },
+    {
+      "id": "docs/source/text/translation_edit_rate.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/translation_edit_rate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/translation_edit_rate.rst"
+    },
+    {
+      "id": "docs/source/text/word_error_rate.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/word_error_rate.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/word_error_rate.rst"
+    },
+    {
+      "id": "docs/source/text/word_info_lost.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/word_info_lost.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/word_info_lost.rst"
+    },
+    {
+      "id": "docs/source/text/word_info_preserved.rst",
+      "kind": "documentation",
+      "source": "docs/source/text/word_info_preserved.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/text/word_info_preserved.rst"
+    },
+    {
+      "id": "docs/source/wrappers/bootstrapper.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/bootstrapper.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/bootstrapper.rst"
+    },
+    {
+      "id": "docs/source/wrappers/classwise_wrapper.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/classwise_wrapper.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/classwise_wrapper.rst"
+    },
+    {
+      "id": "docs/source/wrappers/feature_share.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/feature_share.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/feature_share.rst"
+    },
+    {
+      "id": "docs/source/wrappers/metric_tracker.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/metric_tracker.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/metric_tracker.rst"
+    },
+    {
+      "id": "docs/source/wrappers/min_max.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/min_max.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/min_max.rst"
+    },
+    {
+      "id": "docs/source/wrappers/multi_output_wrapper.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/multi_output_wrapper.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/multi_output_wrapper.rst"
+    },
+    {
+      "id": "docs/source/wrappers/multi_task_wrapper.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/multi_task_wrapper.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/multi_task_wrapper.rst"
+    },
+    {
+      "id": "docs/source/wrappers/running.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/running.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/running.rst"
+    },
+    {
+      "id": "docs/source/wrappers/transformations.rst",
+      "kind": "documentation",
+      "source": "docs/source/wrappers/transformations.rst",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/transformations.rst"
+    },
+    {
+      "id": "tests/integrations/test_lightning.py",
+      "kind": "test_module",
+      "source": "tests/integrations/test_lightning.py",
+      "category": "integrations",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/integrations/test_lightning.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_c_si_snr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_c_si_snr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_c_si_snr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_dnsmos.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_dnsmos.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_dnsmos.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_nisqa.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_nisqa.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_nisqa.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_pesq.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_pesq.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_pesq.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_pit.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_pit.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_pit.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_sa_sdr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_sa_sdr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_sa_sdr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_sdr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_sdr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_sdr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_si_sdr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_si_sdr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_si_sdr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_si_snr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_si_snr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_si_snr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_snr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_snr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_snr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_srmr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_srmr.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_srmr.py"
+    },
+    {
+      "id": "tests/unittests/audio/test_stoi.py",
+      "kind": "test_module",
+      "source": "tests/unittests/audio/test_stoi.py",
+      "category": "unittests/audio",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/audio/test_stoi.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_aggregation.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_aggregation.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_aggregation.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_collections.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_collections.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_collections.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_composition.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_composition.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_composition.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_ddp.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_ddp.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_ddp.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_hashing.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_hashing.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_hashing.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_metric.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_metric.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_metric.py"
+    },
+    {
+      "id": "tests/unittests/bases/test_saving_loading.py",
+      "kind": "test_module",
+      "source": "tests/unittests/bases/test_saving_loading.py",
+      "category": "unittests/bases",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/bases/test_saving_loading.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_accuracy.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_accuracy.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_accuracy.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_auc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_auc.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_auc.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_auroc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_auroc.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_auroc.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_average_precision.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_average_precision.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_average_precision.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_calibration_error.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_calibration_error.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_calibration_error.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_cohen_kappa.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_cohen_kappa.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_cohen_kappa.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_confusion_matrix.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_confusion_matrix.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_confusion_matrix.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_eer.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_eer.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_eer.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_exact_match.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_exact_match.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_exact_match.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_f_beta.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_f_beta.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_f_beta.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_group_fairness.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_group_fairness.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_group_fairness.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_hamming_distance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_hamming_distance.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_hamming_distance.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_hinge.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_hinge.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_hinge.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_jaccard.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_jaccard.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_jaccard.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_logauc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_logauc.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_logauc.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_matthews_corrcoef.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_matthews_corrcoef.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_matthews_corrcoef.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_negative_predictive_value.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_negative_predictive_value.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_negative_predictive_value.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_precision_fixed_recall.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_precision_fixed_recall.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_precision_fixed_recall.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_precision_recall.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_precision_recall.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_precision_recall.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_precision_recall_curve.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_precision_recall_curve.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_precision_recall_curve.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_ranking.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_ranking.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_ranking.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_recall_fixed_precision.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_recall_fixed_precision.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_recall_fixed_precision.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_roc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_roc.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_roc.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_sensitivity_specificity.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_sensitivity_specificity.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_sensitivity_specificity.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_specificity.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_specificity.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_specificity.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_specificity_sensitivity.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_specificity_sensitivity.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_specificity_sensitivity.py"
+    },
+    {
+      "id": "tests/unittests/classification/test_stat_scores.py",
+      "kind": "test_module",
+      "source": "tests/unittests/classification/test_stat_scores.py",
+      "category": "unittests/classification",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/classification/test_stat_scores.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_adjusted_mutual_info_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_adjusted_mutual_info_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_adjusted_mutual_info_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_adjusted_rand_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_adjusted_rand_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_adjusted_rand_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_calinski_harabasz_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_calinski_harabasz_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_calinski_harabasz_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_cluster_accuracy.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_cluster_accuracy.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_cluster_accuracy.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_davies_bouldin_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_davies_bouldin_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_davies_bouldin_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_dunn_index.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_dunn_index.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_dunn_index.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_fowlkes_mallows_index.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_fowlkes_mallows_index.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_fowlkes_mallows_index.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_homogeneity_completeness_v_measure.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_homogeneity_completeness_v_measure.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_homogeneity_completeness_v_measure.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_mutual_info_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_mutual_info_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_mutual_info_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_normalized_mutual_info_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_normalized_mutual_info_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_normalized_mutual_info_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_rand_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_rand_score.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_rand_score.py"
+    },
+    {
+      "id": "tests/unittests/clustering/test_utils.py",
+      "kind": "test_module",
+      "source": "tests/unittests/clustering/test_utils.py",
+      "category": "unittests/clustering",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/clustering/test_utils.py"
+    },
+    {
+      "id": "tests/unittests/detection/test_intersection.py",
+      "kind": "test_module",
+      "source": "tests/unittests/detection/test_intersection.py",
+      "category": "unittests/detection",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/detection/test_intersection.py"
+    },
+    {
+      "id": "tests/unittests/detection/test_map.py",
+      "kind": "test_module",
+      "source": "tests/unittests/detection/test_map.py",
+      "category": "unittests/detection",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/detection/test_map.py"
+    },
+    {
+      "id": "tests/unittests/detection/test_modified_panoptic_quality.py",
+      "kind": "test_module",
+      "source": "tests/unittests/detection/test_modified_panoptic_quality.py",
+      "category": "unittests/detection",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/detection/test_modified_panoptic_quality.py"
+    },
+    {
+      "id": "tests/unittests/detection/test_panoptic_quality.py",
+      "kind": "test_module",
+      "source": "tests/unittests/detection/test_panoptic_quality.py",
+      "category": "unittests/detection",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/detection/test_panoptic_quality.py"
+    },
+    {
+      "id": "tests/unittests/image/test_arniqa.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_arniqa.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_arniqa.py"
+    },
+    {
+      "id": "tests/unittests/image/test_csi.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_csi.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_csi.py"
+    },
+    {
+      "id": "tests/unittests/image/test_d_lambda.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_d_lambda.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_d_lambda.py"
+    },
+    {
+      "id": "tests/unittests/image/test_d_s.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_d_s.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_d_s.py"
+    },
+    {
+      "id": "tests/unittests/image/test_dists.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_dists.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_dists.py"
+    },
+    {
+      "id": "tests/unittests/image/test_ergas.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_ergas.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_ergas.py"
+    },
+    {
+      "id": "tests/unittests/image/test_fid.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_fid.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_fid.py"
+    },
+    {
+      "id": "tests/unittests/image/test_image_gradients.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_image_gradients.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_image_gradients.py"
+    },
+    {
+      "id": "tests/unittests/image/test_inception.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_inception.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_inception.py"
+    },
+    {
+      "id": "tests/unittests/image/test_kid.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_kid.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_kid.py"
+    },
+    {
+      "id": "tests/unittests/image/test_lpips.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_lpips.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_lpips.py"
+    },
+    {
+      "id": "tests/unittests/image/test_mifid.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_mifid.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_mifid.py"
+    },
+    {
+      "id": "tests/unittests/image/test_ms_ssim.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_ms_ssim.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_ms_ssim.py"
+    },
+    {
+      "id": "tests/unittests/image/test_perceptual_path_length.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_perceptual_path_length.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_perceptual_path_length.py"
+    },
+    {
+      "id": "tests/unittests/image/test_psnr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_psnr.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_psnr.py"
+    },
+    {
+      "id": "tests/unittests/image/test_psnrb.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_psnrb.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_psnrb.py"
+    },
+    {
+      "id": "tests/unittests/image/test_qnr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_qnr.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_qnr.py"
+    },
+    {
+      "id": "tests/unittests/image/test_rase.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_rase.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_rase.py"
+    },
+    {
+      "id": "tests/unittests/image/test_rmse_sw.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_rmse_sw.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_rmse_sw.py"
+    },
+    {
+      "id": "tests/unittests/image/test_sam.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_sam.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_sam.py"
+    },
+    {
+      "id": "tests/unittests/image/test_scc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_scc.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_scc.py"
+    },
+    {
+      "id": "tests/unittests/image/test_ssim.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_ssim.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_ssim.py"
+    },
+    {
+      "id": "tests/unittests/image/test_tv.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_tv.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_tv.py"
+    },
+    {
+      "id": "tests/unittests/image/test_uqi.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_uqi.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_uqi.py"
+    },
+    {
+      "id": "tests/unittests/image/test_vif.py",
+      "kind": "test_module",
+      "source": "tests/unittests/image/test_vif.py",
+      "category": "unittests/image",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/image/test_vif.py"
+    },
+    {
+      "id": "tests/unittests/multimodal/test_clip_iqa.py",
+      "kind": "test_module",
+      "source": "tests/unittests/multimodal/test_clip_iqa.py",
+      "category": "unittests/multimodal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/multimodal/test_clip_iqa.py"
+    },
+    {
+      "id": "tests/unittests/multimodal/test_clip_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/multimodal/test_clip_score.py",
+      "category": "unittests/multimodal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/multimodal/test_clip_score.py"
+    },
+    {
+      "id": "tests/unittests/nominal/test_cramers.py",
+      "kind": "test_module",
+      "source": "tests/unittests/nominal/test_cramers.py",
+      "category": "unittests/nominal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/nominal/test_cramers.py"
+    },
+    {
+      "id": "tests/unittests/nominal/test_fleiss_kappa.py",
+      "kind": "test_module",
+      "source": "tests/unittests/nominal/test_fleiss_kappa.py",
+      "category": "unittests/nominal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/nominal/test_fleiss_kappa.py"
+    },
+    {
+      "id": "tests/unittests/nominal/test_pearson.py",
+      "kind": "test_module",
+      "source": "tests/unittests/nominal/test_pearson.py",
+      "category": "unittests/nominal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/nominal/test_pearson.py"
+    },
+    {
+      "id": "tests/unittests/nominal/test_theils_u.py",
+      "kind": "test_module",
+      "source": "tests/unittests/nominal/test_theils_u.py",
+      "category": "unittests/nominal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/nominal/test_theils_u.py"
+    },
+    {
+      "id": "tests/unittests/nominal/test_tschuprows.py",
+      "kind": "test_module",
+      "source": "tests/unittests/nominal/test_tschuprows.py",
+      "category": "unittests/nominal",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/nominal/test_tschuprows.py"
+    },
+    {
+      "id": "tests/unittests/pairwise/test_pairwise_distance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/pairwise/test_pairwise_distance.py",
+      "category": "unittests/pairwise",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/pairwise/test_pairwise_distance.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_concordance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_concordance.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_concordance.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_cosine_similarity.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_cosine_similarity.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_cosine_similarity.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_explained_variance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_explained_variance.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_explained_variance.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_js_divergence.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_js_divergence.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_js_divergence.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_kendall.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_kendall.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_kendall.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_kl_divergence.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_kl_divergence.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_kl_divergence.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_log_cosh_error.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_log_cosh_error.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_log_cosh_error.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_mean_error.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_mean_error.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_mean_error.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_minkowski_distance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_minkowski_distance.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_minkowski_distance.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_pearson.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_pearson.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_pearson.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_r2.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_r2.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_r2.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_rse.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_rse.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_rse.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_spearman.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_spearman.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_spearman.py"
+    },
+    {
+      "id": "tests/unittests/regression/test_tweedie_deviance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/regression/test_tweedie_deviance.py",
+      "category": "unittests/regression",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/regression/test_tweedie_deviance.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_auroc.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_auroc.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_auroc.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_fallout.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_fallout.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_fallout.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_hit_rate.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_hit_rate.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_hit_rate.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_map.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_map.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_map.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_mrr.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_mrr.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_mrr.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_ndcg.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_ndcg.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_ndcg.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_precision.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_precision.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_precision.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_precision_recall_curve.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_precision_recall_curve.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_precision_recall_curve.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_r_precision.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_r_precision.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_r_precision.py"
+    },
+    {
+      "id": "tests/unittests/retrieval/test_recall.py",
+      "kind": "test_module",
+      "source": "tests/unittests/retrieval/test_recall.py",
+      "category": "unittests/retrieval",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/retrieval/test_recall.py"
+    },
+    {
+      "id": "tests/unittests/segmentation/test_dice.py",
+      "kind": "test_module",
+      "source": "tests/unittests/segmentation/test_dice.py",
+      "category": "unittests/segmentation",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/segmentation/test_dice.py"
+    },
+    {
+      "id": "tests/unittests/segmentation/test_generalized_dice_score.py",
+      "kind": "test_module",
+      "source": "tests/unittests/segmentation/test_generalized_dice_score.py",
+      "category": "unittests/segmentation",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/segmentation/test_generalized_dice_score.py"
+    },
+    {
+      "id": "tests/unittests/segmentation/test_hausdorff_distance.py",
+      "kind": "test_module",
+      "source": "tests/unittests/segmentation/test_hausdorff_distance.py",
+      "category": "unittests/segmentation",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/segmentation/test_hausdorff_distance.py"
+    },
+    {
+      "id": "tests/unittests/segmentation/test_mean_iou.py",
+      "kind": "test_module",
+      "source": "tests/unittests/segmentation/test_mean_iou.py",
+      "category": "unittests/segmentation",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/segmentation/test_mean_iou.py"
+    },
+    {
+      "id": "tests/unittests/segmentation/test_utils.py",
+      "kind": "test_module",
+      "source": "tests/unittests/segmentation/test_utils.py",
+      "category": "unittests/segmentation",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/segmentation/test_utils.py"
+    },
+    {
+      "id": "tests/unittests/shape/test_procrustes.py",
+      "kind": "test_module",
+      "source": "tests/unittests/shape/test_procrustes.py",
+      "category": "unittests/shape",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/shape/test_procrustes.py"
+    },
+    {
+      "id": "tests/unittests/text/test_bertscore.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_bertscore.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_bertscore.py"
+    },
+    {
+      "id": "tests/unittests/text/test_bleu.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_bleu.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_bleu.py"
+    },
+    {
+      "id": "tests/unittests/text/test_cer.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_cer.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_cer.py"
+    },
+    {
+      "id": "tests/unittests/text/test_chrf.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_chrf.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_chrf.py"
+    },
+    {
+      "id": "tests/unittests/text/test_edit.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_edit.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_edit.py"
+    },
+    {
+      "id": "tests/unittests/text/test_eed.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_eed.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_eed.py"
+    },
+    {
+      "id": "tests/unittests/text/test_infolm.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_infolm.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_infolm.py"
+    },
+    {
+      "id": "tests/unittests/text/test_mer.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_mer.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_mer.py"
+    },
+    {
+      "id": "tests/unittests/text/test_perplexity.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_perplexity.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_perplexity.py"
+    },
+    {
+      "id": "tests/unittests/text/test_rouge.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_rouge.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_rouge.py"
+    },
+    {
+      "id": "tests/unittests/text/test_sacre_bleu.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_sacre_bleu.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_sacre_bleu.py"
+    },
+    {
+      "id": "tests/unittests/text/test_squad.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_squad.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_squad.py"
+    },
+    {
+      "id": "tests/unittests/text/test_ter.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_ter.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_ter.py"
+    },
+    {
+      "id": "tests/unittests/text/test_wer.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_wer.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_wer.py"
+    },
+    {
+      "id": "tests/unittests/text/test_wil.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_wil.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_wil.py"
+    },
+    {
+      "id": "tests/unittests/text/test_wip.py",
+      "kind": "test_module",
+      "source": "tests/unittests/text/test_wip.py",
+      "category": "unittests/text",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/text/test_wip.py"
+    },
+    {
+      "id": "tests/unittests/utilities/test_plot.py",
+      "kind": "test_module",
+      "source": "tests/unittests/utilities/test_plot.py",
+      "category": "unittests/utilities",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/utilities/test_plot.py"
+    },
+    {
+      "id": "tests/unittests/utilities/test_utilities.py",
+      "kind": "test_module",
+      "source": "tests/unittests/utilities/test_utilities.py",
+      "category": "unittests/utilities",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/utilities/test_utilities.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_bootstrapping.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_bootstrapping.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_bootstrapping.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_classwise.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_classwise.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_classwise.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_feature_share.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_feature_share.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_feature_share.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_minmax.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_minmax.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_minmax.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_multioutput.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_multioutput.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_multioutput.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_multitask.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_multitask.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_multitask.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_running.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_running.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_running.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_tracker.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_tracker.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_tracker.py"
+    },
+    {
+      "id": "tests/unittests/wrappers/test_transformations.py",
+      "kind": "test_module",
+      "source": "tests/unittests/wrappers/test_transformations.py",
+      "category": "unittests/wrappers",
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/tests/unittests/wrappers/test_transformations.py"
+    }
+  ]
+}

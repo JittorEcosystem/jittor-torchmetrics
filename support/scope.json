@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "accuracy",
+      "title": {
+        "en": "Classification accuracy",
+        "zh": "分类准确率"
+      },
+      "official_paths": [
+        "tests/unittests/classification/test_accuracy.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "f1",
+      "title": {
+        "en": "Precision/recall/F1",
+        "zh": "精确率、召回率与 F1"
+      },
+      "official_paths": [
+        "tests/unittests/classification/test_f_beta.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "regression",
+      "title": {
+        "en": "Regression errors",
+        "zh": "回归误差"
+      },
+      "official_paths": [
+        "tests/unittests/regression/test_mean_error.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "aggregation",
+      "title": {
+        "en": "Streaming aggregation",
+        "zh": "流式聚合"
+      },
+      "official_paths": [
+        "tests/unittests/bases/test_aggregation.py"
+      ],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "distributed",
+      "title": {
+        "en": "Distributed metrics",
+        "zh": "分布式指标"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    },
+    {
+      "id": "audio-image-text",
+      "title": {
+        "en": "Audio/image/text metrics",
+        "zh": "音频、图像、文本指标"
+      },
+      "official_paths": [],
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      }
+    }
+  ]
+}

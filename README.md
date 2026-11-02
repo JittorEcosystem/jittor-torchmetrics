@@ -1,22 +1,30 @@
 # Jittor TorchMetrics
 
-[English](README.en.md)
+[中文](README.md) · [English](README.en.md)
 
-为 Jittor 前端提供固定版本的 TorchMetrics 接入，继续使用官方 `torchmetrics` API，通过公开的 `jittor.module_patches` 插件机制注册。
+通过 **Jittor + jittor-compat** 使用固定版本的 **TorchMetrics** 官方 API。本仓维护库专属集成、官方测试输入、验收记录与常用任务测速。
 
-安装包：`jittor-torchmetrics`；Python 模块：`jittor_torchmetrics`；开发版本：`2.0.0.dev1`。配套 Jittor/jittor-compat 2.0.2，源码提交固定在 `compatibility.json`。
+| 组件 | 版本 |
+|---|---|
+| torchmetrics | 1.7.4 |
+| Jittor / jittor-compat | 2.0.2 |
+| jittor-torchmetrics | 2.0.0.dev1 |
 
-host 测试验证版本/源码拒绝、注册与生命周期行为，不代表整库、模型、硬件或性能验收。
+已检查 host/工具契约。官方测试与测速均有执行入口，但当前没有已验收的候选端设备运行或性能数字；使用功能前请查看[支持表](docs/support.md)。
 
-- [安装与使用](docs/quickstart.md)
-- [功能与芯片支持](docs/support.md)
-- [开发与测试](docs/development.md)
+- [安装](docs/quickstart.md)
+- [支持范围](docs/support.md)
+- [测试](docs/testing.md)
+- [测速](docs/benchmarks.md)
 - [官方教程](docs/upstream-guide.md)
+- [维护](docs/development.md)
 
 ```text
-jittor_torchmetrics/  运行适配代码
-tests/                 契约测试与 fixtures
-docs/                  使用与维护文档
-support/               验收场景模板
-tools/                 host 执行器与打包检查
+jittor_torchmetrics/  运行集成
+tests/                host 与运行时回归
+upstream/             官方原件、来源锁与发现目录
+support/              范围、证据与场景模板
+examples/             官方 API 示例
+tools/                测试、测速与一致性检查
+docs/                 使用与维护
 ```

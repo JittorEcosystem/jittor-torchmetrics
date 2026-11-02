@@ -24,7 +24,7 @@ if args.artifacts:
     sdist, = args.artifacts.glob("*.tar.gz")
     with tarfile.open(sdist) as archive:
         files = {"/".join(n.split("/")[1:]) for n in archive.getnames()}
-        for directory in ("tests", "tools", "docs", "support"):
+        for directory in ("tests", "tools", "docs", "support", "upstream", "examples", "requirements"):
             for path in (root / directory).rglob("*"):
                 if path.is_file() and "__pycache__" not in path.parts:
                     assert path.relative_to(root).as_posix() in files, path
