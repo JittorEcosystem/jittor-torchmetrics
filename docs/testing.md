@@ -34,6 +34,8 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 - `distributed`: 分布式指标
 - `audio-image-text`: 音频、图像、文本指标
 
+**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。
+
 ## 完整固定组件协议
 
 原 Jittor 主仓组件门禁现在由本仓独立维护：MSE/MAE，2 个输入梯度；base 与 seed-7 扰动共 6 个张量、4 个独立进程。

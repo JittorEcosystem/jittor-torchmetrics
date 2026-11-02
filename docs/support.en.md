@@ -26,6 +26,8 @@ Run `python tools/run_host_tests.py`; use [testing and reproduction commands](te
 
 `bounded_pass` means only the recorded nodes passed their official assertions. It is not automatically L2/L3, full model-family coverage or support for every configuration. Existing evidence keeps its original scope; the criteria above do not upgrade past results.
 
+**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.
+
 ## Tests and examples
 
 Test aggregation uses official candidate evidence only; host/reference runs do not count. Acceptance remains limited to recorded nodes and assertions; details and commands are in the testing guide.

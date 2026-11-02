@@ -280,3 +280,12 @@ def test_test_summary_never_promotes_one_pass_to_all():
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))
     for row in rows:row['backends']['cpu']={'status':'bounded_pass','hardware':'CPU'}
     assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))
+
+
+def test_representative_configuration_does_not_require_all_models():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    lock,catalog=upstream_inventory.check()
+    text=support_matrix.render(scope,results,lock,catalog,True)
+    assert 'Passing every script or model in a directory is not required' in text
+    assert 'not failure of the representative configuration' in text
