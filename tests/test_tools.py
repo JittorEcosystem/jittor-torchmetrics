@@ -211,7 +211,10 @@ def test_generated_matrix_displays_capability_limitations():
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
     lock,catalog=upstream_inventory.check()
-    scope['upstream_features'][0]['limitations']='requires explicit review'
+    row=scope['upstream_features'][0].copy()
+    row['group']='examples'
+    row['limitations']='requires explicit review'
+    scope['upstream_features'].append(row)
     for english in (False,True):
         assert 'requires explicit review' in support_matrix.render(scope,results,lock,catalog,english)
 
@@ -246,7 +249,7 @@ def test_matrix_starts_with_tests_and_defines_acceptance_depth(english):
     text=support_matrix.render(scope,results,lock,catalog,english)
     first='Unit tests and current acceptance' if english else '单测与当前验收'
     contracts='Acceptance criteria' if english else '验收标准'
-    inventory='Official tests' if english else '官方测试'
+    inventory='Tests and examples' if english else '单测与示例'
     assert text.index("## "+first)<text.index("## "+contracts)<text.index("## "+inventory)
     assert text.split('## ')[1].startswith(first)
     for required in ('L1','L2','L3','L4','atol/rtol','NaN/Inf','bounded_pass','fallback'):
@@ -262,3 +265,18 @@ def test_support_discovery_excludes_internal_symbols_and_helpers():
     rows=feature_inventory.discover(catalog)
     assert [row['sources'][0] for row in rows]==['tests/models/foo/test_foo.py','examples/a/run.py','examples/b/run.py']
     assert len({row['id'] for row in rows})==3
+
+
+def test_test_summary_never_promotes_one_pass_to_all():
+    import feature_inventory
+    _,catalog=upstream_inventory.check()
+    scope=feature_inventory.refresh({'cases':[]},catalog)
+    rows=[r for r in scope['upstream_features'] if r['group']=='tests']
+    lock={'repository':'https://example.invalid','commit':'abc'}
+    initial='\n'.join(feature_inventory.sections(scope,lock,True))
+    assert '| [Unit tests](testing.en.md) | Unverified' in initial
+    assert not any('](' in line and '/tests/' in line for line in initial.splitlines())
+    rows[0]['backends']['cpu']={'status':'bounded_pass','hardware':'CPU'}
+    assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))
+    for row in rows:row['backends']['cpu']={'status':'bounded_pass','hardware':'CPU'}
+    assert '| [Unit tests](testing.en.md) | Partial' in '\n'.join(feature_inventory.sections(scope,lock,True))

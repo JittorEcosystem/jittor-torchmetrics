@@ -43,27 +43,24 @@ def refresh(scope,catalog):
     return result
 
 def sections(scope,lock,english):
-    lines=[]
-    for group in ('tests','examples'):
-        rows=[row for row in scope['upstream_features'] if row['group']==group]
-        title=('Official tests' if english else '官方测试') if group=='tests' else ('Official examples' if english else '官方示例')
-        lines+=['## '+title,'']
-        if group=='tests':
-            lines += [(f'{len(rows)} original test modules. A row is a test target; it does not mean every parameterized node or device has passed.' if english else f'{len(rows)} 个原始测试模块。每行是可选择的测试目标，不表示其中每个参数化节点或设备均已通过。'),'']
-        else:
-            lines += [(f'{len(rows)} official Python scripts with an executable entry point. These include training, data preparation and integrations; dependencies, local assets and launch requirements follow their original sources. Configuration files and helpers are not standalone acceptance rows.' if english else f'{len(rows)} 个带可执行入口的官方 Python 脚本，包含训练、数据准备与集成示例；依赖、本地资源与启动方式以原件为准。配置文件和辅助模块不单列为可运行验收项。'),'']
-        if group=='examples' and not rows:
-            lines += [('No standalone official Python example is present in this pinned source selection; API tutorials remain linked from the upstream guide.' if english else '当前固定源码中没有独立可执行的官方 Python 示例；API 教程见上游指南。'),'']
-        lines += ['| '+('Test / example and original path' if english else '测试 / 示例及原始路径')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
-        for row in rows:
-            source=row['sources'][0]
-            label='['+row['title']['en' if english else 'zh']+']('+lock['repository']+'/blob/'+lock['commit']+'/'+source+')'
-            if '/experimental/' in source:label+=' ('+('experimental' if english else '实验性')+')'
-            if row.get('limitations'):label+='<br>'+row['limitations'].replace('|','/').replace('\n',' ')
-            cells=[]
-            for device in BACKENDS:
-                claim=row['backends'][device]
-                cells.append(('Listed nodes only: ' if english else '仅列出节点：')+claim.get('hardware','') if claim['status']=='bounded_pass' else ('Unverified' if english else '未验证'))
-            lines.append('| '+label+' | '+' | '.join(cells)+' |')
-        lines.append('')
-    return lines
+    tests=[row for row in scope['upstream_features'] if row['group']=='tests']
+    examples=[row for row in scope['upstream_features'] if row['group']=='examples']
+    def cell(claim):
+        return (('Listed nodes only: ' if english else '仅列出节点：')+claim.get('hardware','')) if claim['status']=='bounded_pass' else ('Unverified' if english else '未验证')
+    cells=[]
+    for device in BACKENDS:
+        passed=sum(row['backends'][device]['status']=='bounded_pass' for row in tests)
+        if passed:value='Partial' if english else '部分'
+        else:value='Unverified' if english else '未验证'
+        cells.append(value)
+    suffix='.en' if english else ''
+    lines=['## '+('Tests and examples' if english else '单测与示例'),'',
+           ('Test aggregation uses official candidate evidence only; host/reference runs do not count. Acceptance remains limited to recorded nodes and assertions; details and commands are in the testing guide.' if english else '单测汇总仅依据官方候选端证据，host/原生参考运行不计入。验收范围仍限于记录的节点及断言；细节和命令见测试指南。'),'',
+           '| '+('Item' if english else '项目')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|',
+           '| ['+('Unit tests' if english else '单测')+'](testing'+suffix+'.md) | '+' | '.join(cells)+' |']
+    for row in examples:
+        source=row['sources'][0]
+        label='['+row['title']['en' if english else 'zh']+']('+lock['repository']+'/blob/'+lock['commit']+'/'+source+')'
+        if row.get('limitations'):label+='<br>'+row['limitations'].replace('|','/').replace('\n',' ')
+        lines.append('| '+label+' | '+' | '.join(cell(row['backends'][device]) for device in BACKENDS)+' |')
+    return lines+['']
