@@ -65,3 +65,17 @@ python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
 `component.yml` 定时/手工工作流执行 CPU 验收。CUDA 要求明确分配一张卡并使用匹配的
 CUDA oracle；该协议尚不接受 ROCm/NPU。主机测试只证明错误证据会被拒绝，不能证明
 数值或设备支持。迁移不会把旧记录改成新验收；完整协议实际通过后再更新支持证据。
+
+### 重新核验已保存的组件证据
+
+在原始集成与核心提交的干净 checkout 中，保留原始数组、JSON、固定上游 checkout、wheel 与两个解释器的实际安装目录：
+
+```bash
+python tools/protocol/collect_component_scorecard.py --jittor-source "$JITTOR_SOURCE" \
+  --upstream "torchmetrics=$UPSTREAM" --wheel "torchmetrics=$WHEEL" \
+  --run "torchmetrics=$MEASUREMENTS" --platform "cpu=$PLATFORM_JSON" \
+  --baseline "$INTEGRATION_SHA" --report docs/testing.md \
+  --command "$ORIGINAL_COMMAND" --output "$STATE/revalidated.json"
+```
+
+该入口重新校验来源、原始数值、完整阶段与独立进程；缺文件、重复输入、错误提交或损坏数据均失败，且不覆盖旧输出。结果只接受本仓固定组件，使用真实的 `evidence.gate.entrypoint` / `case` / `device` 标识，不是官方 pytest 节点，也不自动升级支持表。

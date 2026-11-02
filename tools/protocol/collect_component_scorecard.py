@@ -7,6 +7,7 @@ trainable components) every three-step SGD field. Does not infer whole-library c
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import sys
 SPECS = {'torchmetrics': {'case': 'torchmetrics_regression', 'level': 2, 'members': ['MeanAbsoluteError', 'MeanSquaredError'], 'parameters': [], 'inputs': ['prediction', 'target']}}
@@ -89,6 +90,24 @@ def parameter_names(spec, weights):
         require(len(names) == len(set(names)) == spec['parameter_count'], 'Incomplete component parameter snapshot')
     return names
 
+def gate_identity(repo, device):
+    require(repo in SPECS and device in ('cpu', 'cuda'), 'Unknown fixed component protocol')
+    return {'entrypoint': 'tools/run_component_gate.py', 'case': SPECS[repo]['case'], 'device': device}
+
+
+def validate_phase_packets(metadata, spec):
+    expected = 6 if spec['level'] == 3 else 4
+    require(len(metadata) == expected, 'Incomplete fixed component phases')
+    pids = [row.get('interpreter', {}).get('pid') for row in metadata]
+    require(all(type(pid) is int and pid > 0 for pid in pids) and len(set(pids)) == expected,
+            'Every component phase requires an independent worker')
+    for row in metadata:
+        captured = row.get('measurement_source_sha256', {})
+        require(row.get('jittor_commit') == captured.get('framework/@commit')
+                and row.get('integration_commit') == captured.get('@commit'),
+                'Captured framework/integration identity differs from its source closure')
+
+
 def collect(source, directory, platform_path, baseline, report, command, atol=0.002, rtol=0.01):
     import numpy as np
     repo = source['repo']
@@ -111,6 +130,8 @@ def collect(source, directory, platform_path, baseline, report, command, atol=0.
         stem = case if phase == 'base' else case + '.perturb'
         paths = [directory / (stem + '.' + side + '.npz') for side in ('ref', 'shim')]
         values = [base_case['oracle_result'], base_case['jittor_result']] if phase == 'base' else [read(p.with_suffix('.json')) for p in paths]
+        require(values == [read(path.with_suffix('.json')) for path in paths],
+                'Base report differs from raw phase metadata')
         for value in values:
             validate_binding(value, source, baseline)
             require(value.get('seed') == (0 if phase == 'base' else 7), 'Wrong actual measurement seed')
@@ -149,6 +170,7 @@ def collect(source, directory, platform_path, baseline, report, command, atol=0.
         for (side, path) in zip(('reference', 'candidate'), paths):
             artifacts += [artifact('training-' + side, path), artifact('training-' + side + '-metadata', path.with_suffix('.json'))]
         training = {'steps': 3, 'loss_trajectory_passed': True, 'parameter_trajectory_passed': True, 'trainable': len(spec['parameters']), 'frozen': 0, 'trainable_parameters': spec['parameters'], 'frozen_parameters': [], 'optimizer': 'SGD(lr=.001)'}
+    validate_phase_packets(metadata, spec)
     platform = read(platform_path)
     device = base['device']
     for i in range(0, len(metadata), 2):
@@ -168,46 +190,66 @@ def collect(source, directory, platform_path, baseline, report, command, atol=0.
     comparison_path = directory / 'complete-comparison.json'
     write_comparison(comparison_path, {'case': case, 'status': 'passed', 'rows': errors, 'baseline': baseline, 'training': training})
     artifacts.append(artifact('comparison', comparison_path))
-    result = {'repo': repo, 'case': case, 'status': 'passed', 'level': spec['level'], 'tier': 'broad', 'integration_commit': baseline, 'upstream': source['upstream'], 'downstream_versions': {'candidate': source['upstream']['version'], 'oracle': source['upstream']['version']}, 'registry_refs': [{'repo': repo, 'axis': axis, 'member': n} for n in spec['members']], 'device': device, 'observed_device': device, 'platform': platform, 'inputs': {'seed': 0, 'perturb_seed': 7, 'hf_hub_offline': True, 'shape_kind': 'tiny'}, 'numerics': {'passed': True, 'finite': True, 'checked_tensors': len(errors), 'missing_tensors': [], 'input_perturbation_verified': True, 'max_abs': max((r['max_abs'] for r in errors)), 'max_scaled_relative': max((r['max_scaled_relative'] for r in errors)), 'atol': atol, 'rtol': rtol, 'parameter_gradients': {'requested': len(spec['parameters']), 'checked': len(spec['parameters'])}, 'input_gradients': {'requested': len(spec['inputs']), 'checked': len(spec['inputs'])}}, 'fallback': {'policy': 'error', 'count': 0}, 'evidence': {'command': command, 'report': report, 'gate_nodeid': 'tools/protocol/test_ecosystem_parity.py::' + ('EcosystemParityCUDA' if device == 'cuda' else 'EcosystemParity') + '::test_' + case, 'artifacts': artifacts}}
+    result = {'repo': repo, 'case': case, 'status': 'passed', 'level': spec['level'], 'tier': 'broad', 'integration_commit': baseline, 'upstream': source['upstream'], 'downstream_versions': {'candidate': source['upstream']['version'], 'oracle': source['upstream']['version']}, 'registry_refs': [{'repo': repo, 'axis': axis, 'member': n} for n in spec['members']], 'device': device, 'observed_device': device, 'platform': platform, 'inputs': {'seed': 0, 'perturb_seed': 7, 'hf_hub_offline': True, 'shape_kind': 'tiny'}, 'numerics': {'passed': True, 'finite': True, 'checked_tensors': len(errors), 'missing_tensors': [], 'input_perturbation_verified': True, 'max_abs': max((r['max_abs'] for r in errors)), 'max_scaled_relative': max((r['max_scaled_relative'] for r in errors)), 'atol': atol, 'rtol': rtol, 'parameter_gradients': {'requested': len(spec['parameters']), 'checked': len(spec['parameters'])}, 'input_gradients': {'requested': len(spec['inputs']), 'checked': len(spec['inputs'])}}, 'fallback': {'policy': 'error', 'count': 0}, 'evidence': {'command': command, 'report': report, 'gate': gate_identity(repo, device), 'artifacts': artifacts}}
     if training is not None:
         result['training'] = training
     return result
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
+def assignments(values, label):
+    rows = {}
+    for value in values:
+        key, separator, path = value.partition('=')
+        require(separator and key and path and key not in rows, 'Invalid or duplicate ' + label)
+        rows[key] = path
+    return rows
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description='Revalidate complete fixed component evidence without running tensor workers')
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument('--jittor-source', type=Path, required=True)
     parser.add_argument('--upstream', action='append', required=True, metavar='REPO=CHECKOUT')
-    parser.add_argument('--wheel', action='append', default=[], metavar='REPO=WHEEL', help='Required fixed official wheel for each Metrics/TensorDict/Diffusers entry')
+    parser.add_argument('--wheel', action='append', required=True, metavar='REPO=WHEEL')
     parser.add_argument('--run', action='append', required=True, metavar='REPO=DIR')
     parser.add_argument('--platform', action='append', required=True, metavar='DEVICE=JSON')
     parser.add_argument('--baseline', required=True)
     parser.add_argument('--report', required=True)
     parser.add_argument('--command', required=True)
     parser.add_argument('--output', type=Path, required=True)
-    args = parser.parse_args()
-    sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from registry_inventory import git, inventory, write_json
-    from audit_coverage import scorecard
-    sources = {repo: inventory(repo, Path(path)) for (repo, path) in (v.split('=', 1) for v in args.upstream)}
-    wheels = dict((v.split('=', 1) for v in args.wheel))
-    for repo in sources:
-        from _component_installation import source_descriptor
-        require(repo in wheels, 'Metrics/TensorDict scorecards require --wheel ' + repo + '=WHEEL')
-        checkout = dict((v.split('=', 1) for v in args.upstream))[repo]
-        sources[repo] = source_descriptor(repo, checkout, wheels[repo])
-    platforms = dict((v.split('=', 1) for v in args.platform))
-    records = []
-    for assignment in args.run:
-        (repo, path) = assignment.split('=', 1)
+    args = parser.parse_args(argv)
+    root = Path(__file__).resolve().parents[2]
+    require(args.root.resolve() == root, '--root must identify this integration checkout')
+    core = args.jittor_source.resolve()
+    output = args.output.resolve()
+    require(not output.exists() and all(output != checkout and checkout not in output.parents
+                                        for checkout in (root, core)), 'Use a new output outside both source checkouts')
+    upstreams = assignments(args.upstream, 'upstream source')
+    wheels = assignments(args.wheel, 'upstream wheel')
+    runs = assignments(args.run, 'component run')
+    platforms = assignments(args.platform, 'device platform')
+    require(set(upstreams) == set(wheels) == set(runs) == set(SPECS),
+            "Revalidation requires exactly this repository's fixed component")
+    require(set(platforms) <= {'cpu', 'cuda'}, 'Unsupported protocol device')
+    os.environ['JITTOR_COMPONENT_CORE'] = str(core)
+    from _component_installation import framework_snapshot, source_descriptor
+    frozen = framework_snapshot(root, baseline=args.baseline)
+    records, sources = [], {}
+    for repo, path in runs.items():
+        sources[repo] = source_descriptor(repo, Path(upstreams[repo]), Path(wheels[repo]))
         device = read(Path(path) / 'verify-report.json')['device']
+        require(device in platforms, 'Missing the measured device platform')
         records.append(collect(sources[repo], path, platforms[device], args.baseline, args.report, args.command))
-    require(len({(r['repo'], r['device']) for r in records}) == len(records), 'Duplicate repo/device record')
-    result = scorecard(sources, records, args.baseline, args.root.resolve())
-    result['auditor_commit'] = git(args.root.resolve(), 'rev-parse', 'HEAD')
-    result['baseline_policy'] = 'current-head' if result['auditor_commit'] == args.baseline else 'explicit-historical'
-    result['collector_sha256'] = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
-    write_json(args.output, {'schema_version': 2, 'inventories': sources, 'records': records, 'scorecard': result})
-    if result['rejected']:
-        raise SystemExit('Shared scorecard rejected evidence; inspect output')
+    require(framework_snapshot(root, baseline=args.baseline) == frozen, 'Sources changed during revalidation')
+    result = {'schema_version': 2, 'integration_commit': args.baseline,
+              'jittor_commit': frozen['framework/@commit'], 'inventories': sources,
+              'accepted': records, 'rejected': [],
+              'scope': 'Only the fixed component scenario; not whole-library acceptance',
+              'collector_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open('x', encoding='utf-8') as stream:
+        stream.write(json.dumps(result, indent=2) + '\n')
+    return 0
+
+
 if __name__ == '__main__':
-    main()
+    raise SystemExit(main())

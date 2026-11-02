@@ -71,3 +71,17 @@ one explicitly allocated device and a matching CUDA oracle. ROCm/NPU are not
 accepted by this protocol yet. Host tests validate evidence rejection, not
 numerical/device support. Migration does not relabel old results as fresh runs;
 update support evidence only after the complete protocol succeeds.
+
+### Revalidate retained component evidence
+
+Use clean checkouts at the original integration and core commits. Retain raw arrays/JSON, the fixed upstream checkout and wheel, and the actual installed prefixes of both interpreters:
+
+```bash
+python tools/protocol/collect_component_scorecard.py --jittor-source "$JITTOR_SOURCE" \
+  --upstream "torchmetrics=$UPSTREAM" --wheel "torchmetrics=$WHEEL" \
+  --run "torchmetrics=$MEASUREMENTS" --platform "cpu=$PLATFORM_JSON" \
+  --baseline "$INTEGRATION_SHA" --report docs/testing.en.md \
+  --command "$ORIGINAL_COMMAND" --output "$STATE/revalidated.json"
+```
+
+The command rechecks source identity, raw numerical fields, every phase and independent processes. Missing files, duplicate inputs, wrong commits and corrupt data fail; existing output is never overwritten. Acceptance covers only this repository's fixed component. `evidence.gate.entrypoint` / `case` / `device` identify the actual launcher and scenario, not an official pytest node or an automatic support-table upgrade.
