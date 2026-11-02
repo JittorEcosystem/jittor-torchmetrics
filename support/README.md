@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-`scope.json` 定义场景及设备声明；`results.json` 保存当前 host 和已接收的官方执行证据；`case.template.json` 用于新增场景；`upstream-suites.json` 选择常用官方测试文件，选择不等于验收。
+`scope.json` 定义场景及设备声明；`results.json` 保存当前 host 和已接收的官方执行证据；`case.template.json` 用于新增场景；`upstream-suites.json` 选择常用官方测试文件。
 
 审查真实结果后，导入对应场景并填写具体硬件：
 
@@ -23,4 +23,4 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
 
 ## 验证模板
 
-`tasks.json` 只保存审查过的中英文任务名称；范围和结果仍是唯一证据来源。`python tools/support_matrix.py --update` 同时生成支持页与验证页，CI 拒绝过期页或任务名称/锚点不一致。支持页仅保留单测一行及任务行，每个设备状态链接稳定验证章节。验证记录保留选择、结果、可读执行摘要和未覆盖配置。计划、失败和不适用理由不得隐藏；部分负面证据不能推导整个任务不支持。验收标准与复现说明放测试或验证页，不新增支持页长章节。
+`tasks.json` 只保存审查过的中英文任务名称；范围和结果仍是唯一证据来源。`python tools/support_matrix.py --update` 同时生成支持页与验证页，CI 拒绝过期页或任务名称/锚点不一致。支持页仅保留单测一行及任务行，每个设备状态链接稳定验证章节。验证记录保留选择、结果、可读执行摘要和未覆盖配置。计划、失败和不适用理由不得隐藏；部分负面证据不能推导整个任务不支持。验收标准与复现说明放测试或验证页，支持页保持精简。

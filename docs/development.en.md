@@ -12,7 +12,6 @@ python -m build --outdir "$ARTIFACT_DIR"
 python tools/check_package.py "$ARTIFACT_DIR"
 ```
 
-
 The host runner uses installed `jittor-compat`, or an explicit `JITTOR_COMPAT_SOURCE`, without native initialization. New tools have negative tests for snapshot corruption, wrong runtime/device, fallback, missing test execution and invalid evidence. CI checks these tools and built wheel/sdist boundaries.
 
 The existing numerical regression is `tests/runtime/test_torchmetrics_compat.py`, intentionally excluded before host collection. Run it separately in the installed candidate environment with `python -m pytest tests/runtime -q`; its numerical support remains unverified here.

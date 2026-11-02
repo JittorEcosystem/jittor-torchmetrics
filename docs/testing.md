@@ -21,7 +21,7 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 参考侧在独立环境中使用同版本上游库、原生 Torch 依赖和 `--backend torch`。执行器拒绝 shim 混入、版本或源码不匹配，不改上游断言。为了显式文件选择，清除官方可选 pytest addopts（doctest/插件选项），保留 conftest 和 fixtures。选中文件需要的离线资源、可选依赖需另行准备；缺前置仍显示错误/跳过，不能算支持。
 
-证据记录收集节点、各阶段结果、运行时身份和父进程回退计数。全部跳过/xfail 会使执行门禁失败。退出码成功不会自动更新支持，需审查结果并按 [support 说明](../support/README.md) 更新。本次模板完善没有授予官方运行时测试验收。
+证据记录收集节点、各阶段结果、运行时身份和父进程回退计数。全部跳过/xfail 会使执行门禁失败。退出码成功不会自动更新支持，需审查结果并按 [support 说明](../support/README.md) 更新。
 
 ## 本地 adapter 检查
 
@@ -63,8 +63,7 @@ python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
 ```
 
 `component.yml` 定时/手工工作流执行 CPU 验收。CUDA 要求明确分配一张卡并使用匹配的
-CUDA oracle；该协议尚不接受 ROCm/NPU。主机测试只证明错误证据会被拒绝，不能证明
-数值或设备支持。迁移不会把旧记录改成新验收；完整协议实际通过后再更新支持证据。
+CUDA oracle；该协议尚不接受 ROCm/NPU。完整协议通过后更新支持证据。
 
 ### 重新核验已保存的组件证据
 
@@ -79,3 +78,19 @@ python tools/protocol/collect_component_scorecard.py --jittor-source "$JITTOR_SO
 ```
 
 该入口重新校验来源、原始数值、完整阶段与独立进程；缺文件、重复输入、错误提交或损坏数据均失败，且不覆盖旧输出。结果只接受本仓固定组件，使用真实的 `evidence.gate.entrypoint` / `case` / `device` 标识，不是官方 pytest 节点，也不自动升级支持表。
+
+## 验收标准与状态含义
+
+**未验证**表示没有匹配证据，或证据尚未达到所需深度，不等于不支持。**失败**表示实际执行违反了声明的断言；**阻塞**表示前置条件阻止执行；**不适用**必须写明场景理由（例如纯推理声明不要求反向）。
+
+| 深度 | 所需证据 |
+|---|---|
+| Host | 仅工具、fixture、元数据与打包契约，不是数值或设备验收。 |
+| L1：可执行 | 在声明设备上真实调用官方 API，完成且无错误。仅导入或收集测试不足；能运行不代表数值一致。 |
+| L2：数值一致 | 独立原生 PyTorch 参考使用相同上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype 和设备。按场景比较前向输出/logits/loss；指标库比较输出与累积状态。可微或训练声明还必须比较全部相关输入梯度与参数梯度，包括 None/零/NaN/Inf 语义一致。逐 dtype 声明 atol/rtol，不要求逐位相等；纯推理的反向可注明理由后标为不适用。 |
+| L3：可训练 | 在 L2 基础上比较多步 loss、参数与优化器状态轨迹；声明保存/恢复能力时，还需验证 save/reload 后继续训练。单次前向反向或仅 loss 下降不足。 |
+| L4：性能验收 | 满足所需正确性深度，再用真实规模任务、同步预热测量、峰值内存、独立基线和预先声明的阈值验收；只有计时结果不足。 |
+
+**真实设备 placement 与零 fallback 是各适用等级的共同要求**，不是最后才补的标签。CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。父进程探针不能证明每个测试节点或子进程的设备；host 检查不能获得设备等级。
+
+`bounded_pass` 表示记录中的节点通过其官方断言。

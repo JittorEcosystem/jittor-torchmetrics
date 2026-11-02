@@ -2,7 +2,7 @@
 
 [中文](README.md) · [English](README.en.md)
 
-`scope.json` defines scenarios and device claims. `results.json` holds current host and accepted official-run evidence. `case.template.json` starts a new scenario. `upstream-suites.json` selects convenient official files; selection is not acceptance.
+`scope.json` defines scenarios and device claims. `results.json` holds current host and accepted official-run evidence. `case.template.json` starts a new scenario. `upstream-suites.json` selects convenient official files.
 
 After reviewing a real run, import only the relevant scenario and name the concrete hardware:
 

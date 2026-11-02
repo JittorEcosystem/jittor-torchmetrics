@@ -21,7 +21,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export JT_BACKEND=cpu
 ```
 
-安装自动取得固定的框架源码和上游版本，插件自动发现。默认先使用 CPU；CUDA 需要完整配套 SDK，并在导入前设置 `JT_BACKEND=cuda`、`CUDA_HOME`、`JT_BUILD_NVCC_PATH="$CUDA_HOME/bin/nvcc"` 及分配给你的 `CUDA_VISIBLE_DEVICES`。配置步骤不等于硬件验收。
+安装自动取得固定的框架源码和上游版本，插件自动发现。默认先使用 CPU；CUDA 需要完整配套 SDK，并在导入前设置 `JT_BACKEND=cuda`、`CUDA_HOME`、`JT_BUILD_NVCC_PATH="$CUDA_HOME/bin/nvcc"` 及分配给你的 `CUDA_VISIBLE_DEVICES`。
 
 ```bash
 python examples/metrics.py --backend jittor --device cpu

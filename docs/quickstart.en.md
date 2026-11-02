@@ -21,7 +21,7 @@ export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export JT_BACKEND=cpu
 ```
 
-The package installs the pinned framework source and upstream version. Plugin discovery is automatic. CPU is the initial path; CUDA additionally needs a complete matching SDK and `JT_BACKEND=cuda` before importing the runtime. Set `CUDA_HOME`, `JT_BUILD_NVCC_PATH="$CUDA_HOME/bin/nvcc"` and your allocated `CUDA_VISIBLE_DEVICES` when testing CUDA. These are setup instructions, not hardware acceptance.
+The package installs the pinned framework source and upstream version. Plugin discovery is automatic. CPU is the initial path; CUDA additionally needs a complete matching SDK and `JT_BACKEND=cuda` before importing the runtime. Set `CUDA_HOME`, `JT_BUILD_NVCC_PATH="$CUDA_HOME/bin/nvcc"` and your allocated `CUDA_VISIBLE_DEVICES` when testing CUDA.
 
 ```bash
 python examples/metrics.py --backend jittor --device cpu

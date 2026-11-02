@@ -12,7 +12,6 @@ python -m build --outdir "$ARTIFACT_DIR"
 python tools/check_package.py "$ARTIFACT_DIR"
 ```
 
-
 host 执行器读取已安装的 `jittor-compat` 或显式的 `JITTOR_COMPAT_SOURCE`，不初始化原生框架。新工具包含快照篡改、运行时/设备错误、回退、缺少实际执行和无效证据的负向测试，CI 检查工具与 wheel/sdist 边界。
 
 已有数值回归为 `tests/runtime/test_torchmetrics_compat.py`，host 在收集前明确排除。安装候选环境后用 `python -m pytest tests/runtime -q` 单独运行；此处未授予数值支持。
