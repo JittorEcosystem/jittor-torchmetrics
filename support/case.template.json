@@ -1,0 +1,30 @@
+{
+  "id": "",
+  "upstream_version": "1.7.4",
+  "upstream_commit": "",
+  "model": "",
+  "precision": "",
+  "test_nodes": [],
+  "backends": {
+    "cpu": {
+      "status": "unverified",
+      "hardware": [],
+      "evidence": []
+    },
+    "cuda": {
+      "status": "unverified",
+      "hardware": [],
+      "evidence": []
+    },
+    "rocm": {
+      "status": "unverified",
+      "hardware": [],
+      "evidence": []
+    },
+    "ascend": {
+      "status": "unverified",
+      "hardware": [],
+      "evidence": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "package": "jittor-torchmetrics",
+  "module": "jittor_torchmetrics",
+  "version": "2.0.0.dev1",
+  "framework_source": {
+    "repository": "https://github.com/Jittor/jittor",
+    "commit": "0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "version": "2.0.2"
+  },
+  "upstream": {
+    "package": "torchmetrics",
+    "default_version": "1.7.4",
+    "admitted_versions": [
+      "1.7.4"
+    ]
+  },
+  "entry_point": "jittor_torchmetrics",
+  "validation": {
+    "host": "controlled-fixture contracts",
+    "cpu_numerics": "unverified",
+    "cuda": "unverified",
+    "rocm": "unverified",
+    "ascend": "unverified"
+  }
+}

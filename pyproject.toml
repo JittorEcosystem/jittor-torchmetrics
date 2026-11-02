@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jittor-torchmetrics"
+version = "2.0.0.dev1"
+description = "Version-pinned torchmetrics integration for Jittor"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE.txt"}
+dependencies = [
+    "jittor @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf",
+    "jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat",
+    "torchmetrics==1.7.4",
+]
+
+[project.urls]
+Repository = "https://github.com/JittorEcosystem/jittor-torchmetrics"
+Issues = "https://github.com/JittorEcosystem/jittor-torchmetrics/issues"
+
+[project.optional-dependencies]
+test = ["pytest==7.4.4"]
+
+[project.entry-points."jittor.module_patches"]
+jittor_torchmetrics = "jittor_torchmetrics:register"
+
+[tool.setuptools]
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["jittor_torchmetrics*"]
+exclude = ["*.tests", "*.tests.*"]
+namespaces = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "tests"]
+addopts = "--strict-markers --strict-config -p no:cacheprovider"
+xfail_strict = true
