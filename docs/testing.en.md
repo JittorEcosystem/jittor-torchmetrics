@@ -33,3 +33,39 @@ These controlled cases validate private adapter and tooling boundaries only; the
 - `aggregation`: Streaming aggregation
 - `distributed`: Distributed metrics
 - `audio-image-text`: Audio/image/text metrics
+
+## Complete fixed component protocol
+
+The former Jittor main-repository component gate is now self-contained here:
+MSE/MAE and both input gradients: 6 tensor comparisons across base and seed-7 perturbation, in 4 independent workers. This scope does not imply whole-library coverage.
+
+```bash
+python tools/provision_component.py --state-root "$STATE/component" \
+  --jittor-source "$JITTOR_SOURCE" --run
+```
+
+The provisioner pins official upstream Git and wheel identities, creates separate
+candidate/oracle environments, resolves and saves their package locks, and runs
+`tools/run_component_gate.py`. It preserves fixed weights, full output and
+parameter/input gradient checks, actual device observations, zero fallback,
+source hashes, independent binary PyTorch identity and the TensorDict training
+trajectory. Output must be outside both checkouts. The explicit Jittor source is
+the framework under test; no Jittor private test files are loaded. Both source
+checkouts must be clean and committed. `--source-cache` accepts an exact clean
+upstream checkout for offline Git reuse; package provisioning still needs the
+package indexes. Runtime measurement is offline.
+
+For already provisioned CPU/CUDA interpreters:
+
+```bash
+python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
+  --candidate-python "$CANDIDATE_PYTHON" --oracle-python "$ORACLE_PYTHON" \
+  --device cpu --checkout "$UPSTREAM_SOURCE" --wheel "$UPSTREAM_WHEEL" \
+  --output "$STATE/evidence" --cache-root "$STATE/benchmark-cache"
+```
+
+The scheduled/manual `component.yml` workflow runs CPU acceptance. CUDA requires
+one explicitly allocated device and a matching CUDA oracle. ROCm/NPU are not
+accepted by this protocol yet. Host tests validate evidence rejection, not
+numerical/device support. Migration does not relabel old results as fresh runs;
+update support evidence only after the complete protocol succeeds.

@@ -1,0 +1,35 @@
+name: Pinned CPU component acceptance
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+permissions:
+  contents: read
+jobs:
+  component:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: Jittor/jittor
+          ref: 140dab6693972a01b31f21101879962d20db1763
+          path: .core-input
+      - name: Move measured core outside integration source
+        run: mv .core-input "$RUNNER_TEMP/jittor-core"
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - name: Provision pinned independent runtimes and run complete protocol
+        run: python tools/provision_component.py --state-root "$RUNNER_TEMP/component" --jittor-source "$RUNNER_TEMP/jittor-core" --run
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: component-evidence
+          path: ${{ runner.temp }}/component/evidence
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: component-provision-logs
+          path: ${{ runner.temp }}/component/logs

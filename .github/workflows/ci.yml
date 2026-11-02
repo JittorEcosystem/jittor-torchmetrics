@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
-      - run: python -m pip install pytest==7.4.4 build setuptools wheel
+      - run: python -m pip install pytest==7.4.4 build setuptools wheel numpy==1.26.4
       - name: Install pinned frontend without importing native runtime
         run: python -m pip install --no-deps 'jittor-compat @ https://codeload.github.com/Jittor/jittor/tar.gz/0a23c2410cf3571e15200466b4caf4019f90d8cf#subdirectory=compat'
       - run: python tools/upstream_inventory.py

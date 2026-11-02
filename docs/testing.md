@@ -33,3 +33,33 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 - `aggregation`: 流式聚合
 - `distributed`: 分布式指标
 - `audio-image-text`: 音频、图像、文本指标
+
+## 完整固定组件协议
+
+原 Jittor 主仓组件门禁现在由本仓独立维护：MSE/MAE，2 个输入梯度；base 与 seed-7 扰动共 6 个张量、4 个独立进程。
+这些场景不能代表整库覆盖。
+
+```bash
+python tools/provision_component.py --state-root "$STATE/component" \
+  --jittor-source "$JITTOR_SOURCE" --run
+```
+
+准备工具固定官方源码提交与 wheel 字节，创建独立 candidate/oracle 环境，解析并保存
+依赖锁，再运行 `tools/run_component_gate.py`。协议保留固定权重、完整输出和参数/输入
+梯度比较、实际设备观察、零 fallback、源码哈希、独立真实 PyTorch 二进制身份，以及
+TensorDict 三步训练轨迹。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架，
+不加载主仓私有测试文件；两个源码仓库必须干净且已提交。`--source-cache` 可复用精确
+匹配的干净上游 Git checkout；依赖准备仍需访问包索引，数值执行阶段离线。
+
+已准备好的 CPU/CUDA 解释器可直接运行：
+
+```bash
+python tools/run_component_gate.py --jittor-source "$JITTOR_SOURCE" \
+  --candidate-python "$CANDIDATE_PYTHON" --oracle-python "$ORACLE_PYTHON" \
+  --device cpu --checkout "$UPSTREAM_SOURCE" --wheel "$UPSTREAM_WHEEL" \
+  --output "$STATE/evidence" --cache-root "$STATE/benchmark-cache"
+```
+
+`component.yml` 定时/手工工作流执行 CPU 验收。CUDA 要求明确分配一张卡并使用匹配的
+CUDA oracle；该协议尚不接受 ROCm/NPU。主机测试只证明错误证据会被拒绝，不能证明
+数值或设备支持。迁移不会把旧记录改成新验收；完整协议实际通过后再更新支持证据。
