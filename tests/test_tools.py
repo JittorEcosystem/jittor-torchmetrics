@@ -214,3 +214,25 @@ def test_generated_matrix_displays_capability_limitations():
     scope['upstream_features'][0]['limitations']='requires explicit review'
     for english in (False,True):
         assert 'requires explicit review' in support_matrix.render(scope,results,lock,catalog,english)
+
+
+@pytest.mark.parametrize('field',['sources','discovery_ids'])
+def test_accepted_capability_source_changes_require_evidence_review(field):
+    import feature_inventory
+    _,catalog=upstream_inventory.check()
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    row=scope['upstream_features'][0]
+    row['backends']['cpu']={'status':'bounded_pass','run_id':'existing'}
+    row[field]=['previous source identity']
+    with pytest.raises(ValueError,match='Accepted capability sources changed'):
+        feature_inventory.refresh(scope,catalog)
+
+
+@pytest.mark.parametrize('status',['unsupported','partial','supported','invented'])
+def test_unknown_capability_status_cannot_render_as_unverified(status):
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    lock,_=upstream_inventory.check()
+    scope['upstream_features'][0]['backends']['cpu']={'status':status}
+    with pytest.raises(ValueError,match='invalid support status'):
+        support_matrix.validate(scope,results,lock)

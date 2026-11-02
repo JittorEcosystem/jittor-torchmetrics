@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "host": {
-    "passed": 39,
+    "passed": 45,
     "skipped": 0,
     "command": "python tools/run_host_tests.py",
     "python": "3.11",

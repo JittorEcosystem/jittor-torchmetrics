@@ -480,7 +480,7 @@ The local scenarios below are not the complete official capability inventory. Ho
 
 ## Host contracts
 
-39 passed; 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only.
+45 passed; 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only.
 
 ## Discovering feature breadth
 
