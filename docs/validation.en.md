@@ -30,4 +30,3 @@ Run `python tools/run_host_tests.py`; use [testing and reproduction commands](te
 ## Execution summaries
 
 No official candidate execution is registered.
-

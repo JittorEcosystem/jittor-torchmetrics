@@ -8,4 +8,4 @@
 - [Classification](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/accuracy.rst)
 - [Regression](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_squared_error.rst)
 
-[自动发现的官方测试/功能](../upstream/catalog.json) 是待验收候选，不是已支持功能列表。
+[自动发现的官方测试/功能](../upstream/catalog.json) 列出原始上游测试与功能声明。

@@ -12,7 +12,7 @@ Integrate a pinned **TorchMetrics** release with **Jittor + jittor-compat**. Aft
 | Jittor / jittor-compat | 2.0.2 |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**49 host contract and tool tests pass**. No official candidate runtime tests, numerical device acceptance or performance results have been recorded. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples; listing does not establish support.
+**49 host contract and tool tests pass**. No official candidate runtime tests, numerical device acceptance or performance results have been recorded. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
 
 ## Getting started
 
@@ -43,6 +43,6 @@ tools/                Test, benchmark and maintenance tools
 docs/                 User and maintainer documentation
 ```
 
-Maintain one repository per downstream project. General computation belongs in Jittor; public Torch semantics belong in compat. Other adapters can reuse this layout and maintenance approach, but must establish their own support claims through testing.
+Maintain one repository per downstream project. General computation belongs in Jittor; public Torch semantics belong in compat. Integration code and library-specific tests are maintained in this repository.
 
 [License](LICENSE.txt) · [Official TorchMetrics](https://github.com/Lightning-AI/torchmetrics)

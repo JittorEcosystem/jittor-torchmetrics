@@ -8,4 +8,4 @@ Reuse upstream documentation; this repository explains only Jittor setup and val
 - [Classification](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/classification/accuracy.rst)
 - [Regression](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/regression/mean_squared_error.rst)
 
-[Discovered official tests/features](../upstream/catalog.json) are candidates for acceptance, not a list of supported capabilities.
+[Official source inventory](../upstream/catalog.json) lists the original upstream tests and feature declarations.

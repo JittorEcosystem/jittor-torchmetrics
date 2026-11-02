@@ -2,7 +2,7 @@
 
 [中文](development.md) · [English](development.en.md)
 
-Runtime/private library policies belong here; generic math and Torch semantics belong in Jittor/compat. Keep version/source guards and ownership rollback. Reuse the official API, not another inference interface.
+Runtime/private library policies belong here; generic math and Torch semantics belong in Jittor/compat. Keep version/source guards and ownership rollback. Use the official API.
 
 ```bash
 python tools/upstream_inventory.py
@@ -16,4 +16,4 @@ The host runner uses installed `jittor-compat`, or an explicit `JITTOR_COMPAT_SO
 
 The existing numerical regression is `tests/runtime/test_torchmetrics_compat.py`, intentionally excluded before host collection. Run it separately in the installed candidate environment with `python -m pytest tests/runtime -q`; its numerical support remains unverified here.
 
-Upgrade upstream by importing original files from an exact commit, preserving license headers and fixtures, rebuilding the SHA-256 lock and discovery catalog, then invalidating affected support records. `python tools/upstream_inventory.py --update` only rebuilds the catalog after byte verification; it does not approve changed source bytes. Reports and benchmark artifacts stay outside this checkout.
+Upgrade upstream by importing original files from an exact commit, preserving license headers and fixtures, rebuilding the SHA-256 lock and discovery catalog, then invalidating affected support records. `python tools/upstream_inventory.py --update` only rebuilds the catalog after byte verification. Reports and benchmark artifacts stay outside this checkout.

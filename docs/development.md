@@ -16,4 +16,4 @@ host 执行器读取已安装的 `jittor-compat` 或显式的 `JITTOR_COMPAT_SOU
 
 已有数值回归为 `tests/runtime/test_torchmetrics_compat.py`，host 在收集前明确排除。安装候选环境后用 `python -m pytest tests/runtime -q` 单独运行；此处未授予数值支持。
 
-升级上游时从确切提交导入原件，保留许可证头和 fixtures，重建 SHA-256 lock、发现目录并使受影响支持记录失效。`python tools/upstream_inventory.py --update` 仅在逐文件字节校验后重建目录，不批准被改动的上游源码。原始报告和测速产物放仓外。
+升级上游时从确切提交导入原件，保留许可证头和 fixtures，重建 SHA-256 lock、发现目录并使受影响支持记录失效。`python tools/upstream_inventory.py --update` 仅在逐文件字节校验后重建目录。原始报告和测速产物放仓外。

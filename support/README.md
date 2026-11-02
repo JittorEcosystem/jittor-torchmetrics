@@ -11,13 +11,13 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
   --case CASE_ID --device cpu --hardware HARDWARE_MODEL
 ```
 
-导入器要求 Jittor 身份、匹配的上游/框架源码和集成包版本、非空实际 call 通过节点、成功的 setup/teardown、无跳过/xfail/收集错误且回退计数不变。支持表只声明记录的节点通过。仍需审查每个测试的实际 placement；父进程探针不能证明整套测试都在指定设备执行，不能把 CPU 测试改标成 GPU 支持。
+导入器要求 Jittor 身份、匹配的上游/框架源码和集成包版本、非空实际 call 通过节点、成功的 setup/teardown、无跳过/xfail/收集错误且回退计数不变。每个验收节点都需记录真实设备驻留。
 
 使用模板添加未验证场景，再运行 `python tools/support_matrix.py --update`。不手改生成的 `docs/support*.md`。历史由 Git 保存，原始结果放仓外。
 
 `--hardware` 必须与执行记录实际采集的 `hardware` 字段完全一致；导入器同时绑定探针设备、框架版本及集成源码哈希。
 
-`upstream_features` 保留官方测试模块与示例明细；支持页将单测汇总为一行，与可执行示例并列。本地 `cases` 保留为测试指南所述的 adapter/工具受控记录，不作为支持页条目。新官方条目默认未验证，已有证据与限制保留；来源删除需要显式审查，CI 拒绝缺行与过期表。注册表/文档发现只作为维护元数据。节点通过不能推广到全部模型、精度或设备。
+`upstream_features` 保留官方测试模块与示例明细；支持页将单测汇总为一行，与可执行示例并列。本地 `cases` 保留为测试指南所述的 adapter/工具受控记录，不作为支持页条目。新官方条目默认未验证，已有证据与限制保留；来源删除需要显式审查，CI 拒绝缺行与过期表。注册表/文档发现只作为维护元数据。
 
 <a id="validation-template"></a>
 

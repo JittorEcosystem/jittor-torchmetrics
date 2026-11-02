@@ -68,26 +68,26 @@ def acceptance_criteria(english=False):
     if english:
         return [
             '## Acceptance criteria and status meanings', '',
-            '**Unverified** means matching evidence is absent or does not reach the required depth; it does not mean unsupported. **Failure** means an executed check violated its stated assertion. **Blocked** means a prerequisite prevented execution. **Not applicable** requires a scenario-specific reason (for example, no backward requirement for a pure inference claim).', '',
+            '**Unverified** means evidence is pending at the required depth. **Failure** means an executed check violated its stated assertion. **Blocked** means a prerequisite prevented execution. **Not applicable** requires a scenario-specific reason (for example, no backward requirement for a pure inference claim).', '',
             '| Depth | Required evidence |', '|---|---|',
             '| Host | Tool, fixture, metadata and package contracts only; no numerical or device acceptance. |',
-            '| L1: execution | The actual official API completes without errors on the claimed device. Import/collection alone is insufficient; successful execution does not establish numerical agreement. |',
+            '| L1: execution | The actual official API completes without errors on the claimed device. |',
             '| L2: numerical agreement | An independent native PyTorch reference uses the same upstream version, checkpoint, all parameters and buffers, inputs, seed, dtype and device. Compare forward outputs/logits/loss as applicable; metrics require outputs and accumulated state. Differentiable/training claims also compare all relevant input and parameter gradients, including matching None/zero/NaN/Inf semantics. Declare per-dtype atol/rtol; agreement need not be bitwise equality. Inference-only backward may be not applicable with a reason. |',
             '| L3: training | L2 plus multi-step loss, parameter and optimizer-state trajectories; include save/reload continuation wherever claimed. A single forward/backward or decreasing loss alone is insufficient. |',
             '| L4: performance | Correctness at the required depth plus realistic workload sizes, synchronized warm measurements, peak memory, independent baselines and declared acceptance thresholds. Merely recording timings is insufficient. |', '',
-            '**Device placement and zero fallback are mandatory at every applicable level**, not a final badge. Compare CPU with native CPU; CUDA, ROCm and Ascend each need separate evidence on exact recorded hardware. A parent-process device probe cannot prove every node or subprocess placement. Host-only checks cannot claim any device level.', '',
+            '**Every applicable level requires device placement and zero fallback.** Compare CPU with native CPU; CUDA, ROCm and Ascend each need separate evidence on exact recorded hardware. Record placement for each node and subprocess.', '',
             '`bounded_pass` means the recorded nodes passed their official assertions.', '',
         ]
     return [
         '## 验收标准与状态含义', '',
-        '**未验证**表示没有匹配证据，或证据尚未达到所需深度，不等于不支持。**失败**表示实际执行违反了声明的断言；**阻塞**表示前置条件阻止执行；**不适用**必须写明场景理由（例如纯推理声明不要求反向）。', '',
+        '**未验证**表示所需深度的证据待完成。**失败**表示实际执行违反了声明的断言；**阻塞**表示前置条件阻止执行；**不适用**必须写明场景理由（例如纯推理声明不要求反向）。', '',
         '| 深度 | 所需证据 |', '|---|---|',
         '| Host | 仅工具、fixture、元数据与打包契约，不是数值或设备验收。 |',
-        '| L1：可执行 | 在声明设备上真实调用官方 API，完成且无错误。仅导入或收集测试不足；能运行不代表数值一致。 |',
+        '| L1：可执行 | 在声明设备上真实调用官方 API，完成且无错误。 |',
         '| L2：数值一致 | 独立原生 PyTorch 参考使用相同上游版本、checkpoint、全部参数与 buffers、输入、seed、dtype 和设备。按场景比较前向输出/logits/loss；指标库比较输出与累积状态。可微或训练声明还必须比较全部相关输入梯度与参数梯度，包括 None/零/NaN/Inf 语义一致。逐 dtype 声明 atol/rtol，不要求逐位相等；纯推理的反向可注明理由后标为不适用。 |',
         '| L3：可训练 | 在 L2 基础上比较多步 loss、参数与优化器状态轨迹；声明保存/恢复能力时，还需验证 save/reload 后继续训练。单次前向反向或仅 loss 下降不足。 |',
         '| L4：性能验收 | 满足所需正确性深度，再用真实规模任务、同步预热测量、峰值内存、独立基线和预先声明的阈值验收；只有计时结果不足。 |', '',
-        '**真实设备 placement 与零 fallback 是各适用等级的共同要求**，不是最后才补的标签。CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。父进程探针不能证明每个测试节点或子进程的设备；host 检查不能获得设备等级。', '',
+        '**各适用等级都要求真实设备 placement 与零 fallback。**CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。记录每个测试节点及子进程的真实设备。', '',
         '`bounded_pass` 表示记录中的节点通过其官方断言。', '',
     ]
 
@@ -103,10 +103,10 @@ def render_details(scope, results, lock, catalog, english=False):
            (f'Official candidate records: {len(runs)}; recorded node executions: {node_count}.' if english else f'官方候选端记录：{len(runs)} 份；记录内节点执行数：{node_count}。'),'']
     if results.get('reference_checks'):
         ref=results['reference_checks']
-        lines += [(f"Native reference only: {ref.get('passed',0)} official nodes passed; this does not grant candidate support." if english else f"仅原生参考：{ref.get('passed',0)} 个官方节点通过，不授予候选端支持。"),'']
+        lines += [(f"Native reference only: {ref.get('passed',0)} official nodes passed." if english else f"仅原生参考：{ref.get('passed',0)} 个官方节点通过。"),'']
     lines += [('Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing'+suffix+'.md) for official executions and their limits.' if english else '执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing'+suffix+'.md)。'),'']
     lines += acceptance_criteria(english)
-    lines += [('**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.' if english else '**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。'),'']
+    lines += [('**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. The selected configuration defines the acceptance scope. Other configurations remain unverified; partial verification records the covered configurations.' if english else '**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。以选定配置为验收范围。其他配置保持未验证；部分验证记录已覆盖的配置。'),'']
     lines += sections(scope,lock,english)
     return '\n'.join(lines)
 
