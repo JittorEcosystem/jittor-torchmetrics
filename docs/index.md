@@ -8,3 +8,5 @@
 - [测速](benchmarks.md)
 - [官方教程](upstream-guide.md)
 - [维护](development.md)
+
+- [验证记录](validation.md)

@@ -216,7 +216,7 @@ def test_generated_matrix_displays_capability_limitations():
     row['limitations']='requires explicit review'
     scope['upstream_features'].append(row)
     for english in (False,True):
-        assert 'requires explicit review' in support_matrix.render(scope,results,lock,catalog,english)
+        assert 'requires explicit review' in support_matrix.render_details(scope,results,lock,catalog,english)
 
 
 @pytest.mark.parametrize('field',['sources','discovery_ids'])
@@ -246,7 +246,7 @@ def test_matrix_starts_with_tests_and_defines_acceptance_depth(english):
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
     lock,catalog=upstream_inventory.check()
-    text=support_matrix.render(scope,results,lock,catalog,english)
+    text=support_matrix.render_details(scope,results,lock,catalog,english)
     first='Unit tests and current acceptance' if english else '单测与当前验收'
     contracts='Acceptance criteria' if english else '验收标准'
     inventory='Tests and examples' if english else '单测与示例'
@@ -286,6 +286,6 @@ def test_representative_configuration_does_not_require_all_models():
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
     lock,catalog=upstream_inventory.check()
-    text=support_matrix.render(scope,results,lock,catalog,True)
+    text=support_matrix.render_details(scope,results,lock,catalog,True)
     assert 'Passing every script or model in a directory is not required' in text
     assert 'not failure of the representative configuration' in text

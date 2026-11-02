@@ -18,3 +18,9 @@ Unverified scenarios can be added using the template and `python tools/support_m
 `--hardware` must exactly match the measured `hardware` field in the run. The importer also binds probe placement, framework versions and integration source hashes.
 
 `upstream_features` retains official test-module and example records; the support page aggregates tests into one row alongside executable examples. Local `cases` remain controlled adapter/tool records described in the testing guide, not support-page rows. New official rows start unverified; existing evidence and limits remain intact. Removed sources require explicit review and CI rejects missing or stale rows. Registry/doc discovery remains maintenance metadata only. Selected nodes never accept all models, precisions or devices.
+
+<a id="validation-template"></a>
+
+## Validation template
+
+`tasks.json` supplies reviewed Chinese/English task names only. Scope and results remain the sole evidence source. `python tools/support_matrix.py --update` regenerates both support and validation pages; CI rejects stale pages or task-name/anchor mismatches. Keep the support page concise: one unit-test row plus task rows, each device linked to a stable validation section. Validation records retain selection, results, readable execution summaries and uncovered configurations. Plans, failures and not-applicable reasons must remain visible; partial negative evidence never rejects a whole task. Acceptance criteria and reproduction belong in testing or validation, not extra support sections.

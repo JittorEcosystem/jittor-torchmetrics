@@ -26,6 +26,7 @@ Integrate a pinned **TorchMetrics** release with **Jittor + jittor-compat**. Aft
 |---|---|
 | Install and try the integration | [Installation and usage](docs/quickstart.en.md) |
 | Check a feature or chip | [Feature and hardware support](docs/support.en.md) |
+| Inspect selected configurations and execution evidence | [Validation records](docs/validation.en.md) |
 | Run tests and inspect current acceptance | [Testing](docs/testing.en.md) |
 | Compare latency and throughput | [Benchmarks](docs/benchmarks.en.md) |
 | Maintain this integration or start another | [Development](docs/development.en.md) |

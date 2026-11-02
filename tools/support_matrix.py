@@ -92,7 +92,7 @@ def acceptance_criteria(english=False):
     ]
 
 
-def render(scope, results, lock, catalog, english=False):
+def render_details(scope, results, lock, catalog, english=False):
     suffix='.en' if english else ''
     host=results.get('host',{})
     runs=results['official_runs']
@@ -100,7 +100,7 @@ def render(scope, results, lock, catalog, english=False):
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'',
            '[中文](support.md) · [English](support.en.md)','',
            '## '+('Unit tests and current acceptance' if english else '单测与当前验收'),'',
-           (f"Host: {host.get('passed',0)} passed, {host.get('skipped',0)} skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance." if english else f"Host：{host.get('passed',0)} 项通过、{host.get('skipped',0)} 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。"),'',
+           (f"Recorded host: {host.get('passed',0)} passed, {host.get('skipped',0)} skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance." if english else f"已记录 Host：{host.get('passed',0)} 项通过、{host.get('skipped',0)} 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。"),'',
            (f'Official candidate records: {len(runs)}; recorded node executions: {node_count}. Counts retain each record’s original scope, not L2/L3 acceptance.' if english else f'官方候选端记录：{len(runs)} 份；记录内节点执行数：{node_count}。计数保留每份记录的原始范围，不等于 L2/L3 验收。'),'']
     if results.get('reference_checks'):
         ref=results['reference_checks']
@@ -110,6 +110,24 @@ def render(scope, results, lock, catalog, english=False):
     lines += [('**Representative-configuration acceptance**: Before execution, choose a representative script, model/checkpoint, dtype, device, tolerances and target acceptance level that the current hardware can run, then compare against an independent native PyTorch reference with the same configuration. Metric tasks may omit a model/checkpoint but must identify the metric, inputs and state. Passing every script or model in a directory is not required. Unselected configurations or those without suitable hardware remain unverified, are not failures and do not block acceptance of the selected representative configuration. A pass applies only to the recorded configuration, not other models. “Partial” describes limited task coverage, not failure of the representative configuration.' if english else '**代表配置验收**：每项任务在运行前选择当前硬件可执行的代表脚本、模型/checkpoint、dtype、device、容差及目标验收等级，并与相同配置的独立原生 PyTorch 参考比较。指标任务可不涉及模型/checkpoint，但须声明具体指标、输入和状态。无需跑通整个目录的所有脚本或模型；未选择或缺少硬件的配置保持未验证，不记为失败，也不阻塞已选代表配置的验收。通过结论仅覆盖记录的配置，不外推其他模型。“部分”表示任务覆盖范围有限，不表示代表配置验收失败。'),'']
     lines += sections(scope,lock,english)
     return '\n'.join(lines)
+
+def report_inputs(scope):
+    from validation_report import make_tasks
+    lock=json.loads((ROOT/'upstream/lock.json').read_text())
+    names=json.loads((ROOT/'support/tasks.json').read_text())
+    return make_tasks(scope,lock,names)
+
+def render(scope, results, lock, catalog, english=False):
+    from validation_report import support
+    return support(report_inputs(scope),results,english)
+
+def render_validation(scope, results, lock, catalog, english=False):
+    from validation_report import validation
+    details=render_details(scope,results,lock,catalog,english)
+    heading="## Tests and examples" if english else "## 单测与示例"
+    intro=details.split(heading,1)[0]
+    intro=intro[intro.index("## "):]
+    return validation(report_inputs(scope),results,english,intro)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
@@ -149,6 +167,9 @@ def main():
         content=render(scope,results,lock,catalog,english)
         if args.update or args.record:path.write_text(content)
         elif path.read_text()!=content:raise ValueError('support page is stale; regenerate with --update')
+        path=ROOT/'docs'/('validation.en.md' if english else 'validation.md');content=render_validation(scope,results,lock,catalog,english)
+        if args.update or args.record:path.write_text(content)
+        elif not path.exists() or path.read_text()!=content:raise ValueError('validation page is stale; regenerate with --update')
     print('Support source/evidence/table consistency verified')
 
 if __name__=='__main__':main()
