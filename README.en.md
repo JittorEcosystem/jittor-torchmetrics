@@ -28,3 +28,5 @@ examples/             Official API examples
 tools/                Tests, benchmarks and consistency checks
 docs/                 Usage and maintenance
 ```
+
+The [support matrix](docs/support.en.md) starts with the complete discovered official capability groups and expandable source-backed entries; local adapter/tool scenarios are a separate appendix. Discovery is not acceptance.

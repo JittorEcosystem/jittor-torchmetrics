@@ -169,3 +169,48 @@ def test_device_source_and_framework_identity_are_bound(fault):
     elif fault=='core-version':record['versions']['jittor']='wrong'
     elif fault=='runtime-hash':record['runtime_files_sha256']={}
     with pytest.raises(ValueError):support_matrix.validate_evidence(record,case,'cpu',lock)
+
+
+def test_official_capabilities_refresh_without_promoting_or_erasing():
+    import feature_inventory
+    _,catalog=upstream_inventory.check()
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    fresh=feature_inventory.refresh(scope,catalog)
+    assert fresh==scope and len(fresh['upstream_features'])>100
+    row=fresh['upstream_features'][0]
+    row['limitations']='Explicitly reviewed limitation'
+    row['backends']['cpu']={'status':'bounded_pass','run_id':'keep-me'}
+    updated=feature_inventory.refresh(fresh,catalog)
+    assert updated['upstream_features'][0]['backends']['cpu']['run_id']=='keep-me'
+    assert updated['upstream_features'][0]['limitations']==row['limitations']
+    fresh['upstream_features'].pop()
+    restored=feature_inventory.refresh(fresh,catalog)
+    assert all(c['status']=='unverified' for c in restored['upstream_features'][-1]['backends'].values())
+    assert restored!=fresh
+
+
+def test_disappearing_capability_needs_explicit_review():
+    import feature_inventory
+    _,catalog=upstream_inventory.check()
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    scope['upstream_features'].append(dict(id='upstream:removed'))
+    with pytest.raises(ValueError,match='disappeared'):
+        feature_inventory.refresh(scope,catalog)
+
+
+def test_official_capability_claim_uses_existing_evidence_gate():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    lock,_=upstream_inventory.check()
+    scope['upstream_features'][0]['backends']['cpu']={'status':'bounded_pass','run_id':'invented'}
+    with pytest.raises(ValueError,match='execution record'):
+        support_matrix.validate(scope,results,lock)
+
+
+def test_generated_matrix_displays_capability_limitations():
+    scope=json.loads((ROOT/'support/scope.json').read_text())
+    results=json.loads((ROOT/'support/results.json').read_text())
+    lock,catalog=upstream_inventory.check()
+    scope['upstream_features'][0]['limitations']='requires explicit review'
+    for english in (False,True):
+        assert 'requires explicit review' in support_matrix.render(scope,results,lock,catalog,english)

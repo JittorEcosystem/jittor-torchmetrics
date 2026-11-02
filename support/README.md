@@ -16,3 +16,5 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
 使用模板添加未验证场景，再运行 `python tools/support_matrix.py --update`。不手改生成的 `docs/support*.md`。历史由 Git 保存，原始结果放仓外。
 
 `--hardware` 必须与执行记录实际采集的 `hardware` 字段完全一致；导入器同时绑定探针设备、框架版本及集成源码哈希。
+
+`upstream_features` 是官方能力范围；`cases` 保留 adapter/工具附表。`--update` 将新条目设为未验证，保留已有证据与限制。来源消失的条目必须显式审查删除；普通 CI 拒绝缺行及过期表。只有文档/注册表依据的条目，需先添加审查过的原始测试路径再导入证据。节点通过不代表所有模型、精度或设备组合通过。

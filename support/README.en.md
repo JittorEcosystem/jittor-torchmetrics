@@ -16,3 +16,5 @@ The importer requires Jittor identity, matching upstream/framework source and in
 Unverified scenarios can be added using the template and `python tools/support_matrix.py --update`. Do not hand-edit generated `docs/support*.md`. History is in Git; raw result files stay outside the repository.
 
 `--hardware` must exactly match the measured `hardware` field in the run. The importer also binds probe placement, framework versions and integration source hashes.
+
+`upstream_features` is the official capability inventory; `cases` retains the adapter/tool appendix. `--update` discovers new rows as unverified and preserves existing evidence and limitations. Removed source rows require explicit review/removal; normal CI rejects missing rows and stale tables. For documentation/registry-only entries, add reviewed original test paths before importing evidence. Passing selected nodes never accepts every model, precision or device combination.

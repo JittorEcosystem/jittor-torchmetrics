@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 from upstream_inventory import check, ROOT
+from feature_inventory import refresh, sections
 
 DEVICES=('cpu','cuda','rocm','ascend')
 
@@ -47,7 +48,9 @@ def validate_evidence(record, case, device, lock):
     return sorted(calls)
 
 def validate(scope, results, lock):
-    for case in scope['cases']:
+    for case in scope['cases']+scope.get('upstream_features',[]):
+        if any(path not in lock['files'] or not path.startswith('tests/') for path in case['official_paths']):
+            raise ValueError('Unknown original test mapping')
         if set(case['backends'])!=set(DEVICES):
             raise ValueError('scenario must list every hardware backend')
         for device,claim in case['backends'].items():
@@ -68,6 +71,7 @@ def render(scope, results, lock, catalog, english=False):
            ('Hardware acceptance requires real execution. Host fixture contracts and discovered features do not grant numerical support.' if english else '硬件支持需要真实执行；host fixture 契约和自动发现的功能不授予数值支持。'),'',
            ('Current official candidate runs: '+str(len(results['official_runs'])) if english else '当前官方候选端执行记录：'+str(len(results['official_runs']))),'',
            '| '+('Scenario' if english else '场景')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
+    lines=lines[:-2]+sections(scope,lock,english)+lines[-2:]
     for case in scope['cases']:
         cells=[]
         for device in DEVICES:
@@ -75,7 +79,9 @@ def render(scope, results, lock, catalog, english=False):
             if claim['status']=='bounded_pass':
                 cells.append(('Passed listed nodes only' if english else '仅列出节点通过')+'<br>'+claim['hardware'])
             else:cells.append('Unverified' if english else '未验证')
-        lines.append('| '+case['title']['en' if english else 'zh']+' | '+' | '.join(cells)+' |')
+        title=case['title']['en' if english else 'zh']
+        if case.get('limitations'):title+='<br>'+case['limitations'].replace('|','/').replace('\n',' ')
+        lines.append('| '+title+' | '+' | '.join(cells)+' |')
     host=results.get('host',{})
     lines+=['','## '+('Host contracts' if english else 'Host 契约'),'',
             (str(host.get('passed',0))+' passed; '+str(host.get('skipped',0))+' skipped. Controlled fixtures, package/import boundaries and tool negative tests only.' if english else str(host.get('passed',0))+' 项通过，'+str(host.get('skipped',0))+' 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试。'),'',
@@ -99,10 +105,14 @@ def main():
     lock,catalog=check()
     scope_path=ROOT/'support/scope.json';results_path=ROOT/'support/results.json'
     scope=json.loads(scope_path.read_text());results=json.loads(results_path.read_text())
+    refreshed=refresh(scope,catalog)
+    if not args.update and not args.record and refreshed!=scope:
+        raise ValueError('Official capability rows missing or stale; regenerate and review')
+    scope=refreshed
     if args.record:
         if not args.case or not args.device or not args.hardware:
             parser.error('--record needs --case, --device and --hardware')
-        case=next(c for c in scope['cases'] if c['id']==args.case)
+        case=next(c for c in scope['cases']+scope['upstream_features'] if c['id']==args.case)
         raw=args.record.read_bytes();record=json.loads(raw)
         nodes=validate_evidence(record,case,args.device,lock)
         if args.hardware!=record['hardware']:
@@ -115,6 +125,8 @@ def main():
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
         results_path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
     validate(scope,results,lock)
+    if args.update:
+        scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
     for english in (False,True):
         path=ROOT/'docs'/('support.en.md' if english else 'support.md')
         content=render(scope,results,lock,catalog,english)
