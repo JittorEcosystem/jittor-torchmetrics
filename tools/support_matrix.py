@@ -107,25 +107,7 @@ def render(scope, results, lock, catalog, english=False):
         lines += [(f"Native reference only: {ref.get('passed',0)} official nodes passed; this does not grant candidate support." if english else f"仅原生参考：{ref.get('passed',0)} 个官方节点通过，不授予候选端支持。"),'']
     lines += [('Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing'+suffix+'.md) for official executions and their limits.' if english else '执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing'+suffix+'.md)。'),'']
     lines += acceptance_criteria(english)
-    lines += ['## '+('Adapter and tool contract checks' if english else 'Adapter 与工具契约检查'),'',
-              ('These local scenarios are not the full upstream capability inventory.' if english else '以下本仓场景不是上游能力全集。'),'',
-              '| '+('Scenario' if english else '场景')+' | CPU | CUDA | ROCm | Ascend |','|---|---|---|---|---|']
-    for case in scope['cases']:
-        cells=[]
-        for device in DEVICES:
-            claim=case['backends'][device]
-            cells.append(('Passed listed nodes only' if english else '仅列出节点通过')+'<br>'+claim['hardware'] if claim['status']=='bounded_pass' else ('Unverified' if english else '未验证'))
-        title=case['title']['en' if english else 'zh']
-        if case.get('limitations'):title+='<br>'+case['limitations'].replace('|','/').replace('\n',' ')
-        lines.append('| '+title+' | '+' | '.join(cells)+' |')
-    lines += ['']+sections(scope,lock,english)
-    counts={}
-    for item in catalog['entries']:counts[item['kind']]=counts.get(item['kind'],0)+1
-    lines += ['## '+('Discovery and maintenance' if english else '发现目录与维护'),'',
-              ('Pinned upstream discovery: ' if english else '固定上游自动发现：')+', '.join(k+'='+str(v) for k,v in sorted(counts.items())), '',
-              ('The [catalog](../upstream/catalog.json) contains overlapping source declarations, documents and test modules, not executed pytest nodes or a support percentage.' if english else '[目录](../upstream/catalog.json) 包含可能重叠的源码声明、文档与测试模块，不是已执行 pytest 节点或支持率。'),'',
-              ('CPU/CUDA execution tools exist; ROCm/Ascend runners are not implemented and remain unverified. Tool availability alone is not device acceptance.' if english else '目前有 CPU/CUDA 执行工具；ROCm/Ascend 执行器尚未实现，保持未验证。工具可用不等于设备验收。'),'',
-              ('Maintain scope/evidence under [support](../support/README'+suffix+'.md), then regenerate this page. Performance claims need separate acceptance.' if english else '在 [support](../support/README'+suffix+'.md) 维护范围与证据，再生成本页。性能声明需要单独验收。'),'']
+    lines += sections(scope,lock,english)
     return '\n'.join(lines)
 
 def main():

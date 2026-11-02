@@ -14,6 +14,10 @@ def derive(snapshot, lock):
         path = Path(relative)
         if relative.startswith('tests/') and path.name.startswith('test_') and path.suffix == '.py':
             entries.append(dict(id=relative, kind='test_module', source=relative, category='/'.join(path.parts[1:-1]) or 'root', url=url+relative))
+        elif relative.startswith('examples/') and path.suffix == '.py':
+            tree=ast.parse((snapshot/relative).read_text())
+            runnable=any(isinstance(node,ast.If) and isinstance(node.test,ast.Compare) and any(isinstance(part,ast.Name) and part.id=='__name__' for part in ast.walk(node.test)) and any(isinstance(part,ast.Constant) and part.value=='__main__' for part in ast.walk(node.test)) for node in tree.body)
+            entries.append(dict(id=relative,kind='example',source=relative,runnable=runnable,url=url+relative))
         elif relative.startswith('docs/') and path.suffix in ('.md', '.rst'):
             entries.append(dict(id=relative, kind='documentation', source=relative, url=url+relative))
         elif relative.startswith('src/') and path.suffix == '.py':

@@ -22,3 +22,14 @@ Pass explicit snapshot paths/node IDs after options to replace the selection. `-
 Run reference tests with `--backend torch` in a separate environment containing the same upstream version. Install its native Torch requirements independently. The runner rejects shim contamination and package-version/source mismatches. It does not modify upstream assertions. Optional upstream pytest addopts (doctests/plugins) are cleared for explicit file selection; conftest and fixtures remain active. Offline assets or optional packages required by a chosen file must be prepared; missing prerequisites remain errors/skips, never support.
 
 Evidence records collected nodes, per-phase outcomes, runtime identity and parent fallback counters. An all-skipped/xfail run fails the execution gate. A successful exit alone does not update support; review results and follow [support records](../support/README.en.md). No official runtime suite has been accepted by this template update.
+
+## Local adapter checks
+
+These controlled cases validate private adapter and tooling boundaries only; they do not grant official device support.
+
+- `accuracy`: Classification accuracy
+- `f1`: Precision/recall/F1
+- `regression`: Regression errors
+- `aggregation`: Streaming aggregation
+- `distributed`: Distributed metrics
+- `audio-image-text`: Audio/image/text metrics

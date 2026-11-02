@@ -245,12 +245,20 @@ def test_matrix_starts_with_tests_and_defines_acceptance_depth(english):
     lock,catalog=upstream_inventory.check()
     text=support_matrix.render(scope,results,lock,catalog,english)
     first='Unit tests and current acceptance' if english else '单测与当前验收'
-    contracts='Adapter and tool contract checks' if english else 'Adapter 与工具契约检查'
-    inventory='Official capability inventory' if english else '官方能力范围'
-    assert text.index(first)<text.index(contracts)<text.index(inventory)
+    contracts='Acceptance criteria' if english else '验收标准'
+    inventory='Official tests' if english else '官方测试'
+    assert text.index("## "+first)<text.index("## "+contracts)<text.index("## "+inventory)
     assert text.split('## ')[1].startswith(first)
     for required in ('L1','L2','L3','L4','atol/rtol','NaN/Inf','bounded_pass','fallback'):
         assert required in text
     assert ('all relevant input and parameter gradients' if english else '全部相关输入梯度与参数梯度') in text
     assert ('does not mean unsupported' if english else '不等于不支持') in text
     assert ('optimizer-state trajectories' if english else '优化器状态轨迹') in text
+
+
+def test_support_discovery_excludes_internal_symbols_and_helpers():
+    import feature_inventory
+    catalog={'entries':[{'id':kind+source,'kind':kind,'source':source,'runnable':runnable} for kind,source,runnable in [('test_module','tests/models/foo/test_foo.py',False),('example','examples/a/run.py',True),('example','examples/b/run.py',True),('example','examples/helper.py',False),('documentation','docs/run.md',True),('static_registry','src/map.py',True)]]}
+    rows=feature_inventory.discover(catalog)
+    assert [row['sources'][0] for row in rows]==['tests/models/foo/test_foo.py','examples/a/run.py','examples/b/run.py']
+    assert len({row['id'] for row in rows})==3
