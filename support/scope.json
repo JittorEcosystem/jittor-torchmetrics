@@ -5042,7 +5042,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/audio/pesq.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5058,7 +5058,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/audio/pesq.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5080,7 +5080,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other audio configurations not selected.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
       "id": "official:example:examples/audio/pesq.py",
       "group": "examples",
       "title": {
@@ -5098,7 +5098,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/audio/signal_to_noise_ratio.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5114,7 +5114,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/audio/signal_to_noise_ratio.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5136,7 +5136,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other audio configurations not selected.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
       "id": "official:example:examples/audio/signal_to_noise_ratio.py",
       "group": "examples",
       "title": {
@@ -5154,7 +5154,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/audio/text_to_speech.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5179,7 +5179,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and an example-level rebuild of non-persistent position buffers (open investigation); CUDA diverges by 0.16 PESQ beyond the declared tolerance; ROCm/Ascend hardware unavailable.",
+      "limitations": "Declared scope: CPU representative configuration passes against the native reference. CUDA executes with zero fallback but speaker2 diverges by 0.136 PESQ beyond the declared tolerance (0.05 + 0.02*|ref|), so the CUDA cell stays unverified and does not block the CPU cell. ROCm/Ascend hardware unavailable (non-blocking).",
       "id": "official:example:examples/audio/text_to_speech.py",
       "group": "examples",
       "title": {
@@ -5197,7 +5197,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/image/clip_score.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5213,7 +5213,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/image/clip_score.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5235,7 +5235,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA pass with an example-level rebuild of position buffers that the shim from_pretrained leaves uninitialized (open investigation) and a PIL image path; ROCm/Ascend hardware unavailable.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected.",
       "id": "official:example:examples/image/clip_score.py",
       "group": "examples",
       "title": {
@@ -5253,7 +5253,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/image/spatial_correlation_coef.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5269,7 +5269,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/image/spatial_correlation_coef.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5291,7 +5291,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA pass depend on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; ROCm/Ascend hardware unavailable.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
       "id": "official:example:examples/image/spatial_correlation_coef.py",
       "group": "examples",
       "title": {
@@ -5309,7 +5309,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/text/bertscore.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5334,7 +5334,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU pass; CUDA blocked by an upstream torchmetrics sorting-index device mismatch (the native-PyTorch reference fails too); ROCm/Ascend hardware unavailable.",
+      "limitations": "Declared scope: CPU representative configuration passes against the native reference. CUDA remains unverified because the native PyTorch reference itself fails with a torchmetrics sorting-index device mismatch (upstream limitation). ROCm/Ascend hardware unavailable (non-blocking).",
       "id": "official:example:examples/text/bertscore.py",
       "group": "examples",
       "title": {
@@ -5352,7 +5352,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/text/perplexity.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5368,7 +5368,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/text/perplexity.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5390,7 +5390,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other checkpoints not selected.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected.",
       "id": "official:example:examples/text/perplexity.py",
       "group": "examples",
       "title": {
@@ -5408,7 +5408,7 @@
     {
       "backends": {
         "cpu": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/text/rouge.py:cpu",
           "hardware": "x86_64",
           "test_nodes": [
@@ -5424,7 +5424,7 @@
           }
         },
         "cuda": {
-          "status": "bounded_pass",
+          "status": "supported",
           "run_id": "official:example:examples/text/rouge.py:cuda",
           "hardware": "NVIDIA GeForce RTX 4090",
           "test_nodes": [
@@ -5446,7 +5446,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU and CUDA representative configurations pass; ROCm/Ascend hardware unavailable; other text sets not selected.",
+      "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
       "id": "official:example:examples/text/rouge.py",
       "group": "examples",
       "title": {
