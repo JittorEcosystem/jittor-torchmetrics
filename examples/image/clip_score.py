@@ -52,6 +52,32 @@ class _FeatureTensorCLIP:
         return _feature_tensor(self._model.get_text_features(*args, **kwargs))
 
 
+class _PILImageProcessor:
+    """Convert image tensors to PIL before the processor resizes them.
+
+    The Jittor shim ships a torchvision stub whose resize path mixes devices
+    when the image is on CUDA, so both the Jittor candidate and the native
+    reference go through the processor's PIL path instead.  The pixel math is
+    the same preprocessing; only the backend of the resize differs.
+    """
+
+    def __init__(self, processor):
+        self._processor = processor
+
+    def __call__(self, *args, **kwargs):
+        images = kwargs.get("images")
+        if images is not None:
+            converted = []
+            for image in images:
+                if isinstance(image, torch.Tensor):
+                    array = np.asarray(image.cpu())
+                    converted.append(Image.fromarray(array.astype(np.uint8)))
+                else:
+                    converted.append(image)
+            kwargs["images"] = converted
+        return self._processor(*args, **kwargs)
+
+
 def _load_clip():
     model = CLIPModel.from_pretrained(MODEL, local_files_only=True)
     processor = CLIPProcessor.from_pretrained(MODEL, local_files_only=True)

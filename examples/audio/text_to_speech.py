@@ -35,6 +35,9 @@ def _seeded_consistent_dropout(self, inputs_embeds, p):
 SpeechT5SpeechDecoderPrenet._consistent_dropout = _seeded_consistent_dropout
 
 
+# The pipeline otherwise picks cuda whenever a GPU is visible, even for the
+# CPU measurement; the runner publishes the requested device here.
+DEVICE = os.environ.get("TASK_DEVICE", "cpu")
 wire = pipeline("text-to-speech", model="microsoft/speecht5_tts", device=DEVICE)
 
 rng = np.random.RandomState(42)
