@@ -142,6 +142,13 @@ class TestTorchMetricsCompat(unittest.TestCase):
         self.assertEqual(tm_data.dim_zero_cat([torch.tensor(3.0)]).numpy().tolist(), [3.0])
         with self.assertRaises(ValueError):
             tm_data.dim_zero_cat([])
+        # torchmetrics stores reduce helpers such as dim_zero_cat on metric
+        # instances, and its suite pickles metrics; closure replacements must
+        # keep a global identity so pickle can resolve them.
+        import pickle
+        pickle.dumps(tm_data._bincount)
+        pickle.dumps(tm_data.dim_zero_cat)
+        self.assertIs(pickle.loads(pickle.dumps(tm_data.dim_zero_cat)), tm_data.dim_zero_cat)
 
         import torchmetrics.utilities.compute as tm_compute
         tm_accuracy = importlib.import_module("torchmetrics.functional.classification.accuracy")
@@ -164,9 +171,11 @@ class TestTorchMetricsCompat(unittest.TestCase):
 
         y = torch.tensor([[0.0, 1.0, 0.0], [1.0, 2.0, 4.0]], dtype=torch.float32)
         coord = torch.tensor([0.0, 0.5, 2.0], dtype=torch.float32)
+        # numpy 2 renamed trapz to trapezoid; support both runtimes.
+        np_trapz = getattr(np, "trapezoid", None) or getattr(np, "trapz")
         np.testing.assert_allclose(
             torch.trapz(y, coord, dim=1).numpy(),
-            np.trapz(y.numpy(), coord.numpy(), axis=1),
+            np_trapz(y.numpy(), coord.numpy(), axis=1),
             rtol=1e-6,
             atol=1e-6,
         )
