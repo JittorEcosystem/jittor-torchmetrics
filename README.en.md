@@ -12,7 +12,7 @@ Integrate a pinned **TorchMetrics** release with **Jittor + jittor-compat**. Aft
 | Jittor / jittor-compat | 2.0.2 |
 | Adapter | 2.0.0.dev1 (development release) |
 
-**49 host contract and tool tests pass**. No official candidate runtime tests, numerical device acceptance or performance results have been recorded. The [feature and hardware support matrix](docs/support.en.md) combines one unit-test summary with executable examples.
+See [validation records](docs/validation.en.md) for host tooling checks and execution results. The [feature and hardware support matrix](docs/support.en.md) lists device status for unit tests and official example tasks.
 
 ## Getting started
 

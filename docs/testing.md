@@ -47,8 +47,7 @@ python tools/provision_component.py --state-root "$STATE/component" \
 
 准备工具固定官方源码提交与 wheel 字节，创建独立 candidate/oracle 环境，解析并保存
 依赖锁，再运行 `tools/run_component_gate.py`。协议保留固定权重、完整输出和参数/输入
-梯度比较、实际设备观察、零 fallback、源码哈希、独立真实 PyTorch 二进制身份，以及
-TensorDict 三步训练轨迹。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架，
+梯度比较、实际设备观察、零 fallback、源码哈希与独立真实 PyTorch 二进制身份。产物必须位于两个仓库之外。显式 Jittor 源码是被测框架，
 不加载主仓私有测试文件；两个源码仓库必须干净且已提交。`--source-cache` 可复用精确
 匹配的干净上游 Git checkout；依赖准备仍需访问包索引，数值执行阶段离线。
 

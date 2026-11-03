@@ -50,8 +50,7 @@ The provisioner pins official upstream Git and wheel identities, creates separat
 candidate/oracle environments, resolves and saves their package locks, and runs
 `tools/run_component_gate.py`. It preserves fixed weights, full output and
 parameter/input gradient checks, actual device observations, zero fallback,
-source hashes, independent binary PyTorch identity and the TensorDict training
-trajectory. Output must be outside both checkouts. The explicit Jittor source is
+source hashes and independent binary PyTorch identity. Output must be outside both checkouts. The explicit Jittor source is
 the framework under test; no Jittor private test files are loaded. Both source
 checkouts must be clean and committed. `--source-cache` accepts an exact clean
 upstream checkout for offline Git reuse; package provisioning still needs the
