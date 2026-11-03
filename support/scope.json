@@ -5153,7 +5153,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified.",
       "id": "official:example:examples/audio/text_to_speech.py",
       "group": "examples",
       "title": {
@@ -5196,7 +5196,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified.",
       "id": "official:example:examples/image/clip_score.py",
       "group": "examples",
       "title": {
@@ -5239,7 +5239,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified.",
       "id": "official:example:examples/image/spatial_correlation_coef.py",
       "group": "examples",
       "title": {
