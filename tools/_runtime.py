@@ -26,6 +26,7 @@ def runtime_context(backend, device):
     if device not in ('cpu','cuda'):
         raise ValueError('runner currently supports CPU/CUDA only')
     configure(backend)
+    os.environ['TASK_DEVICE'] = device
     import torch
     jt=None
     if backend=='jittor':
@@ -38,6 +39,12 @@ def runtime_context(backend, device):
         if backend=='jittor':
             stack.enter_context(jt.runtime.scope(use_cuda=int(device=='cuda'),backend_fallback='error'))
             before=int(jt.core.backend_fallback_count())
+        if device=='cuda':
+            # The example scripts name no device. Both runtimes default new
+            # tensors to CPU even when CUDA is enabled, so place everything the
+            # script creates -- including weights loaded by transformers -- on
+            # the measured GPU; the probe below then verifies placement.
+            torch.set_default_device('cuda')
         torch,selected,identity=prepare(backend,device)
         identity['placement_scope']='Probe/workload and parent fallback counters; not all official tests or subprocesses.'
         identity['fallback_before']=before
