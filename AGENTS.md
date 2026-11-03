@@ -9,3 +9,5 @@
 - Stage explicit task paths. Do not publish credentials.
 
 - Keep the fixed support template: concise matrix only, unit tests first, named task rows, per-device links to stable validation anchors. Generate paired support and validation pages together with `tools/support_matrix.py`; retain underlying scope/evidence and task names. New claims still require the existing source/device/evidence gates. Never hand-edit generated statuses.
+
+- Follow the vLLM support template: one unit-test row, then official example task directories; bilingual names only in `support/tasks.json`. Every chip state links to a stable validation section. Keep CLI/internal implementation and host summaries out of support rows; put host summaries after task records. Generate both language support and validation pages together, preserving source and evidence identities.

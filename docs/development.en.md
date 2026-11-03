@@ -17,3 +17,5 @@ The host runner uses installed `jittor-compat`, or an explicit `JITTOR_COMPAT_SO
 The existing numerical regression is `tests/runtime/test_torchmetrics_compat.py`, intentionally excluded before host collection. Run it separately in the installed candidate environment with `python -m pytest tests/runtime -q`; its numerical support remains unverified here.
 
 Upgrade upstream by importing original files from an exact commit, preserving license headers and fixtures, rebuilding the SHA-256 lock and discovery catalog, then invalidating affected support records. `python tools/upstream_inventory.py --update` only rebuilds the catalog after byte verification. Reports and benchmark artifacts stay outside this checkout.
+
+Refresh the complete official `examples/` directory with the test snapshot, preserving original bytes and hashes. Gallery scripts execute at module level and need not contain a `__main__` guard. Keep audio, image and text task names in `support/tasks.json`; regenerate support and validation pages together.

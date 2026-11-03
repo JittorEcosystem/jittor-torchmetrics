@@ -5038,6 +5038,246 @@
       "official_paths": [
         "tests/unittests/wrappers/test_transformations.py"
       ]
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/audio/pesq.py",
+      "group": "examples",
+      "title": {
+        "zh": "pesq — examples/audio/pesq.py",
+        "en": "pesq — examples/audio/pesq.py"
+      },
+      "sources": [
+        "examples/audio/pesq.py"
+      ],
+      "discovery_ids": [
+        "examples/audio/pesq.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/audio/signal_to_noise_ratio.py",
+      "group": "examples",
+      "title": {
+        "zh": "signal_to_noise_ratio — examples/audio/signal_to_noise_ratio.py",
+        "en": "signal_to_noise_ratio — examples/audio/signal_to_noise_ratio.py"
+      },
+      "sources": [
+        "examples/audio/signal_to_noise_ratio.py"
+      ],
+      "discovery_ids": [
+        "examples/audio/signal_to_noise_ratio.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/audio/text_to_speech.py",
+      "group": "examples",
+      "title": {
+        "zh": "text_to_speech — examples/audio/text_to_speech.py",
+        "en": "text_to_speech — examples/audio/text_to_speech.py"
+      },
+      "sources": [
+        "examples/audio/text_to_speech.py"
+      ],
+      "discovery_ids": [
+        "examples/audio/text_to_speech.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/image/clip_score.py",
+      "group": "examples",
+      "title": {
+        "zh": "clip_score — examples/image/clip_score.py",
+        "en": "clip_score — examples/image/clip_score.py"
+      },
+      "sources": [
+        "examples/image/clip_score.py"
+      ],
+      "discovery_ids": [
+        "examples/image/clip_score.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/image/spatial_correlation_coef.py",
+      "group": "examples",
+      "title": {
+        "zh": "spatial_correlation_coef — examples/image/spatial_correlation_coef.py",
+        "en": "spatial_correlation_coef — examples/image/spatial_correlation_coef.py"
+      },
+      "sources": [
+        "examples/image/spatial_correlation_coef.py"
+      ],
+      "discovery_ids": [
+        "examples/image/spatial_correlation_coef.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/text/bertscore.py",
+      "group": "examples",
+      "title": {
+        "zh": "bertscore — examples/text/bertscore.py",
+        "en": "bertscore — examples/text/bertscore.py"
+      },
+      "sources": [
+        "examples/text/bertscore.py"
+      ],
+      "discovery_ids": [
+        "examples/text/bertscore.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/text/perplexity.py",
+      "group": "examples",
+      "title": {
+        "zh": "perplexity — examples/text/perplexity.py",
+        "en": "perplexity — examples/text/perplexity.py"
+      },
+      "sources": [
+        "examples/text/perplexity.py"
+      ],
+      "discovery_ids": [
+        "examples/text/perplexity.py"
+      ],
+      "official_paths": []
+    },
+    {
+      "backends": {
+        "cpu": {
+          "status": "unverified"
+        },
+        "cuda": {
+          "status": "unverified"
+        },
+        "rocm": {
+          "status": "unverified"
+        },
+        "ascend": {
+          "status": "unverified"
+        }
+      },
+      "limitations": "",
+      "id": "official:example:examples/text/rouge.py",
+      "group": "examples",
+      "title": {
+        "zh": "rouge — examples/text/rouge.py",
+        "en": "rouge — examples/text/rouge.py"
+      },
+      "sources": [
+        "examples/text/rouge.py"
+      ],
+      "discovery_ids": [
+        "examples/text/rouge.py"
+      ],
+      "official_paths": []
     }
   ]
 }

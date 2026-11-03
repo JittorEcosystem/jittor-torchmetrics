@@ -2,17 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Generated from the same scope and evidence as the support matrix. Each task has a stable section.
+Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
-
-## Unit tests and current acceptance
-
-Recorded host: 49 passed, 0 skipped. Controlled fixtures, package/import boundaries and tool negative tests only; no numerical or device acceptance.
-
-Official candidate records: 0; recorded node executions: 0.
-
-Run `python tools/run_host_tests.py`; use [testing and reproduction commands](testing.en.md) for official executions and their limits.
 
 <a id="unit-tests"></a>
 
@@ -20,13 +12,54 @@ Run `python tools/run_host_tests.py`; use [testing and reproduction commands](te
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | All configurations unverified |
-| CUDA | No configuration recorded | Unverified | — | All configurations unverified |
-| ROCM | No configuration recorded | Unverified | — | All configurations unverified |
-| ASCEND | No configuration recorded | Unverified | — | All configurations unverified |
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-audio"></a>
+
+## Audio quality and speech metrics
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-image"></a>
+
+## Image similarity and image-text metrics
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-text"></a>
+
+## Text generation and semantic metrics
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
 
 <a id="execution-results"></a>
 
 ## Execution summaries
+
+Host contracts: 132 passed, 0 skipped.
 
 No official candidate execution is registered.

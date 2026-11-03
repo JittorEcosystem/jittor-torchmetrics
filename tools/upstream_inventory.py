@@ -17,6 +17,11 @@ def derive(snapshot, lock):
         elif relative.startswith('examples/') and path.suffix == '.py':
             tree=ast.parse((snapshot/relative).read_text())
             runnable=any(isinstance(node,ast.If) and isinstance(node.test,ast.Compare) and any(isinstance(part,ast.Name) and part.id=='__name__' for part in ast.walk(node.test)) and any(isinstance(part,ast.Constant) and part.value=='__main__' for part in ast.walk(node.test)) for node in tree.body)
+            # Sphinx-gallery examples execute their cells at module level.
+            runnable = runnable or any(
+                isinstance(node, (ast.Assign, ast.AnnAssign, ast.Expr))
+                and any(isinstance(part, ast.Call) for part in ast.walk(node))
+                for node in tree.body)
             entries.append(dict(id=relative,kind='example',source=relative,runnable=runnable,url=url+relative))
         elif relative.startswith('docs/') and path.suffix in ('.md', '.rst'):
             entries.append(dict(id=relative, kind='documentation', source=relative, url=url+relative))

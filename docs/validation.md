@@ -2,17 +2,9 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-与支持表由同一份范围和证据生成，每项任务有固定章节。
+按任务和芯片查看代表配置与验证结果。
 
 [支持范围](support.md) · [测试说明](testing.md)
-
-## 单测与当前验收
-
-已记录 Host：49 项通过、0 项跳过。仅受控 fixtures、打包/导入边界与工具负向测试，不是数值或设备验收。
-
-官方候选端记录：0 份；记录内节点执行数：0。
-
-执行 `python tools/run_host_tests.py`；官方测试与复现命令及边界见[测试与验证](testing.md)。
 
 <a id="unit-tests"></a>
 
@@ -20,13 +12,54 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| CUDA | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ROCM | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
-| ASCEND | 尚未登记配置 | 未验证 | — | 全部配置未验证 |
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-audio"></a>
+
+## 音频质量与语音指标
+
+[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-image"></a>
+
+## 图像相似度与图文匹配指标
+
+[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+
+<a id="examples-text"></a>
+
+## 文本生成与语义指标
+
+[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
+
+| 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
+|---|---|---|---|---|
+| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
+| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
+| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
 <a id="execution-results"></a>
 
 ## 执行摘要
+
+主机契约：132 通过，0 跳过。
 
 尚未登记官方候选端执行。

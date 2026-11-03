@@ -1078,6 +1078,62 @@
       "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/docs/source/wrappers/transformations.rst"
     },
     {
+      "id": "examples/audio/pesq.py",
+      "kind": "example",
+      "source": "examples/audio/pesq.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/pesq.py"
+    },
+    {
+      "id": "examples/audio/signal_to_noise_ratio.py",
+      "kind": "example",
+      "source": "examples/audio/signal_to_noise_ratio.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/signal_to_noise_ratio.py"
+    },
+    {
+      "id": "examples/audio/text_to_speech.py",
+      "kind": "example",
+      "source": "examples/audio/text_to_speech.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/text_to_speech.py"
+    },
+    {
+      "id": "examples/image/clip_score.py",
+      "kind": "example",
+      "source": "examples/image/clip_score.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image/clip_score.py"
+    },
+    {
+      "id": "examples/image/spatial_correlation_coef.py",
+      "kind": "example",
+      "source": "examples/image/spatial_correlation_coef.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image/spatial_correlation_coef.py"
+    },
+    {
+      "id": "examples/text/bertscore.py",
+      "kind": "example",
+      "source": "examples/text/bertscore.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/bertscore.py"
+    },
+    {
+      "id": "examples/text/perplexity.py",
+      "kind": "example",
+      "source": "examples/text/perplexity.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/perplexity.py"
+    },
+    {
+      "id": "examples/text/rouge.py",
+      "kind": "example",
+      "source": "examples/text/rouge.py",
+      "runnable": true,
+      "url": "https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/rouge.py"
+    },
+    {
       "id": "tests/integrations/test_lightning.py",
       "kind": "test_module",
       "source": "tests/integrations/test_lightning.py",
