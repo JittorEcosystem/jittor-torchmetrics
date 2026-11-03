@@ -19,10 +19,7 @@ def claim(case,device):
     return value
 
 def task_key(source):
-    parts=source.split('/')
-    if not source.startswith('examples/'):return source,'blob'
-    depth=3 if parts[:2]==['examples','pytorch'] else 2
-    return ('/'.join(parts[:depth]),'tree') if len(parts)>depth else (source,'blob')
+    return source, 'blob'
 def make_tasks(scope,lock,names):
     groups=defaultdict(list);tests=list(scope.get('cases',[]))
     for row in scope['upstream_features']:

@@ -17,24 +17,11 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="examples-text"></a>
+<a id="examples-text-rouge-py"></a>
 
-## Text generation and semantic metrics
+## ROUGE text-generation evaluation
 
-[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
-
-| Device | Selected scope | Result | Evidence | Not covered |
-|---|---|---|---|---|
-| CPU | No configuration recorded | Unverified | — | Unverified |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
-
-<a id="examples-image"></a>
-
-## Image similarity and image-text metrics
-
-[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image)
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/rouge.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -43,11 +30,89 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="examples-audio"></a>
+<a id="examples-text-perplexity-py"></a>
 
-## Audio quality and speech metrics
+## Language-model perplexity
 
-[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/perplexity.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-text-bertscore-py"></a>
+
+## BERTScore semantic similarity
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/bertscore.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-image-clip-score-py"></a>
+
+## CLIP image-text alignment
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image/clip_score.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-image-spatial-correlation-coef-py"></a>
+
+## Image spatial correlation
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/image/spatial_correlation_coef.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-audio-signal-to-noise-ratio-py"></a>
+
+## Audio signal-to-noise ratio
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/signal_to_noise_ratio.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-audio-pesq-py"></a>
+
+## PESQ speech quality
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/pesq.py)
+
+| Device | Selected scope | Result | Evidence | Not covered |
+|---|---|---|---|---|
+| CPU | No configuration recorded | Unverified | — | Unverified |
+| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
+| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
+| Ascend | No configuration recorded | Unverified | — | Unverified |
+
+<a id="examples-audio-text-to-speech-py"></a>
+
+## Text-to-speech evaluation
+
+[Official example](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio/text_to_speech.py)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

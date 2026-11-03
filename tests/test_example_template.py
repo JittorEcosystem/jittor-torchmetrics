@@ -1,4 +1,4 @@
-"""Keep official gallery examples visible as directory tasks."""
+"""Keep official gallery examples visible as semantic metric tasks."""
 import json
 from pathlib import Path
 import sys
@@ -34,9 +34,9 @@ def test_support_uses_vllm_directory_template_and_device_links():
     results=json.loads((ROOT/'support/results.json').read_text())
     tasks=matrix.report_inputs(scope)
     assert tasks[0]['id']=='unit-tests'
-    assert {task['id'] for task in tasks[1:]}=={'examples/audio','examples/image','examples/text'}
+    assert {task['id'] for task in tasks[1:]}=={e['source'] for e in catalog['entries'] if e['kind']=='example' and e['runnable']}
     assert [task['id'] for task in tasks[1:]]==list(json.loads((ROOT/'support/tasks.json').read_text()))
-    assert all('/tree/' in task['url'] for task in tasks[1:])
+    assert all('/blob/' in task['url'] for task in tasks[1:])
     for english in (False,True):
         support=matrix.render(scope,results,lock,catalog,english)
         validation=matrix.render_validation(scope,results,lock,catalog,english)

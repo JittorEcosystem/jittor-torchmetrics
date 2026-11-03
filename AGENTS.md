@@ -13,3 +13,5 @@
 - Follow the vLLM support template: one unit-test row, then official example task directories; bilingual names only in `support/tasks.json`. Every chip state links to a stable validation section. Keep CLI/internal implementation and host summaries out of support rows; put host summaries after task records. Generate both language support and validation pages together, preserving source and evidence identities.
 
 - `support/tasks.json` key order is the sole maintained implementation-priority order. Keep unit tests first, then core everyday workflows before specialized integrations and performance tasks. Both support and validation pages use that order in both languages. Do not sort by path, label or verification status; explicitly place every new task in the reviewed order.
+
+- A modality collection is not one metric task. Flat official examples get one semantic metric task with a real file link; keep script evidence separate and review priority when adding metrics.

@@ -24,3 +24,5 @@ Unverified scenarios can be added using the template and `python tools/support_m
 ## Validation template
 
 `tasks.json` supplies reviewed Chinese/English task names only. Scope and results remain the sole evidence source. `python tools/support_matrix.py --update` regenerates both support and validation pages; CI rejects stale pages or task-name/anchor mismatches. Keep the support page concise: one unit-test row plus task rows, each device linked to a stable validation section. Validation records retain selection, results, readable execution summaries and uncovered configurations. Plans, failures and not-applicable reasons must remain visible; partial negative evidence never rejects a whole task. Acceptance criteria and reproduction belong in testing or validation, not extra support sections.
+
+Group tasks by concrete workflow and keep same-task variants together; flat upstream examples use a real representative file. The order in `tasks.json` runs from common core tasks through extensions and scaling to specialized scenarios.
