@@ -17,6 +17,13 @@ def _publish(module, name, factory, marker):
         return False
     fast = factory(original)
     setattr(fast, marker, original)
+    # Keep the replacement picklable. pickle resolves a function through its
+    # defining module and qualified name; a nested closure fails with
+    # "Can't pickle local object". torchmetrics stores reduce functions such
+    # as dim_zero_cat on metric instances, and its test suite pickles metrics.
+    fast.__module__ = getattr(original, "__module__", module.__name__)
+    fast.__qualname__ = getattr(original, "__qualname__", name)
+    fast.__name__ = getattr(original, "__name__", name)
     replace(module, name, fast, original)
     replace_bound_aliases("torchmetrics", name, original, fast)
     return True

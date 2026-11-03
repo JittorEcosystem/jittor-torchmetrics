@@ -6,18 +6,13 @@ official PESQ metric ranks them against a target voice.  Two speakers are used
 so the CPU comparison stays bounded.
 """
 import json
-import math
 import os
 
 import numpy as np
 import torch
 from torchmetrics.audio import PerceptualEvaluationSpeechQuality
 from transformers import pipeline
-from transformers.models.speecht5.modeling_speecht5 import (
-    SpeechT5ScaledPositionalEncoding,
-    SpeechT5SpeechDecoderPrenet,
-    SpeechT5SinusoidalPositionalEmbedding,
-)
+from transformers.models.speecht5.modeling_speecht5 import SpeechT5SpeechDecoderPrenet
 
 TEST_STRING = "Hello, my dog is cooler than you!"
 TARGET_EMBEDDING = None
@@ -40,34 +35,10 @@ def _seeded_consistent_dropout(self, inputs_embeds, p):
 SpeechT5SpeechDecoderPrenet._consistent_dropout = _seeded_consistent_dropout
 
 
-def _rebuild_position_buffers(model):
-    """Rebuild SpeechT5's non-persistent positional buffers after loading.
-
-    The Jittor torch shim leaves the buffers built inside its
-    ``torch.device("meta")`` construction scope holding recycled memory, so the
-    encoder/decoder positions (and the sinusoidal weights) are garbage.  Native
-    torch keeps the values from ``__init__``; rebuilding them restores the same
-    tensors in both runtimes.
-    """
-    for module in model.modules():
-        if isinstance(module, SpeechT5SinusoidalPositionalEmbedding):
-            module.make_weights(module.num_positions + module.offset, module.embedding_dim, module.padding_idx)
-        elif isinstance(module, SpeechT5ScaledPositionalEncoding):
-            device = module.pe.device
-            pe = torch.zeros(module.max_len, module.dim, device=device)
-            position = torch.arange(0, module.max_len, device=device).unsqueeze(1)
-            div_term = torch.exp(torch.arange(0, module.dim, 2, dtype=torch.long, device=device).float()
-                                 * -(math.log(10000.0) / module.dim))
-            pe[:, 0::2] = torch.sin(position.float() * div_term)
-            pe[:, 1::2] = torch.cos(position.float() * div_term)
-            module.pe = pe.unsqueeze(0)
-
-
 # The pipeline otherwise picks cuda whenever a GPU is visible, even for the
 # CPU measurement; the runner publishes the requested device here.
 DEVICE = os.environ.get("TASK_DEVICE", "cpu")
 wire = pipeline("text-to-speech", model="microsoft/speecht5_tts", device=DEVICE)
-_rebuild_position_buffers(wire.model)
 
 rng = np.random.RandomState(42)
 embeddings = []

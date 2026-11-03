@@ -52,21 +52,6 @@ class _FeatureTensorCLIP:
         return _feature_tensor(self._model.get_text_features(*args, **kwargs))
 
 
-def _repair_position_ids(model):
-    """Rebuild the non-persistent position buffers after loading.
-
-    The Jittor torch shim leaves the int32 position_ids buffers created inside
-    its ``torch.device("meta")`` model-construction scope holding recycled
-    memory, so the positional lookups index with garbage.  Native torch keeps
-    the values it built in ``__init__``; rebuilding them here restores the
-    same tensors in both runtimes.
-    """
-    vision = model.vision_model.embeddings
-    text = model.text_model.embeddings
-    vision.position_ids = torch.arange(vision.num_positions, dtype=torch.long).expand((1, -1))
-    text.position_ids = torch.arange(text.position_embedding.weight.shape[0], dtype=torch.long).expand((1, -1))
-
-
 class _PILImageProcessor:
     """Convert image tensors to PIL before the processor resizes them.
 
@@ -96,7 +81,6 @@ class _PILImageProcessor:
 def _load_clip():
     model = CLIPModel.from_pretrained(MODEL, local_files_only=True)
     processor = CLIPProcessor.from_pretrained(MODEL, local_files_only=True)
-    _repair_position_ids(model)
     return _FeatureTensorCLIP(model), _PILImageProcessor(processor)
 
 

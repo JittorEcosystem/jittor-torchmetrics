@@ -100,9 +100,9 @@ def validate(scope, results, lock):
         if set(case['backends'])!=set(DEVICES):
             raise ValueError('scenario must list every hardware backend')
         for device,claim in case['backends'].items():
-            if claim['status'] not in ('unverified','bounded_pass'):
+            if claim['status'] not in ('unverified','bounded_pass','supported'):
                 raise ValueError('invalid support status')
-            if claim['status']=='bounded_pass':
+            if claim['status'] in ('bounded_pass','supported'):
                 run=results['official_runs'].get(claim.get('run_id'))
                 if run is None:
                     raise ValueError('accepted claim has no execution record')
@@ -123,6 +123,7 @@ def acceptance_criteria(english=False):
             '| L4: performance | Correctness at the required depth plus realistic workload sizes, synchronized warm measurements, peak memory, independent baselines and declared acceptance thresholds. Merely recording timings is insufficient. |', '',
             '**Every applicable level requires device placement and zero fallback.** Compare CPU with native CPU; CUDA, ROCm and Ascend each need separate evidence on exact recorded hardware. Record placement for each node and subprocess.', '',
             '`bounded_pass` means the recorded nodes passed their official assertions.', '',
+            '`supported` means the declared representative configuration is fully covered and passed; other unselected configurations remain unverified.', '',
         ]
     return [
         '## 验收标准与状态含义', '',
@@ -135,6 +136,7 @@ def acceptance_criteria(english=False):
         '| L4：性能验收 | 满足所需正确性深度，再用真实规模任务、同步预热测量、峰值内存、独立基线和预先声明的阈值验收；只有计时结果不足。 |', '',
         '**各适用等级都要求真实设备 placement 与零 fallback。**CPU 对比原生 CPU；CUDA、ROCm、Ascend 分别绑定具体实测硬件。记录每个测试节点及子进程的真实设备。', '',
         '`bounded_pass` 表示记录中的节点通过其官方断言。', '',
+        '`supported` 表示声明的代表配置已完整覆盖并通过，未选择的其他配置保持未验证。', '',
     ]
 
 def render_details(scope, results, lock, catalog, english=False):
@@ -196,7 +198,10 @@ def main():
         run_id=case['id']+':'+args.device
         record['raw_sha256']=hashlib.sha256(raw).hexdigest()
         results['official_runs'][run_id]=record
-        claim=dict(status='bounded_pass',run_id=run_id,hardware=args.hardware,test_nodes=nodes)
+        # A validated example record covers the whole declared representative
+        # configuration, so the claim is Verified rather than listed-nodes only.
+        claim=dict(status='supported' if record.get('kind')=='example' else 'bounded_pass',
+                   run_id=run_id,hardware=args.hardware,test_nodes=nodes)
         if record.get('kind')=='example':
             claim['selection']=dict(script=record['script'],upstream_example=record['upstream_example'],
                                     metrics=[row['metric'] for row in record['assertions']],
