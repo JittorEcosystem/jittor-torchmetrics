@@ -23,6 +23,18 @@ python tools/run_upstream_tests.py --backend jittor --device cpu \
 
 证据记录收集节点、各阶段结果、运行时身份和父进程回退计数。全部跳过/xfail 会使执行门禁失败。审查结果并按 [support 说明](../support/README.md) 更新。
 
+## 代表性任务示例
+
+每项支持任务由 `examples/` 下的代表脚本执行，脚本输出 `RESULT_JSON` 断言。候选记录必须与独立原生 PyTorch 环境用同一脚本、同一 checkpoint、输入与 seed 生成的参考记录在声明容差内一致：
+
+```bash
+python tools/run_example.py --backend jittor --device cpu \
+  --script examples/text/rouge.py --upstream-example examples/text/rouge.py \
+  --reference "$STATE/reference-rouge.json" --evidence "$STATE/official-rouge.json"
+```
+
+参考记录在独立参考环境中用 `--backend torch` 生成。执行器拒绝脚本字节、设备、后端或上游提交不匹配的记录；模型脚本从 `HF_HOME` 本地缓存加载。
+
 ## 本地 adapter 检查
 
 以下受控场景检查私有 adapter 与工具边界。

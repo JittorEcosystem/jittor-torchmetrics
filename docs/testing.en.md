@@ -23,6 +23,18 @@ Run reference tests with `--backend torch` in a separate environment containing 
 
 Evidence records collected nodes, per-phase outcomes, runtime identity and parent fallback counters. An all-skipped/xfail run fails the execution gate. Review results and follow [support records](../support/README.en.md).
 
+## Representative task examples
+
+Each support task runs through a representative script under `examples/`, which prints `RESULT_JSON` assertions. A candidate record must agree within the declared tolerance with a reference record produced by the same script, checkpoint, inputs and seed in an independent native-PyTorch environment:
+
+```bash
+python tools/run_example.py --backend jittor --device cpu \
+  --script examples/text/rouge.py --upstream-example examples/text/rouge.py \
+  --reference "$STATE/reference-rouge.json" --evidence "$STATE/official-rouge.json"
+```
+
+Generate the reference record in the separate reference environment with `--backend torch`. The runner rejects records whose script bytes, device, backend or upstream commit differ; model scripts load from the local `HF_HOME` cache.
+
 ## Local adapter checks
 
 These controlled cases validate private adapter and tooling boundaries only.

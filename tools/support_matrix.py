@@ -8,7 +8,53 @@ from feature_inventory import refresh, sections
 
 DEVICES=('cpu','cuda','rocm','ascend')
 
+def validate_example_evidence(record, case, device, lock):
+    if record.get('kind')!='example':
+        raise ValueError('example claim needs an example execution record')
+    if record.get('backend')!='jittor' or record.get('device')!=device:
+        raise ValueError('evidence backend/device differs from claim')
+    if record.get('upstream_commit')!=lock['commit']:
+        raise ValueError('evidence has a different upstream commit')
+    config=json.loads((ROOT/'compatibility.json').read_text())
+    if record.get('framework_source_commit')!=config['framework_source']['commit']:
+        raise ValueError('framework source differs from the declared integration')
+    if record.get('versions',{}).get(config['package'])!=config['version']:
+        raise ValueError('integration package version differs')
+    for name in ('jittor','jittor-compat'):
+        if record.get('versions',{}).get(name)!=config['framework_source']['version']:
+            raise ValueError('framework package version differs')
+    expected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/config['module']).rglob('*.py')}
+    if record.get('runtime_files_sha256')!=expected:
+        raise ValueError('integration source hashes differ')
+    if record.get('tensor_device','').split(':')[0]!=device or not record.get('hardware'):
+        raise ValueError('measured device or hardware identity differs')
+    if record.get('exit_code')!=0 or record.get('error'):
+        raise ValueError('example did not complete successfully')
+    if record.get('fallback_before') is None or record.get('fallback_after')!=record['fallback_before']:
+        raise ValueError('evidence has no verified zero-fallback interval')
+    if record.get('upstream_example')!=case['sources'][0]:
+        raise ValueError('example record does not belong to this task')
+    script=record.get('script','')
+    if not script.startswith('examples/') or not (ROOT/script).is_file():
+        raise ValueError('example script is not a repository example')
+    if record.get('script_sha256')!=hashlib.sha256((ROOT/script).read_bytes()).hexdigest():
+        raise ValueError('example script bytes changed after execution')
+    assertions=record.get('assertions') or []
+    if not assertions or any(not isinstance(a.get('values'),dict) or not a['values'] for a in assertions):
+        raise ValueError('example produced no metric assertions')
+    reference=record.get('reference') or {}
+    if reference.get('backend')!='torch' or reference.get('device')!=device:
+        raise ValueError('example acceptance needs a native-PyTorch reference on the same device')
+    if reference.get('script_sha256')!=record['script_sha256'] or not reference.get('assertions'):
+        raise ValueError('reference does not cover the same example bytes')
+    comparison=record.get('comparison') or []
+    if len(comparison)!=len(assertions) or not all(row.get('passed') and row.get('values') for row in comparison):
+        raise ValueError('example differs from the native reference beyond declared tolerance')
+    return [script]
+
 def validate_evidence(record, case, device, lock):
+    if record.get('kind')=='example':
+        return validate_example_evidence(record, case, device, lock)
     if record.get('backend')!='jittor' or record.get('device')!=device:
         raise ValueError('evidence backend/device differs from claim')
     if record.get('upstream_commit')!=lock['commit']:
@@ -150,7 +196,12 @@ def main():
         run_id=case['id']+':'+args.device
         record['raw_sha256']=hashlib.sha256(raw).hexdigest()
         results['official_runs'][run_id]=record
-        case['backends'][args.device]=dict(status='bounded_pass',run_id=run_id,hardware=args.hardware,test_nodes=nodes)
+        claim=dict(status='bounded_pass',run_id=run_id,hardware=args.hardware,test_nodes=nodes)
+        if record.get('kind')=='example':
+            claim['selection']=dict(script=record['script'],upstream_example=record['upstream_example'],
+                                    metrics=[row['metric'] for row in record['assertions']],
+                                    reference='native torch '+args.device)
+        case['backends'][args.device]=claim
         validate(scope,results,lock)
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
         results_path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')

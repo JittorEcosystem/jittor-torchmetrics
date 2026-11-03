@@ -15,6 +15,8 @@ The importer requires Jittor identity, matching upstream/framework source and in
 
 Unverified scenarios can be added using the template and `python tools/support_matrix.py --update`. Do not hand-edit generated `docs/support*.md`. History is in Git; raw result files stay outside the repository.
 
+Task example evidence is produced outside the checkout by `tools/run_example.py`; it records the script SHA-256, runtime identity, zero-fallback interval, metric assertions and a same-configuration native-PyTorch reference comparison. Import with `--case official:example:<official example path>`, for example `official:example:examples/text/rouge.py`; records without a native reference or outside the declared tolerance are rejected.
+
 `--hardware` must exactly match the measured `hardware` field in the run. The importer also binds probe placement, framework versions and integration source hashes.
 
 `upstream_features` retains official test-module and example records; the support page aggregates tests into one row alongside executable examples. Local `cases` remain controlled adapter/tool records described in the testing guide, not support-page rows. New official rows start unverified; existing evidence and limits remain intact. Removed sources require explicit review and CI rejects missing or stale rows. Registry/doc discovery remains maintenance metadata only.
