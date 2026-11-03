@@ -5042,7 +5042,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/audio/pesq.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/audio/pesq.py"
+          ],
+          "selection": {
+            "script": "examples/audio/pesq.py",
+            "upstream_example": "examples/audio/pesq.py",
+            "metrics": [
+              "PerceptualEvaluationSpeechQuality"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5072,7 +5085,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/audio/signal_to_noise_ratio.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/audio/signal_to_noise_ratio.py"
+          ],
+          "selection": {
+            "script": "examples/audio/signal_to_noise_ratio.py",
+            "upstream_example": "examples/audio/signal_to_noise_ratio.py",
+            "metrics": [
+              "SignalNoiseRatio"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5102,7 +5128,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/audio/text_to_speech.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/audio/text_to_speech.py"
+          ],
+          "selection": {
+            "script": "examples/audio/text_to_speech.py",
+            "upstream_example": "examples/audio/text_to_speech.py",
+            "metrics": [
+              "SpeechT5+PESQ"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5132,7 +5171,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/image/clip_score.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/image/clip_score.py"
+          ],
+          "selection": {
+            "script": "examples/image/clip_score.py",
+            "upstream_example": "examples/image/clip_score.py",
+            "metrics": [
+              "CLIPScore"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5162,7 +5214,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/image/spatial_correlation_coef.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/image/spatial_correlation_coef.py"
+          ],
+          "selection": {
+            "script": "examples/image/spatial_correlation_coef.py",
+            "upstream_example": "examples/image/spatial_correlation_coef.py",
+            "metrics": [
+              "SpatialCorrelationCoefficient"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5192,7 +5257,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/text/bertscore.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/text/bertscore.py"
+          ],
+          "selection": {
+            "script": "examples/text/bertscore.py",
+            "upstream_example": "examples/text/bertscore.py",
+            "metrics": [
+              "BERTScore"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5222,7 +5300,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/text/perplexity.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/text/perplexity.py"
+          ],
+          "selection": {
+            "script": "examples/text/perplexity.py",
+            "upstream_example": "examples/text/perplexity.py",
+            "metrics": [
+              "Perplexity"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"
@@ -5252,7 +5343,20 @@
     {
       "backends": {
         "cpu": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/text/rouge.py:cpu",
+          "hardware": "x86_64",
+          "test_nodes": [
+            "examples/text/rouge.py"
+          ],
+          "selection": {
+            "script": "examples/text/rouge.py",
+            "upstream_example": "examples/text/rouge.py",
+            "metrics": [
+              "ROUGE"
+            ],
+            "reference": "native torch cpu"
+          }
         },
         "cuda": {
           "status": "unverified"

@@ -15,6 +15,8 @@ python tools/support_matrix.py --record "$STATE/official-smoke.json" \
 
 使用模板添加未验证场景，再运行 `python tools/support_matrix.py --update`。不手改生成的 `docs/support*.md`。历史由 Git 保存，原始结果放仓外。
 
+任务示例证据由 `tools/run_example.py` 在仓外生成，记录脚本 SHA-256、运行时身份、零回退区间、指标断言和同配置原生 PyTorch 参考比较。导入时 `--case` 使用 `official:example:<官方示例路径>`，例如 `official:example:examples/text/rouge.py`；缺少原生参考或超出声明容差的记录不会被接受。
+
 `--hardware` 必须与执行记录实际采集的 `hardware` 字段完全一致；导入器同时绑定探针设备、框架版本及集成源码哈希。
 
 `upstream_features` 保留官方测试模块与示例明细；支持页将单测汇总为一行，与可执行示例并列。本地 `cases` 保留为测试指南所述的 adapter/工具受控记录，不作为支持页条目。新官方条目默认未验证，已有证据与限制保留；来源删除需要显式审查，CI 拒绝缺行与过期表。注册表/文档发现只作为维护元数据。
