@@ -64,10 +64,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/image/clip_score.py; selection: script: examples/image/clip_score.py; upstream_example: examples/image/clip_score.py; metrics: CLIPScore; reference: native torch cpu; test_nodes: examples/image/clip_score.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-image-clip-score-py-cpu) | Other configurations |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | official:example:examples/image/clip_score.py; selection: script: examples/image/clip_score.py; upstream_example: examples/image/clip_score.py; metrics: CLIPScore; reference: native torch cpu; test_nodes: examples/image/clip_score.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-image-clip-score-py-cpu) | CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified. |
+| NVIDIA / CUDA | official:example:examples/image/clip_score.py; Selection not recorded | Unverified | — | CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified. |
+| AMD / ROCm | official:example:examples/image/clip_score.py; Selection not recorded | Unverified | — | CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified. |
+| Ascend | official:example:examples/image/clip_score.py; Selection not recorded | Unverified | — | CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified. |
 
 <a id="examples-image-spatial-correlation-coef-py"></a>
 
@@ -77,10 +77,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/image/spatial_correlation_coef.py; selection: script: examples/image/spatial_correlation_coef.py; upstream_example: examples/image/spatial_correlation_coef.py; metrics: SpatialCorrelationCoefficient; reference: native torch cpu; test_nodes: examples/image/spatial_correlation_coef.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-image-spatial-correlation-coef-py-cpu) | Other configurations |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | official:example:examples/image/spatial_correlation_coef.py; selection: script: examples/image/spatial_correlation_coef.py; upstream_example: examples/image/spatial_correlation_coef.py; metrics: SpatialCorrelationCoefficient; reference: native torch cpu; test_nodes: examples/image/spatial_correlation_coef.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-image-spatial-correlation-coef-py-cpu) | CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified. |
+| NVIDIA / CUDA | official:example:examples/image/spatial_correlation_coef.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified. |
+| AMD / ROCm | official:example:examples/image/spatial_correlation_coef.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified. |
+| Ascend | official:example:examples/image/spatial_correlation_coef.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified. |
 
 <a id="examples-audio-signal-to-noise-ratio-py"></a>
 
@@ -116,10 +116,10 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
-| CPU | official:example:examples/audio/text_to_speech.py; selection: script: examples/audio/text_to_speech.py; upstream_example: examples/audio/text_to_speech.py; metrics: SpeechT5+PESQ; reference: native torch cpu; test_nodes: examples/audio/text_to_speech.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-audio-text-to-speech-py-cpu) | Other configurations |
-| NVIDIA / CUDA | No configuration recorded | Unverified | — | Unverified |
-| AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
-| Ascend | No configuration recorded | Unverified | — | Unverified |
+| CPU | official:example:examples/audio/text_to_speech.py; selection: script: examples/audio/text_to_speech.py; upstream_example: examples/audio/text_to_speech.py; metrics: SpeechT5+PESQ; reference: native torch cpu; test_nodes: examples/audio/text_to_speech.py; hardware: x86_64 | Partially verified | [Execution summary](#execution-official-example-examples-audio-text-to-speech-py-cpu) | CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified. |
+| NVIDIA / CUDA | official:example:examples/audio/text_to_speech.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified. |
+| AMD / ROCm | official:example:examples/audio/text_to_speech.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified. |
+| Ascend | official:example:examples/audio/text_to_speech.py; Selection not recorded | Unverified | — | CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified. |
 
 <a id="execution-results"></a>
 
