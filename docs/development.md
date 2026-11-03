@@ -19,3 +19,5 @@ host 执行器读取已安装的 `jittor-compat` 或显式的 `JITTOR_COMPAT_SOU
 升级上游时从确切提交导入原件，保留许可证头和 fixtures，重建 SHA-256 lock、发现目录并使受影响支持记录失效。`python tools/upstream_inventory.py --update` 仅在逐文件字节校验后重建目录。原始报告和测速产物放仓外。
 
 更新测试快照时同时导入完整官方 `examples/`，保留原文字节及摘要。Gallery 脚本在模块顶层执行，不要求包含 `__main__`。音频、图像、文本任务名称在 `support/tasks.json` 维护，支持表与验证页一起生成。
+
+`support/tasks.json` 的键顺序是唯一维护的任务优先级：单测第一，随后是核心常用链路，再到专项集成和性能任务。两种语言的支持表与验证页遵循同一顺序。新增任务需在审查时明确排位，不按路径、译名或验证状态排序。

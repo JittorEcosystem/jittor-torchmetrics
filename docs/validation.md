@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-按任务和芯片查看代表配置与验证结果。
+按建议实施优先级排序，先从上面的任务开始。按任务和芯片查看代表配置与验证结果。
 
 [支持范围](support.md) · [测试说明](testing.md)
 
@@ -17,11 +17,11 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
-<a id="examples-audio"></a>
+<a id="examples-text"></a>
 
-## 音频质量与语音指标
+## 文本生成与语义指标
 
-[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
+[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
@@ -43,11 +43,11 @@
 | AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
 | Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
 
-<a id="examples-text"></a>
+<a id="examples-audio"></a>
 
-## 文本生成与语义指标
+## 音频质量与语音指标
 
-[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
+[官方示例](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|

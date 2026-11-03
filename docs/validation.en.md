@@ -2,7 +2,7 @@
 
 [中文](validation.md) · [English](validation.en.md)
 
-Representative configurations and results by task and device.
+Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.
 
 [Support matrix](support.en.md) · [Testing](testing.en.md)
 
@@ -17,11 +17,11 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="examples-audio"></a>
+<a id="examples-text"></a>
 
-## Audio quality and speech metrics
+## Text generation and semantic metrics
 
-[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
+[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|
@@ -43,11 +43,11 @@ Representative configurations and results by task and device.
 | AMD / ROCm | No configuration recorded | Unverified | — | Unverified |
 | Ascend | No configuration recorded | Unverified | — | Unverified |
 
-<a id="examples-text"></a>
+<a id="examples-audio"></a>
 
-## Text generation and semantic metrics
+## Audio quality and speech metrics
 
-[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text)
+[Official example](https://github.com/Lightning-AI/torchmetrics/tree/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/audio)
 
 | Device | Selected scope | Result | Evidence | Not covered |
 |---|---|---|---|---|

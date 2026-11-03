@@ -30,8 +30,9 @@ def make_tasks(scope,lock,names):
         elif row['group']=='examples':groups[task_key(row['sources'][0])].append(row)
     if set(names)!={key for key,_ in groups}:raise ValueError('Task names must match discovered tasks')
     tasks=[dict(id='unit-tests',title={'zh':'单测','en':'Unit tests'},url=None,cases=tests)]
-    for (key,kind),cases in sorted(groups.items()):
-        title=names[key]
+    grouped={key:(kind,cases) for (key,kind),cases in groups.items()}
+    for key,title in names.items():
+        kind,cases=grouped[key]
         if set(title)!={'zh','en'} or any(not isinstance(x,str) or not x.strip() or len(x)>80 or re.search(r'[\n|\[\]<>]',x) for x in title.values()):raise ValueError('Invalid bilingual task name')
         tasks.append(dict(id=key,title=title,url=lock['repository']+'/'+kind+'/'+lock['commit']+'/'+key,cases=cases))
     ids=[anchor(t['id']) for t in tasks]
@@ -65,7 +66,7 @@ def validate(tasks,results):
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
-           ('Click a device status for tested configurations and results.' if english else '点击芯片状态查看已测配置与结果。'),'',
+           ('Tasks are ordered by recommended implementation priority; start from the top. Click a device status for tested configurations and results.' if english else '按建议实施优先级排序，先从上面的任务开始。点击芯片状态查看已测配置与结果。'),'',
            '['+('Validation records' if english else '验证记录')+'](validation'+suffix+'.md) · ['+('Testing and acceptance rules' if english else '测试与验收规则')+'](testing'+suffix+'.md)','',
            '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
     for task in tasks:
@@ -78,7 +79,7 @@ def validation(tasks,results,english,preface=''):
     validate(tasks,results)
     suffix='.en' if english else ''
     lines=['# '+('Validation records' if english else '验证记录'),'','[中文](validation.md) · [English](validation.en.md)','',
-           ('Representative configurations and results by task and device.' if english else '按任务和芯片查看代表配置与验证结果。'),'',
+           ('Tasks are ordered by recommended implementation priority; start from the top. Representative configurations and results by task and device.' if english else '按建议实施优先级排序，先从上面的任务开始。按任务和芯片查看代表配置与验证结果。'),'',
            '['+('Support matrix' if english else '支持范围')+'](support'+suffix+'.md) · ['+('Testing' if english else '测试说明')+'](testing'+suffix+'.md)','']
     # Task records precede host tooling summaries.
     for task in tasks:

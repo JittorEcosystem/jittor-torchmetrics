@@ -1,14 +1,14 @@
 {
-  "examples/audio": {
-    "zh": "音频质量与语音指标",
-    "en": "Audio quality and speech metrics"
+  "examples/text": {
+    "zh": "文本生成与语义指标",
+    "en": "Text generation and semantic metrics"
   },
   "examples/image": {
     "zh": "图像相似度与图文匹配指标",
     "en": "Image similarity and image-text metrics"
   },
-  "examples/text": {
-    "zh": "文本生成与语义指标",
-    "en": "Text generation and semantic metrics"
+  "examples/audio": {
+    "zh": "音频质量与语音指标",
+    "en": "Audio quality and speech metrics"
   }
 }

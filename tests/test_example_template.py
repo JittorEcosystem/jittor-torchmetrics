@@ -33,7 +33,9 @@ def test_support_uses_vllm_directory_template_and_device_links():
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
     tasks=matrix.report_inputs(scope)
-    assert [task['id'] for task in tasks]==['unit-tests','examples/audio','examples/image','examples/text']
+    assert tasks[0]['id']=='unit-tests'
+    assert {task['id'] for task in tasks[1:]}=={'examples/audio','examples/image','examples/text'}
+    assert [task['id'] for task in tasks[1:]]==list(json.loads((ROOT/'support/tasks.json').read_text()))
     assert all('/tree/' in task['url'] for task in tasks[1:])
     for english in (False,True):
         support=matrix.render(scope,results,lock,catalog,english)
