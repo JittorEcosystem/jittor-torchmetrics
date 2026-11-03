@@ -12,10 +12,10 @@
 
 | 设备 | 选定范围 | 结果 | 证据 | 未覆盖范围 |
 |---|---|---|---|---|
-| CPU | 尚未登记配置 | 未验证 | — | 未验证 |
-| NVIDIA / CUDA | 尚未登记配置 | 未验证 | — | 未验证 |
-| AMD / ROCm | 尚未登记配置 | 未验证 | — | 未验证 |
-| Ascend | 尚未登记配置 | 未验证 | — | 未验证 |
+| CPU | 声明选择：32 个节点，来自 tests/unittests/classification/test_accuracy.py | 验证 | [执行摘要](#execution-official-test-tests-unittests-classification-test-accuracy-py-cpu) | The rest of the official corpus (remaining test_accuracy.py nodes and the smoke/regression/aggregation files) is outside this declared selection. |
+| NVIDIA / CUDA | 尚未声明选择 | 未验证 | — | 未验证 |
+| AMD / ROCm | 尚未声明选择 | 未验证 | — | 未验证 |
+| Ascend | 尚未声明选择 | 未验证 | — | 未验证 |
 
 <a id="examples-text-rouge-py"></a>
 
@@ -559,3 +559,67 @@
 | error | — |
 
 原始选定节点：
+
+
+<a id="execution-official-test-tests-unittests-classification-test-accuracy-py-cpu"></a>
+
+### official:test:tests/unittests/classification/test_accuracy.py:cpu
+
+| 字段 | 记录值 |
+|---|---|
+| kind | — |
+| backend | jittor |
+| device | cpu |
+| hardware | x86_64 |
+| exit_code | 0 |
+| collected_nodes | 32 |
+| call_results | passed: 32 |
+| selection | — |
+| script | — |
+| upstream_example | — |
+| assertions | — |
+| reference | — |
+| comparison | — |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+原始选定节点：
+
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype0-input[multi_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_cpu[dtype1-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_cpu[dtype1-input[single_dim-probs]]`
+- `tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task`

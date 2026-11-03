@@ -61,6 +61,14 @@ def validate(tasks,results):
                 if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
                 if c['status']=='not_applicable' and not (case.get('limitations') or c.get('scope')):raise ValueError('Not applicable requires a reason')
 
+def unit_status(results,device):
+    selection=results.get('unit_selection') or {}
+    if selection.get('device')!=device:
+        return None
+    run=runs(results).get(selection.get('run_id'),{})
+    if run.get('backend')=='jittor' and run.get('device')==device and run.get('exit_code')==0:
+        return 'supported'
+    return None
 def support(tasks,results,english):
     validate(tasks,results);suffix='.en' if english else ''
     lines=['# '+('Feature and hardware support' if english else '功能与芯片支持'),'','[中文](support.md) · [English](support.en.md)','',
@@ -69,7 +77,7 @@ def support(tasks,results,english):
            '| '+('Task' if english else '任务')+' | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |','|---|---|---|---|---|']
     for task in tasks:
         title=task['title']['en' if english else 'zh'];url=task['url'] or 'testing'+suffix+'.md'
-        cells=['['+label(status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
+        cells=['['+label(unit_status(results,device) if task['id']=='unit-tests' and unit_status(results,device) else status(task['cases'],device),english)+'](validation'+suffix+'.md#'+anchor(task['id'])+')' for device in DEVICES]
         lines.append('| ['+title+']('+url+') | '+' | '.join(cells)+' |')
     return '\n'.join(lines).rstrip()+'\n'
 
@@ -83,6 +91,19 @@ def validation(tasks,results,english,preface=''):
     for task in tasks:
         lines+=['<a id="'+anchor(task['id'])+'"></a>','','## '+task['title']['en' if english else 'zh'],'']
         if task['url']:lines+=['['+('Official example' if english else '官方示例')+']('+task['url']+')','']
+        if task['id']=='unit-tests' and results.get('unit_selection'):
+            selection=results['unit_selection']
+            lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
+            for device in DEVICES:
+                name={'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]
+                if selection.get('device')==device:
+                    scope=(('Declared selection: %d nodes from ' % len(selection.get('nodes',[]))) + ', '.join(selection.get('files',[]))) if english else (('声明选择：%d 个节点，来自 ' % len(selection.get('nodes',[]))) + ', '.join(selection.get('files',[])))
+                    evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(selection['run_id'])+')'
+                    lines.append('| '+name+' | '+inline(scope)+' | '+label('supported',english)+' | '+evidence+' | '+inline(selection.get('scope') or ('Unselected corpus outside scope' if english else '未选择的语料不在范围内'))+' |')
+                else:
+                    lines.append('| '+name+' | '+('No declared selection' if english else '尚未声明选择')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |')
+            lines.append('')
+            continue
         lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
         for device in DEVICES:
             cases=registered(task['cases'],device)

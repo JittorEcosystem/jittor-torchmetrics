@@ -8,7 +8,7 @@
 
 | 任务 | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [单测](testing.md) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
+| [单测](testing.md) | [验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) | [未验证](validation.md#unit-tests) |
 | [ROUGE 文本生成评估](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/rouge.py) | [验证](validation.md#examples-text-rouge-py) | [验证](validation.md#examples-text-rouge-py) | [未验证](validation.md#examples-text-rouge-py) | [未验证](validation.md#examples-text-rouge-py) |
 | [语言模型困惑度](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/perplexity.py) | [验证](validation.md#examples-text-perplexity-py) | [验证](validation.md#examples-text-perplexity-py) | [未验证](validation.md#examples-text-perplexity-py) | [未验证](validation.md#examples-text-perplexity-py) |
 | [BERTScore 语义相似度](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/bertscore.py) | [验证](validation.md#examples-text-bertscore-py) | [未验证](validation.md#examples-text-bertscore-py) | [未验证](validation.md#examples-text-bertscore-py) | [未验证](validation.md#examples-text-bertscore-py) |
