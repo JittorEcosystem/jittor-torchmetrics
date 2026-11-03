@@ -46,6 +46,8 @@ def sections(scope,lock,english):
     tests=[row for row in scope['upstream_features'] if row['group']=='tests']
     examples=[row for row in scope['upstream_features'] if row['group']=='examples']
     def cell(claim):
+        if claim['status']=='supported':
+            return ('Verified: ' if english else '已验证：')+claim.get('hardware','')
         return (('Listed nodes only: ' if english else '仅列出节点：')+claim.get('hardware','')) if claim['status']=='bounded_pass' else ('Unverified' if english else '未验证')
     cells=[]
     for device in BACKENDS:

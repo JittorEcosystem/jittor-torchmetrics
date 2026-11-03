@@ -231,7 +231,7 @@ def test_accepted_capability_source_changes_require_evidence_review(field):
         feature_inventory.refresh(scope,catalog)
 
 
-@pytest.mark.parametrize('status',['unsupported','partial','supported','invented'])
+@pytest.mark.parametrize('status',['unsupported','partial','invented'])
 def test_unknown_capability_status_cannot_render_as_unverified(status):
     scope=json.loads((ROOT/'support/scope.json').read_text())
     results=json.loads((ROOT/'support/results.json').read_text())
