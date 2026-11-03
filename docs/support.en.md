@@ -8,7 +8,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Cl
 
 | Task | CPU | NVIDIA / CUDA | AMD / ROCm | Ascend |
 |---|---|---|---|---|
-| [Unit tests](testing.en.md) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
+| [Unit tests](testing.en.md) | [Verified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) |
 | [ROUGE text-generation evaluation](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/rouge.py) | [Verified](validation.en.md#examples-text-rouge-py) | [Verified](validation.en.md#examples-text-rouge-py) | [Unverified](validation.en.md#examples-text-rouge-py) | [Unverified](validation.en.md#examples-text-rouge-py) |
 | [Language-model perplexity](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/perplexity.py) | [Verified](validation.en.md#examples-text-perplexity-py) | [Verified](validation.en.md#examples-text-perplexity-py) | [Unverified](validation.en.md#examples-text-perplexity-py) | [Unverified](validation.en.md#examples-text-perplexity-py) |
 | [BERTScore semantic similarity](https://github.com/Lightning-AI/torchmetrics/blob/986eb900b8bc660ff8174c95ec8f702e0e5cb6ca/examples/text/bertscore.py) | [Verified](validation.en.md#examples-text-bertscore-py) | [Unverified](validation.en.md#examples-text-bertscore-py) | [Unverified](validation.en.md#examples-text-bertscore-py) | [Unverified](validation.en.md#examples-text-bertscore-py) |

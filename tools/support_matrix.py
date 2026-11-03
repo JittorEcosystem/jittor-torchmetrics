@@ -93,6 +93,22 @@ def validate_evidence(record, case, device, lock):
         raise ValueError('runtime identity is missing')
     return sorted(calls)
 
+def unit_selection():
+    path=ROOT/'support/unit-selection.json'
+    return json.loads(path.read_text()) if path.is_file() else None
+
+def validate_unit_selection(results):
+    selection=results.get('unit_selection')
+    if not selection:
+        return
+    run=results['official_runs'].get(selection.get('run_id'))
+    if run is None:
+        raise ValueError('unit selection has no execution record')
+    if run.get('backend')!='jittor' or run.get('device')!=selection.get('device') or run.get('exit_code')!=0:
+        raise ValueError('unit selection record is not a passing candidate run')
+    if set(run.get('collected',[]))!=set(selection.get('nodes',[])):
+        raise ValueError('unit selection nodes differ from the execution record')
+
 def validate(scope, results, lock):
     for case in scope['cases']+scope.get('upstream_features',[]):
         if any(path not in lock['files'] or not path.startswith('tests/') for path in case['official_paths']):
@@ -200,8 +216,18 @@ def main():
         results['official_runs'][run_id]=record
         # A validated example record covers the whole declared representative
         # configuration, so the claim is Verified rather than listed-nodes only.
-        claim=dict(status='supported' if record.get('kind')=='example' else 'bounded_pass',
-                   run_id=run_id,hardware=args.hardware,test_nodes=nodes)
+        status='supported' if record.get('kind')=='example' else 'bounded_pass'
+        selection=unit_selection()
+        declared=(record.get('kind')!='example' and selection is not None
+                  and selection.get('device')==args.device
+                  and set(selection.get('files',[]))==set(case['official_paths'])
+                  and set(selection.get('nodes',[]))==set(nodes))
+        if declared:
+            status='supported'
+            results['unit_selection']=dict(device=args.device,run_id=run_id,
+                                           nodes=sorted(nodes),files=list(selection['files']),
+                                           scope=selection.get('unselected',''))
+        claim=dict(status=status,run_id=run_id,hardware=args.hardware,test_nodes=nodes)
         if record.get('kind')=='example':
             claim['selection']=dict(script=record['script'],upstream_example=record['upstream_example'],
                                     metrics=[row['metric'] for row in record['assertions']],
@@ -211,6 +237,7 @@ def main():
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
         results_path.write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
     validate(scope,results,lock)
+    validate_unit_selection(results)
     if args.update:
         scope_path.write_text(json.dumps(scope,indent=2,ensure_ascii=False)+'\n')
     for english in (False,True):
