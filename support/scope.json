@@ -5058,7 +5058,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/audio/pesq.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/audio/pesq.py"
+          ],
+          "selection": {
+            "script": "examples/audio/pesq.py",
+            "upstream_example": "examples/audio/pesq.py",
+            "metrics": [
+              "PerceptualEvaluationSpeechQuality"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5067,7 +5080,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other audio configurations not selected.",
       "id": "official:example:examples/audio/pesq.py",
       "group": "examples",
       "title": {
@@ -5101,7 +5114,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/audio/signal_to_noise_ratio.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/audio/signal_to_noise_ratio.py"
+          ],
+          "selection": {
+            "script": "examples/audio/signal_to_noise_ratio.py",
+            "upstream_example": "examples/audio/signal_to_noise_ratio.py",
+            "metrics": [
+              "SignalNoiseRatio"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5110,7 +5136,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other audio configurations not selected.",
       "id": "official:example:examples/audio/signal_to_noise_ratio.py",
       "group": "examples",
       "title": {
@@ -5153,7 +5179,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and rebuilds non-persistent position buffers left uninitialized by the shim; PR open and assumed to merge; other devices unverified.",
+      "limitations": "CPU pass depends on Jittor/jittor#18067 (torch.bernoulli with p=) and an example-level rebuild of non-persistent position buffers (open investigation); CUDA diverges by 0.16 PESQ beyond the declared tolerance; ROCm/Ascend hardware unavailable.",
       "id": "official:example:examples/audio/text_to_speech.py",
       "group": "examples",
       "title": {
@@ -5187,7 +5213,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/image/clip_score.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/image/clip_score.py"
+          ],
+          "selection": {
+            "script": "examples/image/clip_score.py",
+            "upstream_example": "examples/image/clip_score.py",
+            "metrics": [
+              "CLIPScore"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5196,7 +5235,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU pass rebuilds non-persistent position buffers left uninitialized by the shim (no Jittor PR filed); other devices unverified.",
+      "limitations": "CPU and CUDA pass with an example-level rebuild of position buffers that the shim from_pretrained leaves uninitialized (open investigation) and a PIL image path; ROCm/Ascend hardware unavailable.",
       "id": "official:example:examples/image/clip_score.py",
       "group": "examples",
       "title": {
@@ -5230,7 +5269,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/image/spatial_correlation_coef.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/image/spatial_correlation_coef.py"
+          ],
+          "selection": {
+            "script": "examples/image/spatial_correlation_coef.py",
+            "upstream_example": "examples/image/spatial_correlation_coef.py",
+            "metrics": [
+              "SpatialCorrelationCoefficient"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5239,7 +5291,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "CPU pass depends on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; other devices unverified.",
+      "limitations": "CPU and CUDA pass depend on Jittor/jittor#18066 (module-level torch.mean with a dim list), open and assumed to merge; ROCm/Ascend hardware unavailable.",
       "id": "official:example:examples/image/spatial_correlation_coef.py",
       "group": "examples",
       "title": {
@@ -5282,7 +5334,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU pass; CUDA blocked by an upstream torchmetrics sorting-index device mismatch (the native-PyTorch reference fails too); ROCm/Ascend hardware unavailable.",
       "id": "official:example:examples/text/bertscore.py",
       "group": "examples",
       "title": {
@@ -5316,7 +5368,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/text/perplexity.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/text/perplexity.py"
+          ],
+          "selection": {
+            "script": "examples/text/perplexity.py",
+            "upstream_example": "examples/text/perplexity.py",
+            "metrics": [
+              "Perplexity"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5325,7 +5390,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU and CUDA pass; ROCm/Ascend hardware unavailable; other checkpoints not selected.",
       "id": "official:example:examples/text/perplexity.py",
       "group": "examples",
       "title": {
@@ -5359,7 +5424,20 @@
           }
         },
         "cuda": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:example:examples/text/rouge.py:cuda",
+          "hardware": "NVIDIA GeForce RTX 4090",
+          "test_nodes": [
+            "examples/text/rouge.py"
+          ],
+          "selection": {
+            "script": "examples/text/rouge.py",
+            "upstream_example": "examples/text/rouge.py",
+            "metrics": [
+              "ROUGE"
+            ],
+            "reference": "native torch cuda"
+          }
         },
         "rocm": {
           "status": "unverified"
@@ -5368,7 +5446,7 @@
           "status": "unverified"
         }
       },
-      "limitations": "",
+      "limitations": "CPU and CUDA representative configurations pass; ROCm/Ascend hardware unavailable; other text sets not selected.",
       "id": "official:example:examples/text/rouge.py",
       "group": "examples",
       "title": {

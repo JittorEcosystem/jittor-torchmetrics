@@ -35,6 +35,8 @@ python tools/run_example.py --backend jittor --device cpu \
 
 Generate the reference record in the separate reference environment with `--backend torch`. The runner rejects records whose script bytes, device, backend or upstream commit differ; model scripts load from the local `HF_HOME` cache.
 
+Before executing, the runner makes the measured device the default; scripts that need an explicit device read the `TASK_DEVICE` it publishes. CPU and CUDA configurations therefore share the same script bytes.
+
 ## Local adapter checks
 
 These controlled cases validate private adapter and tooling boundaries only.

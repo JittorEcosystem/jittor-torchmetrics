@@ -35,6 +35,8 @@ python tools/run_example.py --backend jittor --device cpu \
 
 参考记录在独立参考环境中用 `--backend torch` 生成。执行器拒绝脚本字节、设备、后端或上游提交不匹配的记录；模型脚本从 `HF_HOME` 本地缓存加载。
 
+执行器在运行前把所选设备设为默认设备；需要显式设备的脚本读取执行器发布的 `TASK_DEVICE`。因此 CPU 与 CUDA 配置使用同一份脚本字节。
+
 ## 本地 adapter 检查
 
 以下受控场景检查私有 adapter 与工具边界。

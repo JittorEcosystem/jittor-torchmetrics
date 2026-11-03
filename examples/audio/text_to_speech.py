@@ -6,8 +6,8 @@ official PESQ metric ranks them against a target voice.  Two speakers are used
 so the CPU comparison stays bounded.
 """
 import json
-
 import math
+import os
 
 import numpy as np
 import torch
@@ -33,7 +33,8 @@ MASK_RNG = np.random.RandomState(0)
 
 def _seeded_consistent_dropout(self, inputs_embeds, p):
     keep = (MASK_RNG.random_sample(tuple(inputs_embeds.shape)) < p).astype("float32")
-    return inputs_embeds * torch.from_numpy(keep * np.float32(1.0 / (1.0 - p)))
+    mask = torch.from_numpy(keep * np.float32(1.0 / (1.0 - p)))
+    return inputs_embeds * mask.to(inputs_embeds.device)
 
 
 SpeechT5SpeechDecoderPrenet._consistent_dropout = _seeded_consistent_dropout
@@ -52,16 +53,20 @@ def _rebuild_position_buffers(model):
         if isinstance(module, SpeechT5SinusoidalPositionalEmbedding):
             module.make_weights(module.num_positions + module.offset, module.embedding_dim, module.padding_idx)
         elif isinstance(module, SpeechT5ScaledPositionalEncoding):
-            pe = torch.zeros(module.max_len, module.dim)
-            position = torch.arange(0, module.max_len).unsqueeze(1)
-            div_term = torch.exp(torch.arange(0, module.dim, 2, dtype=torch.long).float()
+            device = module.pe.device
+            pe = torch.zeros(module.max_len, module.dim, device=device)
+            position = torch.arange(0, module.max_len, device=device).unsqueeze(1)
+            div_term = torch.exp(torch.arange(0, module.dim, 2, dtype=torch.long, device=device).float()
                                  * -(math.log(10000.0) / module.dim))
             pe[:, 0::2] = torch.sin(position.float() * div_term)
             pe[:, 1::2] = torch.cos(position.float() * div_term)
             module.pe = pe.unsqueeze(0)
 
 
-wire = pipeline("text-to-speech", model="microsoft/speecht5_tts")
+# The pipeline otherwise picks cuda whenever a GPU is visible, even for the
+# CPU measurement; the runner publishes the requested device here.
+DEVICE = os.environ.get("TASK_DEVICE", "cpu")
+wire = pipeline("text-to-speech", model="microsoft/speecht5_tts", device=DEVICE)
 _rebuild_position_buffers(wire.model)
 
 rng = np.random.RandomState(42)
