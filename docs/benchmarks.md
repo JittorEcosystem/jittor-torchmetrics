@@ -28,31 +28,30 @@ python tools/benchmark_cuda.py --backend jittor --device cuda --output "$STATE/j
 
 ## CUDA 结果
 
-单卡 NVIDIA GeForce RTX 4090；Jittor 2.0.2（commit `cba71342`，CUDA 13.0 后端）与 PyTorch 2.11.0+cu126 在同一 Slurm 作业、同一张 GPU 上依次执行。单位为毫秒；比值 = Jittor / PyTorch，大于 1 表示 Jittor 更慢。
+单卡 NVIDIA GeForce RTX 4090；Jittor 2.0.2（集成分支 `dca98cfee`，CUDA 13.0 后端）与 PyTorch 2.11.0+cu126 在同一 Slurm 作业、同一张 GPU 上依次执行。单位为毫秒；比值 = Jittor / PyTorch，大于 1 表示 Jittor 更慢。
 
-| 任务 | Jittor 中位数 | Jittor p90 | PyTorch 中位数 | PyTorch p90 | 比值 | 冷启动 J / T（秒） |
-|---|---:|---:|---:|---:|---:|---:|
-| `accuracy` | 0.858 | 0.912 | 0.692 | 0.722 | 1.24 | 112.5 / 10.1 |
-| `precision` | 0.840 | 0.958 | 0.684 | 0.699 | 1.23 | <0.01 / <0.01 |
-| `recall` | 0.850 | 0.874 | 0.680 | 0.686 | 1.25 | <0.01 / <0.01 |
-| `f1` | 0.892 | 0.912 | 0.708 | 0.716 | 1.26 | 54.9 / <0.01 |
-| `confusion_matrix` | 0.285 | 0.298 | 0.203 | 0.214 | 1.41 | <0.01 / <0.01 |
-| `auroc`（见说明） | 28.84 | 29.11 | 14.98 | 15.26 | 1.93 | 3.3 / 15.7 |
-| `mse` | 0.105 | 0.124 | 0.091 | 0.110 | 1.16 | 9.2 / <0.01 |
-| `mae` | 0.110 | 0.127 | 0.094 | 0.115 | 1.17 | 4.6 / 0.4 |
-| `perplexity` | 0.967 | 0.985 | 0.679 | 0.692 | 1.42 | 54.3 / 1.5 |
-| `psnr` | 0.558 | 0.579 | 0.358 | 0.375 | 1.56 | 53.0 / 2.7 |
-| `ssim` | 未测（见说明） | — | 3.557 | 3.666 | — | — |
+| 任务 | Jittor 中位数 | Jittor p90 | PyTorch 中位数 | PyTorch p90 | 比值 |
+|---|---:|---:|---:|---:|---:|
+| `accuracy` | 0.788 | 0.829 | 0.594 | 0.612 | 1.33 |
+| `precision` | 0.770 | 0.799 | 0.584 | 0.590 | 1.32 |
+| `recall` | 0.770 | 0.788 | 0.585 | 0.593 | 1.32 |
+| `f1` | 0.806 | 0.826 | 0.604 | 0.611 | 1.34 |
+| `confusion_matrix` | 0.270 | 0.293 | 0.175 | 0.187 | 1.54 |
+| `auroc` | 27.470 | 27.624 | 12.612 | 12.644 | 2.18 |
+| `mse` | 0.100 | 0.118 | 0.077 | 0.088 | 1.31 |
+| `mae` | 0.103 | 0.114 | 0.081 | 0.091 | 1.26 |
+| `perplexity` | 0.921 | 0.946 | 0.649 | 0.656 | 1.42 |
+| `psnr` | 0.494 | 0.510 | 0.318 | 0.329 | 1.55 |
+| `ssim` | 3.295 | 3.336 | 3.500 | 3.508 | 0.94 |
 
-两侧结果数值一致（相对误差 < 1e-5；AUROC 误差 < 1e-7），原始 JSON 在检出目录之外保存。
+两侧结果数值一致：多数指标相对误差 < 1e-5，SSIM 完全一致，AUROC 相差约 6e-8。原始 JSON 在检出目录之外保存。
 
 ## 说明与限制
 
-- **冷启动**：每个任务记录其在进程内的首次调用。矩阵按表中顺序执行，`accuracy` 是首个任务，其 112.5 秒包含空 JIT 缓存下用 nvcc 编译所用到算子的时间；`f1`、`perplexity`、`psnr` 的数十秒来自各自新增算子。共享算子已由前面的任务编译，因此 `precision`、`recall`、`confusion_matrix` 的首次调用接近零。参考侧的冷启动只包含 CUDA 上下文与内核加载。稳态中位数不受冷启动影响。
-- **AUROC**：固定版本的 Jittor 在 CUDA 13 下无法编译 `cub_where`——它使用了 CUDA 13 已移除的 `cub::CountingInputIterator` / `cub::TransformInputIterator`。表中的 AUROC 用任务级 overlay 测得：只把这两个迭代器替换为 thrust 的等价物，不改其它代码；未打补丁时该任务直接编译失败。上游修复前不应把此行视为开箱即用。
-- **SSIM**：Jittor 本版本的 depthwise `conv2d`（`groups=channel`）在 CUDA 上以 `cudaErrorLaunchOutOfResources` 失败，1×1×32×32 也复现，因此 SSIM 无法测量；PSNR 不经过卷积，正常。普通 `groups=1` 卷积可用。
-- **BLEU / ROUGE**：上游是字符串 + Python/NLTK 实现，不是 GPU 负载，未列入。
-- **性能定位**：Jittor 在本矩阵上比 PyTorch 慢 1.16–1.93 倍。瓶颈是逐算子派发与内核启动开销（64k 样本下单次指标只有 6–20 个算子），而不是本仓库的适配补丁。对适配层 `_bincount` / `_safe_divide` 的候选改写做过交错 A/B：`reindex_reduce` 版 `_bincount` 在单独计时时 0.031 ms 对 0.053 ms，但并入 `accuracy`/`precision`/`f1` 后反而慢 8–38%（仅 `confusion_matrix` 快约 9%）；标量填充版 `_safe_divide` 在指标路径中也不更快。因此没有为速度改动语义，保留现有实现。
+- **开箱即用**：这一版把下游 pin 前移到集成分支 `dca98cfee`，它包含 CUDA 13 下的 `cub_where` CCCL 迁移（AUROC 可编译、可运行）和 depthwise 卷积的线程块上限修正（SSIM 的 11×11 高斯窗口可运行）。表中 AUROC 与 SSIM 均为未打补丁的直接结果，没有任务级 overlay。
+- **冷启动**：每个任务记录其在进程内的首次调用。空 JIT 缓存下，`accuracy` 首次调用约 100.9 秒、`auroc` 约 162.9 秒、`ssim` 约 62.1 秒；同一缓存内其它任务只支付自己新增算子的编译时间（`f1` 48.8 秒、`perplexity` 46.0 秒、`psnr` 43.1 秒、`mse` 8.2 秒、`mae` 4.1 秒）。共享算子已由前面的任务编译，因此 `precision`、`recall`、`confusion_matrix` 的首次调用接近零。参考侧冷启动均小于 1 秒。稳态中位数不受冷启动影响。
+- **性能定位**：Jittor 在本矩阵上大多比 PyTorch 慢 1.26–2.18 倍，唯一更快的是 SSIM（0.94 倍）。瓶颈是逐算子派发与内核启动开销（64k 样本下单次指标只有 6–20 个算子），而不是本仓库的适配补丁。对适配层 `_bincount` / `_safe_divide` 的候选改写做过交错 A/B：`reindex_reduce` 版 `_bincount` 在单独计时时 0.031 ms 对 0.053 ms，但并入 `accuracy`/`precision`/`f1` 后反而慢 8–38%（仅 `confusion_matrix` 快约 9%）；标量填充版 `_safe_divide` 在指标路径中也不更快。因此没有为速度改动语义。
+- **depthwise 反向**：本表只测前向指标。`depthwise_backward` 仍使用 CUDA 13 已移除的 `cub::LaneId`，梯度路径无法编译，depthwise 训练仍需后续修复；不影响本表中的 SSIM / 前向卷积。
 
 ## CPU
 

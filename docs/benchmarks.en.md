@@ -28,31 +28,30 @@ Each task performs one cold call recorded separately (cold start includes JIT co
 
 ## CUDA results
 
-One NVIDIA GeForce RTX 4090; Jittor 2.0.2 (commit `cba71342`, CUDA 13.0 backend) and PyTorch 2.11.0+cu126 run back to back in the same Slurm job on the same GPU. Times are milliseconds; ratio = Jittor / PyTorch, so a value above 1 means Jittor is slower.
+One NVIDIA GeForce RTX 4090; Jittor 2.0.2 (integration branch `dca98cfee`, CUDA 13.0 backend) and PyTorch 2.11.0+cu126 run back to back in the same Slurm job on the same GPU. Times are milliseconds; ratio = Jittor / PyTorch, so a value above 1 means Jittor is slower.
 
-| Task | Jittor median | Jittor p90 | PyTorch median | PyTorch p90 | Ratio | Cold start J / T (s) |
-|---|---:|---:|---:|---:|---:|---:|
-| `accuracy` | 0.858 | 0.912 | 0.692 | 0.722 | 1.24 | 112.5 / 10.1 |
-| `precision` | 0.840 | 0.958 | 0.684 | 0.699 | 1.23 | <0.01 / <0.01 |
-| `recall` | 0.850 | 0.874 | 0.680 | 0.686 | 1.25 | <0.01 / <0.01 |
-| `f1` | 0.892 | 0.912 | 0.708 | 0.716 | 1.26 | 54.9 / <0.01 |
-| `confusion_matrix` | 0.285 | 0.298 | 0.203 | 0.214 | 1.41 | <0.01 / <0.01 |
-| `auroc` (see notes) | 28.84 | 29.11 | 14.98 | 15.26 | 1.93 | 3.3 / 15.7 |
-| `mse` | 0.105 | 0.124 | 0.091 | 0.110 | 1.16 | 9.2 / <0.01 |
-| `mae` | 0.110 | 0.127 | 0.094 | 0.115 | 1.17 | 4.6 / 0.4 |
-| `perplexity` | 0.967 | 0.985 | 0.679 | 0.692 | 1.42 | 54.3 / 1.5 |
-| `psnr` | 0.558 | 0.579 | 0.358 | 0.375 | 1.56 | 53.0 / 2.7 |
-| `ssim` | not measured (see notes) | — | 3.557 | 3.666 | — | — |
+| Task | Jittor median | Jittor p90 | PyTorch median | PyTorch p90 | Ratio |
+|---|---:|---:|---:|---:|---:|
+| `accuracy` | 0.788 | 0.829 | 0.594 | 0.612 | 1.33 |
+| `precision` | 0.770 | 0.799 | 0.584 | 0.590 | 1.32 |
+| `recall` | 0.770 | 0.788 | 0.585 | 0.593 | 1.32 |
+| `f1` | 0.806 | 0.826 | 0.604 | 0.611 | 1.34 |
+| `confusion_matrix` | 0.270 | 0.293 | 0.175 | 0.187 | 1.54 |
+| `auroc` | 27.470 | 27.624 | 12.612 | 12.644 | 2.18 |
+| `mse` | 0.100 | 0.118 | 0.077 | 0.088 | 1.31 |
+| `mae` | 0.103 | 0.114 | 0.081 | 0.091 | 1.26 |
+| `perplexity` | 0.921 | 0.946 | 0.649 | 0.656 | 1.42 |
+| `psnr` | 0.494 | 0.510 | 0.318 | 0.329 | 1.55 |
+| `ssim` | 3.295 | 3.336 | 3.500 | 3.508 | 0.94 |
 
-Both sides agree numerically (relative error < 1e-5; AUROC < 1e-7). Raw JSON records are kept outside the checkout.
+Both sides agree numerically: most metrics within 1e-5 relative error, SSIM exactly, AUROC within about 6e-8. Raw JSON records are kept outside the checkout.
 
 ## Notes and limitations
 
-- **Cold start**: each task records its first call in the process. The matrix runs in table order, so `accuracy` is first and its 112.5 s covers nvcc JIT compilation of the operators it needs against an empty cache; the tens of seconds under `f1`, `perplexity` and `psnr` are those tasks' additional operators. Shared operators were already compiled by earlier tasks, so the first call of `precision`, `recall` and `confusion_matrix` is near zero. The reference side's cold start only covers CUDA context and kernel loading. Steady-state medians do not depend on the cold start.
-- **AUROC**: the pinned Jittor build cannot compile `cub_where` with CUDA 13 — it uses the removed `cub::CountingInputIterator` / `cub::TransformInputIterator`. The AUROC row was measured with a task-scoped overlay that replaces only those two iterators with their thrust equivalents and changes nothing else; without the patch the task fails to compile. Do not read this row as out-of-the-box support before the upstream fix.
-- **SSIM**: this Jittor build's depthwise `conv2d` (`groups=channel`) fails on CUDA with `cudaErrorLaunchOutOfResources`, reproducible at 1×1×32×32, so SSIM cannot be measured. PSNR does not use convolution and runs; plain `groups=1` convolution also works.
-- **BLEU / ROUGE**: the upstream implementations are string-based Python/NLTK code, not GPU workloads, so they are not listed.
-- **Where the time goes**: Jittor is 1.16–1.93× slower on this matrix. The cost is per-operator dispatch and kernel launch (a 64k-sample metric is only 6–20 operators), not this repository's adapter patches. Candidate rewrites of the adapter's `_bincount` / `_safe_divide` were measured with interleaved A/B runs: the `reindex_reduce` form of `_bincount` is 0.031 ms vs 0.053 ms in isolation but 8–38% slower once used inside `accuracy`/`precision`/`f1` (only `confusion_matrix` is ~9% faster); the scalar-fill `_safe_divide` is not faster in the metric path either. No semantics were changed for speed.
+- **Out of the box**: this pin advances the downstream declaration to integration-branch `dca98cfee`, which contains the CUDA 13 CCCL migration of `cub_where` (AUROC compiles and runs) and the depthwise-convolution block-size clamp (SSIM's 11×11 Gaussian window runs). The AUROC and SSIM rows are unpatched direct results — no task-scoped overlay.
+- **Cold start**: each task records its first call in the process. Against an empty JIT cache, `accuracy` takes about 100.9 s, `auroc` about 162.9 s and `ssim` about 62.1 s; later tasks in the same cache pay only their own operators (`f1` 48.8 s, `perplexity` 46.0 s, `psnr` 43.1 s, `mse` 8.2 s, `mae` 4.1 s). Shared operators were already compiled by earlier tasks, so the first call of `precision`, `recall` and `confusion_matrix` is near zero. Reference cold starts are all below 1 s. Steady-state medians do not depend on the cold start.
+- **Where the time goes**: Jittor is mostly 1.26–2.18× slower on this matrix; the exception is SSIM, where it is 0.94× (faster). The cost is per-operator dispatch and kernel launch (a 64k-sample metric is only 6–20 operators), not this repository's adapter patches. Candidate rewrites of the adapter's `_bincount` / `_safe_divide` were measured with interleaved A/B runs: the `reindex_reduce` form of `_bincount` is 0.031 ms vs 0.053 ms in isolation but 8–38% slower once used inside `accuracy`/`precision`/`f1` (only `confusion_matrix` is ~9% faster); the scalar-fill `_safe_divide` is not faster in the metric path either. No semantics were changed for speed.
+- **Depthwise backward**: this table measures forward metrics only. `depthwise_backward` still uses `cub::LaneId`, removed in CUDA 13, so the gradient path does not compile and depthwise training needs a follow-up fix; forward convolution and SSIM are unaffected.
 
 ## CPU
 

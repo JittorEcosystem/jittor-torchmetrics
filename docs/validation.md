@@ -125,7 +125,7 @@
 
 ## 执行摘要
 
-主机契约：132 通过，0 跳过。
+主机契约：137 通过，0 跳过。
 
 <a id="execution-official-example-examples-text-rouge-py-cpu"></a>
 
@@ -148,7 +148,7 @@
 | comparison | atol: 0.0; rtol: 0.0; passed: True; values: name: rouge1_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_fmeasure; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_precision; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_recall; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -179,7 +179,7 @@
 | comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: loss_exp; candidate: 227.27999877929688; reference: 227.27783203125; abs_difference: 0.002166748046875; limit: 0.22728783203125003; passed: True, name: shifted; candidate: 227.2801055908203; reference: 227.27783203125; abs_difference: 0.0022735595703125; limit: 0.22728783203125003; passed: True, name: unshifted; candidate: 1929.9970703125; reference: 1929.9822998046875; abs_difference: 0.0147705078125; limit: 1.9299922998046877; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -210,7 +210,7 @@
 | comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: candidate0_f1; candidate: 0.9253734350204468; reference: 0.9253734946250916; abs_difference: 5.960464477539063e-08; limit: 0.0009353734946250916; passed: True, name: candidate0_precision; candidate: 0.9250604510307312; reference: 0.9250606894493103; abs_difference: 2.384185791015625e-07; limit: 0.0009350606894493104; passed: True, name: candidate0_recall; candidate: 0.9256864786148071; reference: 0.9256865382194519; abs_difference: 5.960464477539063e-08; limit: 0.000935686538219452; passed: True, name: candidate1_f1; candidate: 0.9144753217697144; reference: 0.9144756197929382; abs_difference: 2.980232238769531e-07; limit: 0.0009244756197929382; passed: True, name: candidate1_precision; candidate: 0.9164735674858093; reference: 0.9164738655090332; abs_difference: 2.980232238769531e-07; limit: 0.0009264738655090333; passed: True, name: candidate1_recall; candidate: 0.9124858379364014; reference: 0.9124859571456909; abs_difference: 1.1920928955078125e-07; limit: 0.000922485957145691; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -241,7 +241,7 @@
 | comparison | atol: 0.5; rtol: 0.05; passed: True; values: name: astronaut; candidate: 27.844270706176758; reference: 27.158052444458008; abs_difference: 0.68621826171875; limit: 1.8579026222229005; passed: True, name: cat; candidate: 29.211410522460938; reference: 29.122798919677734; abs_difference: 0.08861160278320312; limit: 1.9561399459838869; passed: True, name: coffee; candidate: 29.949304580688477; reference: 29.641590118408203; abs_difference: 0.30771446228027344; limit: 1.9820795059204102; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -272,7 +272,7 @@
 | comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: identity; candidate: 0.1706390380859375; reference: 0.1706390380859375; abs_difference: 0.0; limit: 0.0001806390380859375; passed: True, name: reconstruction; candidate: 0.14591339230537415; reference: 0.14591340720653534; abs_difference: 1.4901161193847656e-08; limit: 0.00015591340720653535; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -303,7 +303,7 @@
 | comparison | atol: 0.05; rtol: 0.02; passed: True; values: name: speaker1; candidate: 1.171908974647522; reference: 1.2130979299545288; abs_difference: 0.041188955307006836; limit: 0.07426195859909057; passed: True, name: speaker2; candidate: 1.264573097229004; reference: 1.264527678489685; abs_difference: 4.5418739318847656e-05; limit: 0.07529055356979371; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -334,7 +334,7 @@
 | comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910359859466553; reference: 3.1910362243652344; abs_difference: 2.384185791015625e-07; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884967803955; reference: 3.494884490966797; abs_difference: 4.76837158203125e-07; limit: 4.494884490966797e-05; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -365,7 +365,7 @@
 | comparison | atol: 0.0001; rtol: 0.0; passed: True; values: name: enhanced; candidate: 3.0207300186157227; reference: 3.0207300186157227; abs_difference: 0.0; limit: 0.0001; passed: True, name: noisy; candidate: 3.0207316875457764; reference: 3.0207316875457764; abs_difference: 0.0; limit: 0.0001; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -396,7 +396,7 @@
 | comparison | atol: 0.0; rtol: 0.0; passed: True; values: name: rouge1_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_fmeasure; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_precision; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_recall; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -427,7 +427,7 @@
 | comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: loss_exp; candidate: 227.2789306640625; reference: 227.27828979492188; abs_difference: 0.000640869140625; limit: 0.22728828979492188; passed: True, name: shifted; candidate: 227.27871704101562; reference: 227.27838134765625; abs_difference: 0.000335693359375; limit: 0.22728838134765628; passed: True, name: unshifted; candidate: 1929.9739990234375; reference: 1929.9842529296875; abs_difference: 0.01025390625; limit: 1.9299942529296876; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -458,7 +458,7 @@
 | comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: identity; candidate: 0.1706390380859375; reference: 0.1706390380859375; abs_difference: 0.0; limit: 0.0001806390380859375; passed: True, name: reconstruction; candidate: 0.14591339230537415; reference: 0.14591340720653534; abs_difference: 1.4901161193847656e-08; limit: 0.00015591340720653535; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -489,7 +489,7 @@
 | comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910359859466553; reference: 3.1910362243652344; abs_difference: 2.384185791015625e-07; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884967803955; reference: 3.494884967803955; abs_difference: 0.0; limit: 4.4948849678039554e-05; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -520,7 +520,7 @@
 | comparison | atol: 0.0001; rtol: 0.0; passed: True; values: name: enhanced; candidate: 3.0207300186157227; reference: 3.0207300186157227; abs_difference: 0.0; limit: 0.0001; passed: True, name: noisy; candidate: 3.0207316875457764; reference: 3.0207316875457764; abs_difference: 0.0; limit: 0.0001; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -551,7 +551,7 @@
 | comparison | atol: 0.5; rtol: 0.05; passed: True; values: name: astronaut; candidate: 27.843338012695312; reference: 27.15804672241211; abs_difference: 0.6852912902832031; limit: 1.8579023361206055; passed: True, name: cat; candidate: 29.21063232421875; reference: 29.122798919677734; abs_difference: 0.08783340454101562; limit: 1.9561399459838869; passed: True, name: coffee; candidate: 29.949260711669922; reference: 29.641586303710938; abs_difference: 0.3076744079589844; limit: 1.982079315185547; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
@@ -582,7 +582,7 @@
 | comparison | — |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
-| framework_source_commit | cba71342702d6ea8a293aff8336da9c119de5af2 |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
 | fallback_before | 0 |
 | fallback_after | 0 |
 | placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |

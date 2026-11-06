@@ -5,7 +5,7 @@
   "version": "2.0.0.dev1",
   "framework_source": {
     "repository": "https://github.com/Jittor/jittor",
-    "commit": "cba71342702d6ea8a293aff8336da9c119de5af2",
+    "commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
     "version": "2.0.2"
   },
   "upstream": {
