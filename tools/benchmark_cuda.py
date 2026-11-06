@@ -113,6 +113,8 @@ def measure_task(torch, selected, task, args):
     check_tensor_device(preds, selected)
     check_tensor_device(target, selected)
     operation = make_operation(task, preds, target, args)
+    if args.compile:
+        operation = torch.compile(operation, fullgraph=True)
 
     def step():
         result = operation()
@@ -154,6 +156,8 @@ def main():
     parser.add_argument('--warmup', type=int, default=5)
     parser.add_argument('--iterations', type=int, default=20)
     parser.add_argument('--seed', type=int, default=7)
+    parser.add_argument('--compile', action='store_true',
+                        help='wrap each reference task in torch.compile(fullgraph=True); rejected graphs are recorded as failures')
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
     tasks = [task for task in args.tasks.split(',') if task]
@@ -161,6 +165,8 @@ def main():
         parser.error('tasks must be a subset of ' + ','.join(TASKS))
     if args.warmup < 0 or args.iterations < 20:
         parser.error('warmup >= 0 and iterations >= 20 are required')
+    if args.compile and args.backend != 'torch':
+        parser.error('--compile requires --backend torch')
     for name in ('samples', 'classes', 'labels', 'batch_size', 'sequence_length',
                  'vocab_size', 'images', 'channels', 'image_size'):
         if getattr(args, name) < 1:
@@ -173,7 +179,8 @@ def main():
                            sequence_length=args.sequence_length, vocab_size=args.vocab_size,
                            images=args.images, channels=args.channels, image_size=args.image_size,
                            dtype='float32', target_dtype='int64', seed=args.seed,
-                           warmup=args.warmup, iterations=args.iterations),
+                           warmup=args.warmup, iterations=args.iterations,
+                           compile=bool(args.compile)),
         status='running',
         measurement=('One cold call per task (includes JIT compilation), then discarded warmup '
                      'and synchronized timed iterations; median/p90 over timed iterations; '
