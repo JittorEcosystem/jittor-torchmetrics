@@ -24,6 +24,35 @@ TASKS = ('accuracy', 'precision', 'recall', 'f1', 'confusion_matrix', 'auroc',
          'mse', 'mae', 'perplexity', 'psnr', 'ssim')
 
 
+def _dynamo_counters():
+    """A plain copy of torch._dynamo's compile counters, or {} if absent."""
+    try:
+        from torch._dynamo import utils as dynamo_utils
+        def plain(value):
+            if isinstance(value, dict):
+                return {str(key): plain(item) for key, item in value.items()}
+            return int(value) if isinstance(value, int) else str(value)
+        return plain(dynamo_utils.counters)
+    except Exception:
+        return {}
+
+
+def _counter_delta(before, after):
+    delta = {}
+    for key, value in after.items():
+        if isinstance(value, dict):
+            old = before.get(key, {}) if isinstance(before.get(key), dict) else {}
+            delta[key] = {}
+            for name, item in value.items():
+                previous = old.get(name, 0)
+                delta[key][name] = (item - previous
+                                    if isinstance(item, int) and isinstance(previous, int)
+                                    else item)
+        else:
+            delta[key] = value
+    return delta
+
+
 def numpy_workload(task, args):
     rng = np.random.default_rng(args.seed)
     if task in ('accuracy', 'precision', 'recall', 'f1', 'confusion_matrix'):
@@ -113,10 +142,18 @@ def measure_task(torch, selected, task, args):
     check_tensor_device(preds, selected)
     check_tensor_device(target, selected)
     operation = make_operation(task, preds, target, args)
+    compile_info = None
+    mark_step = None
     if args.compile:
-        operation = torch.compile(operation, fullgraph=True)
+        compile_info = dict(mode=args.compile_mode, fullgraph=True, before=_dynamo_counters())
+        if args.compile_mode == 'reduce-overhead':
+            mark_step = getattr(getattr(torch, 'compiler', None), 'cudagraph_mark_step_begin', None)
+            compile_info['cudagraph_mark_step_begin'] = callable(mark_step)
+        operation = torch.compile(operation, fullgraph=True, mode=args.compile_mode)
 
     def step():
+        if mark_step is not None:
+            mark_step()
         result = operation()
         check_result_device(result, selected)
         return result
@@ -131,6 +168,21 @@ def measure_task(torch, selected, task, args):
     del first
 
     result = measure(step, lambda: synchronize(torch, args.device), args.warmup, args.iterations)
+    if compile_info is not None:
+        delta = _counter_delta(compile_info.pop('before'), _dynamo_counters())
+        compile_info['delta'] = delta
+        # torch 2.11 dropped counters['frames']['ok']; stats.calls_captured is
+        # the equivalent "a compiled callable actually ran" signal.
+        frames_ok = int(delta.get('frames', {}).get('ok', 0) or 0)
+        compiled_calls = int(delta.get('stats', {}).get('calls_captured', 0) or 0)
+        compile_info['frames_ok'] = frames_ok
+        compile_info['compiled_calls'] = compiled_calls
+        compile_info['inductor_triton_kernels'] = int(
+            delta.get('inductor', {}).get('triton_bundler_save_kernel', 0) or 0)
+        compile_info['graph_breaks'] = delta.get('graph_break', {})
+        if frames_ok <= 0 and compiled_calls <= 0:
+            raise RuntimeError('torch.compile compiled no frame; refusing an eager-fallback timing')
+        result['compile'] = compile_info
     result['cold_start_seconds'] = cold_start_seconds
     result['result'] = summary
     result['units_per_second'] = units * args.iterations / result['total_seconds']
@@ -158,6 +210,8 @@ def main():
     parser.add_argument('--seed', type=int, default=7)
     parser.add_argument('--compile', action='store_true',
                         help='wrap each reference task in torch.compile(fullgraph=True); rejected graphs are recorded as failures')
+    parser.add_argument('--compile-mode', choices=['default', 'reduce-overhead'], default='default',
+                        help='torch.compile mode used with --compile')
     parser.add_argument('--output', required=True)
     args = parser.parse_args()
     tasks = [task for task in args.tasks.split(',') if task]
@@ -180,7 +234,8 @@ def main():
                            images=args.images, channels=args.channels, image_size=args.image_size,
                            dtype='float32', target_dtype='int64', seed=args.seed,
                            warmup=args.warmup, iterations=args.iterations,
-                           compile=bool(args.compile)),
+                           compile=bool(args.compile),
+                           compile_mode=args.compile_mode if args.compile else 'none'),
         status='running',
         measurement=('One cold call per task (includes JIT compilation), then discarded warmup '
                      'and synchronized timed iterations; median/p90 over timed iterations; '
@@ -189,6 +244,18 @@ def main():
     try:
         with runtime_context(args.backend, args.device) as (torch, selected, identity):
             record['runtime'] = identity
+            if args.backend == 'jittor':
+                record['execution_mode'] = dict(
+                    framework='jittor', mode='default-jit', torch_compile='none',
+                    graph_replay=dict(
+                        engaged=False,
+                        reason='functional metric calls; no jt.graph_replay capture or step capture is used'))
+            else:
+                record['execution_mode'] = dict(
+                    framework='torch',
+                    mode='torch.compile(fullgraph=True, mode=%s)' % args.compile_mode if args.compile else 'eager',
+                    torch_compile=args.compile_mode if args.compile else 'none',
+                    cuda_graphs=bool(args.compile and args.compile_mode == 'reduce-overhead'))
             if args.backend == 'torch' and args.device == 'cuda':
                 torch.backends.cuda.matmul.allow_tf32 = False
                 torch.backends.cudnn.allow_tf32 = False
