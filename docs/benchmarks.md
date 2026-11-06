@@ -14,46 +14,65 @@
 | `perplexity` | 语言模型困惑度（8×128 token，词表 50257） |
 | `psnr` / `ssim` | 图像峰值信噪比 / 结构相似度（32×3×256×256） |
 
-## 比较口径
+## 执行模式
 
-表中所有主行都是**默认对默认**：Jittor 使用默认执行方式（JIT 融合，后端回退计数为零），PyTorch 使用默认 eager 执行；两侧都是 float32，都不做 `torch.compile`。Jittor 本身没有 `torch.compile` 对应物，因此 `torch.compile` 只能作为 PyTorch 侧的参考列。
+主表是**开箱即用结果**：Jittor 默认执行（惰性图 + JIT 融合内核；harness 在 JSON 中记录 `execution_mode.graph_replay.engaged = false`，没有启用 `jt.graph_replay` 图回放、step capture 或编译），PyTorch 侧是默认 eager。两侧都是 float32，都不做 `torch.compile`。
 
-参考列的 `torch.compile` 用 `fullgraph=True` 包装同一个 torchmetrics 调用，记录稳态中位数；被 Dynamo 拒绝的任务标为“不适用”，不会静默回退到 eager。可编译的任务里，`mse` 比 eager 慢，`perplexity` / `psnr` / `ssim` 更快。
+编译对比单独成表：把同一个 torchmetrics 调用包进 `torch.compile(fullgraph=True)`，分别使用 `default` 和 `reduce-overhead` 模式。Dynamo 拒绝时会直接失败，不会静默回退；harness 还要求 `torch._dynamo` 的 `stats.calls_captured > 0` 且 Inductor 真正生成了 Triton 内核（`inductor.triton_bundler_save_kernel`，在冷的 Inductor 缓存下测得），否则拒绝该次计时。Jittor 没有 `torch.compile` 对应物。
+
+可编译性：`mse`、`perplexity`、`psnr`、`ssim` 可以完整编译；`accuracy`、`precision`、`recall`、`f1`、`confusion_matrix` 被 Dynamo 以 `Unsupported method call` 拒绝，`auroc`、`mae` 以 `Data-dependent branching` 拒绝（`fullgraph=True` 下是硬拒绝，不是静默回退）。
 
 ## 测量方法
 
 ```bash
 python tools/benchmark_cuda.py --backend jittor --device cuda --output "$STATE/jittor.json"
-python tools/benchmark_cuda.py --backend torch --device cuda --compile --output "$STATE/torch-compile.json"
+python tools/benchmark_cuda.py --backend torch --device cuda --output "$STATE/torch.json"
+python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile-mode default \
+  --output "$STATE/torch-compile-default.json"
+python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile-mode reduce-overhead \
+  --output "$STATE/torch-compile-reduce-overhead.json"
 ```
 
-参考侧在独立环境使用 `--backend torch`。两侧固定 torchmetrics 1.7.4、float32、随机种子 7 与相同工作负载尺寸；输入由同一个 NumPy 生成器产生，保证两侧拿到字节一致的数据。Jittor 侧启用 CUDA 后端、`JT_CUDA_KERNEL_MATH=strict`，运行上下文在结束时校验后端回退计数为零；参考侧关闭 TF32 并设 `float32_matmul_precision=highest`。
+两侧固定 torchmetrics 1.7.4、float32、随机种子 7 与相同工作负载尺寸；输入由同一个 NumPy 生成器产生，保证两侧拿到字节一致的数据。Jittor 侧启用 CUDA 后端、`JT_CUDA_KERNEL_MATH=strict`，运行上下文在结束时校验后端回退计数为零；参考侧关闭 TF32 并设 `float32_matmul_precision=highest`。
 
-每项任务先执行一次冷调用并单独记录（冷启动包含 JIT 编译），随后丢弃 5 次预热，在计时边界同步地计时 20 次，报告中位数与 p90。计时不含模型加载、输入创建与预热，不测峰值显存或训练吞吐。指标吞吐按样本 / token / 图像计数。
+每项任务先执行一次冷调用并单独记录（冷启动包含 JIT 编译），随后丢弃 5 次预热，在计时边界同步地计时 20 次，报告中位数与 p90。计时不含模型加载、输入创建与预热，不测峰值显存或训练吞吐。
 
 `python tools/benchmark.py` 保留为单个任务的轻量入口（CPU 或 CUDA），`tools/benchmark_cuda.py` 运行完整任务矩阵。
 
-## CUDA 结果
+## CUDA 结果（开箱即用：Jittor 默认 vs PyTorch eager）
 
 单卡 NVIDIA GeForce RTX 4090；Jittor 2.0.2（集成分支 `dca98cfee`，CUDA 13.0 后端）与 PyTorch 2.11.0+cu126 在同一 Slurm 作业、同一张 GPU 上依次执行。单位为毫秒；比值 = Jittor 默认 / PyTorch eager，大于 1 表示 Jittor 更慢。
 
-| 任务 | Jittor 中位数 | Jittor p90 | PyTorch eager 中位数 | PyTorch eager p90 | PyTorch torch.compile 中位数 | 比值（Jittor / eager） |
-|---|---:|---:|---:|---:|---:|---:|
-| `accuracy` | 0.788 | 0.829 | 0.594 | 0.612 | 不适用¹ | 1.33 |
-| `precision` | 0.770 | 0.799 | 0.584 | 0.590 | 不适用¹ | 1.32 |
-| `recall` | 0.770 | 0.788 | 0.585 | 0.593 | 不适用¹ | 1.32 |
-| `f1` | 0.806 | 0.826 | 0.604 | 0.611 | 不适用¹ | 1.34 |
-| `confusion_matrix` | 0.270 | 0.293 | 0.175 | 0.187 | 不适用¹ | 1.54 |
-| `auroc` | 27.470 | 27.624 | 12.612 | 12.644 | 不适用² | 2.18 |
-| `mse` | 0.100 | 0.118 | 0.077 | 0.088 | 0.103 | 1.31 |
-| `mae` | 0.103 | 0.114 | 0.081 | 0.091 | 不适用² | 1.26 |
-| `perplexity` | 0.921 | 0.946 | 0.649 | 0.656 | 0.419 | 1.42 |
-| `psnr` | 0.494 | 0.510 | 0.318 | 0.329 | 0.121 | 1.55 |
-| `ssim` | 3.295 | 3.336 | 3.500 | 3.508 | 2.806 | 0.94 |
-
-¹ `torch.compile(fullgraph=True)` 被 Dynamo 拒绝：`Unsupported method call`，不存在静默回退。² 同上是 `Data-dependent branching`。
+| 任务 | Jittor 中位数 | Jittor p90 | PyTorch eager 中位数 | PyTorch eager p90 | 比值 |
+|---|---:|---:|---:|---:|---:|
+| `accuracy` | 0.788 | 0.829 | 0.594 | 0.612 | 1.33 |
+| `precision` | 0.770 | 0.799 | 0.584 | 0.590 | 1.32 |
+| `recall` | 0.770 | 0.788 | 0.585 | 0.593 | 1.32 |
+| `f1` | 0.806 | 0.826 | 0.604 | 0.611 | 1.34 |
+| `confusion_matrix` | 0.270 | 0.293 | 0.175 | 0.187 | 1.54 |
+| `auroc` | 27.470 | 27.624 | 12.612 | 12.644 | 2.18 |
+| `mse` | 0.100 | 0.118 | 0.077 | 0.088 | 1.31 |
+| `mae` | 0.103 | 0.114 | 0.081 | 0.091 | 1.26 |
+| `perplexity` | 0.921 | 0.946 | 0.649 | 0.656 | 1.42 |
+| `psnr` | 0.494 | 0.510 | 0.318 | 0.329 | 1.55 |
+| `ssim` | 3.295 | 3.336 | 3.500 | 3.508 | 0.94 |
 
 两侧结果数值一致：多数指标相对误差 < 1e-5，SSIM 完全一致，AUROC 相差约 6e-8。原始 JSON 在检出目录之外保存。
+
+## PyTorch 编译参考（单独对比）
+
+同一组输入与计时协议；`default` / `reduce-overhead` 均为 `torch.compile(fullgraph=True)`。防伪校验：`compiled_calls` 6/18/16/58（mse/perplexity/psnr/ssim），冷 Inductor 缓存下生成的 Triton 内核数 16/64/16/96。
+
+| 任务 | eager 中位数 | compile default | compile reduce-overhead |
+|---|---:|---:|---:|
+| `mse` | 0.080 | 0.105 | 0.132 |
+| `perplexity` | 0.652 | 0.423 | 0.945 |
+| `psnr` | 0.325 | 0.122 | 0.187 |
+| `ssim` | 3.507 | 2.765 | 2.860 |
+| `accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` | — | 不适用（`Unsupported method call`） | 不适用（同左） |
+| `auroc` / `mae` | — | 不适用（`Data-dependent branching`） | 不适用（同左） |
+
+编译在 `default` 模式下让 perplexity/psnr/ssim 明显变快、`mse` 变慢；`reduce-overhead`（CUDA 图重放）对这批小算子调用反而比 `default` 慢。
 
 ## 说明与限制
 
