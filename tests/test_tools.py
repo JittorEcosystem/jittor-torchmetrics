@@ -6,12 +6,14 @@ import json
 from pathlib import Path
 import sys
 from types import SimpleNamespace
+import numpy as np
 import pytest
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'tools'))
 import _measure
 import _runtime
+import benchmark_cuda
 import upstream_inventory
 import run_upstream_tests
 import support_matrix
@@ -68,6 +70,45 @@ def test_measurement_counts_warmup_and_waits_after_each_step(monkeypatch):
     assert result['latency_seconds']==[2.,3.] and result['total_seconds']==5.
     assert events==['step','sync','sync','step','sync','sync','step','sync']
     with pytest.raises(ValueError):_measure.measure(lambda:None,lambda:None,0,0)
+
+
+def test_measurement_reports_p90(monkeypatch):
+    clock=iter([0.,2.,4.,7.])
+    monkeypatch.setattr(_measure.time,'perf_counter',lambda:next(clock))
+    result=_measure.measure(lambda:None,lambda:None,0,2)
+    assert result['latency_seconds']==[2.,3.] and result['p90_seconds']==3.0
+
+
+def benchmark_args(**overrides):
+    options=dict(samples=100,classes=10,labels=4,batch_size=2,sequence_length=8,
+                 vocab_size=50,images=3,channels=1,image_size=16,seed=7)
+    options.update(overrides)
+    return SimpleNamespace(**options)
+
+
+def test_benchmark_workloads_repeat_with_seeded_dtypes_and_shapes():
+    args=benchmark_args()
+    for task in benchmark_cuda.TASKS:
+        first=benchmark_cuda.numpy_workload(task,args)
+        second=benchmark_cuda.numpy_workload(task,args)
+        for left,right in zip(first[:2],second[:2]):
+            assert left.dtype==right.dtype
+            assert np.array_equal(left,right)
+        assert first[2]>0 and first[3] in ('samples','tokens','images')
+    preds,target,units,unit=benchmark_cuda.numpy_workload('accuracy',args)
+    assert preds.shape==(100,10) and preds.dtype==np.float32
+    assert target.shape==(100,) and target.dtype==np.int64
+    preds,target,units,unit=benchmark_cuda.numpy_workload('perplexity',args)
+    assert preds.shape==(2,8,50) and target.shape==(2,8) and units==16
+
+
+def test_benchmark_rejects_results_on_another_device():
+    benchmark_cuda.check_result_device(SimpleNamespace(device='cuda:0'),'cuda')
+    benchmark_cuda.check_result_device({'row':SimpleNamespace(device='cuda')},'cuda')
+    with pytest.raises(RuntimeError,match='requested device'):
+        benchmark_cuda.check_result_device(SimpleNamespace(device='cpu'),'cuda')
+    with pytest.raises(RuntimeError,match='requested device'):
+        benchmark_cuda.check_result_device({'row':SimpleNamespace(device='cpu')},'cuda')
 
 
 def test_runtime_context_sets_device_and_rejects_fallback(monkeypatch):

@@ -19,5 +19,6 @@ def measure(step, sync, warmup, iterations):
         times.append(time.perf_counter()-start)
     ordered=sorted(times)
     return dict(iterations=iterations,warmup=warmup,latency_seconds=times,
-                median_seconds=statistics.median(times),p95_seconds=ordered[min(len(ordered)-1,int(.95*len(ordered)))],
+                median_seconds=statistics.median(times),p90_seconds=ordered[min(len(ordered)-1,int(.90*len(ordered)))],
+                p95_seconds=ordered[min(len(ordered)-1,int(.95*len(ordered)))],
                 total_seconds=sum(times))
