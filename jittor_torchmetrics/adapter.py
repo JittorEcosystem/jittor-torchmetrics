@@ -367,6 +367,58 @@ def patch_psnr(module):
                              "_jittor_fused_reduce")
 
 
+
+def _vectorized_auroc(preds, target):
+    jt = _backend()
+    rows, labels = int(preds.shape[0]), int(preds.shape[1])
+    indices = preds.argsort(dim=0).flip(0)
+    sorted_preds = preds.gather(0, indices)
+    tie_count = int((sorted_preds[1:] == sorted_preds[:-1]).sum().item())
+    if tie_count > max(1, rows * labels // 1000):
+        return None
+    sorted_target = target.gather(0, indices).float32()
+    positive = target.float32().sum(0)
+    negative = float(rows) - positive
+    true_positive = sorted_target.cumsum(0)
+    false_positive = (1.0 - sorted_target).cumsum(0)
+    zero = jt.zeros((1, labels), dtype="float32")
+    fpr = jt.concat([zero, false_positive / negative[None, :]], dim=0)
+    tpr = jt.concat([zero, true_positive / positive[None, :]], dim=0)
+    area = ((fpr[1:] - fpr[:-1]) * (tpr[1:] + tpr[:-1])).sum(0) * 0.5
+    return area.mean()
+
+
+def _fused_multilabel_auroc(original):
+    def multilabel_auroc(preds, target, num_labels, average="macro", thresholds=None,
+                         ignore_index=None, validate_args=True):
+        supported = (
+            average == "macro" and thresholds is None and ignore_index is None
+            and getattr(preds, "ndim", 0) == 2 and tuple(preds.shape) == tuple(target.shape)
+            and int(preds.shape[1]) == int(num_labels)
+            and "cuda" in str(preds.device) and "cuda" in str(target.device)
+            and "float32" in _dtype_text(preds) and "int64" in _dtype_text(target)
+            and bool(preds.is_contiguous()) and bool(target.is_contiguous())
+        )
+        if not supported or not bool(((target == 0) | (target == 1)).all(0).all(0).item()):
+            return original(preds, target, num_labels, average=average,
+                            thresholds=thresholds, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        result = _vectorized_auroc(preds, target)
+        if result is None:
+            return original(preds, target, num_labels, average=average,
+                            thresholds=thresholds, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        return result
+    return multilabel_auroc
+
+
+@required_patch
+def patch_auroc(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "multilabel_auroc", _fused_multilabel_auroc,
+                             "_jittor_fused_auroc")
+
+
 def register(register_module_patch):
     register_module_patch("torchmetrics.utilities.data", patch_data)
     register_module_patch("torchmetrics.utilities.compute", patch_compute)
@@ -377,3 +429,4 @@ def register(register_module_patch):
     register_module_patch("torchmetrics.functional.regression.mse", patch_mse)
     register_module_patch("torchmetrics.functional.regression.mae", patch_mae)
     register_module_patch("torchmetrics.functional.image.psnr", patch_psnr)
+    register_module_patch("torchmetrics.functional.classification.auroc", patch_auroc)
