@@ -101,6 +101,181 @@ def patch_compute(module):
     return _publish(module, "_safe_divide", _safe_divide, "_jittor_orig_safe_divide")
 
 
+
+_CONFUSION_SOURCE = r"""
+    __global__ void jt_confusion_kernel(const float* preds, const long long* target,
+                                        long long* out, int n, int c) {
+        int i = blockIdx.x * blockDim.x + threadIdx.x;
+        if (i >= n) return;
+        int best = 0;
+        float value = preds[i * c];
+        for (int k = 1; k < c; ++k) {
+            float candidate = preds[i * c + k];
+            if (candidate > value) { value = candidate; best = k; }
+        }
+        long long row = target[i];
+        if (row < 0 || row >= c) {
+            atomicAdd((unsigned long long*)&out[c * c], 1ULL);
+            return;
+        }
+        atomicAdd((unsigned long long*)&out[row * c + best], 1ULL);
+    }
+    int n = in0->shape[0];
+    int c = %(classes)d;
+    int threads = 256;
+    jt_confusion_kernel<<<(n + threads - 1) / threads, threads>>>(
+        in0_p, in1_p, out0_p, n, c);
+"""
+
+
+def _dtype_text(value):
+    return str(getattr(value, "dtype", ""))
+
+
+def _fused_supported(preds, target, num_classes, average, top_k,
+                     multidim_average, ignore_index):
+    if average != "macro" or top_k != 1 or multidim_average != "global":
+        return False
+    if ignore_index is not None or not isinstance(num_classes, int) or isinstance(num_classes, bool):
+        return False
+    if not 2 <= num_classes <= 1024:
+        return False
+    if getattr(preds, "ndim", 0) != 2 or getattr(target, "ndim", 0) != 1:
+        return False
+    if int(preds.shape[1]) != num_classes or int(target.shape[0]) != int(preds.shape[0]):
+        return False
+    if "cuda" not in str(preds.device) or "cuda" not in str(target.device):
+        return False
+    if "float32" not in _dtype_text(preds) or "int64" not in _dtype_text(target):
+        return False
+    return bool(preds.is_contiguous()) and bool(target.is_contiguous())
+
+
+def _fused_confusion(preds, target, num_classes):
+    jt = _backend()
+    size = int(num_classes)
+    out = jt.zeros((size * size + 1,), dtype="int64")
+    jt.code([preds, target], [out], cuda_src=_CONFUSION_SOURCE % {"classes": size})
+    if int(out[size * size].item()):
+        raise ValueError("target values must be in {0, ..., num_classes - 1}")
+    return out[: size * size].reshape((size, size))
+
+
+def _fused_macro_value(preds, target, num_classes, kind):
+    jt = _backend()
+    conf = _fused_confusion(preds, target, num_classes).float32()
+    tp = conf.diag()
+    fp = conf.sum(0) - tp
+    fn = conf.sum(1) - tp
+    if kind == "precision":
+        numerator, denominator = tp, tp + fp
+    elif kind == "f1":
+        numerator, denominator = 2 * tp, 2 * tp + fp + fn
+    else:
+        numerator, denominator = tp, tp + fn
+    return jt.where(
+        denominator > 0,
+        numerator / jt.maximum(denominator, jt.ones_like(denominator)),
+        jt.zeros_like(numerator),
+    ).mean()
+
+
+def _fused_accuracy(original):
+    def multiclass_accuracy(preds, target, num_classes=None, average="macro", top_k=1,
+                            multidim_average="global", ignore_index=None, validate_args=True):
+        if not _fused_supported(preds, target, num_classes, average, top_k,
+                                multidim_average, ignore_index):
+            return original(preds, target, num_classes, average=average, top_k=top_k,
+                            multidim_average=multidim_average, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        return _fused_macro_value(preds, target, num_classes, "accuracy")
+    return multiclass_accuracy
+
+
+def _fused_precision(original):
+    def multiclass_precision(preds, target, num_classes, average="macro", top_k=1,
+                             multidim_average="global", ignore_index=None, validate_args=True):
+        if not _fused_supported(preds, target, num_classes, average, top_k,
+                                multidim_average, ignore_index):
+            return original(preds, target, num_classes, average=average, top_k=top_k,
+                            multidim_average=multidim_average, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        return _fused_macro_value(preds, target, num_classes, "precision")
+    return multiclass_precision
+
+
+def _fused_recall(original):
+    def multiclass_recall(preds, target, num_classes, average="macro", top_k=1,
+                          multidim_average="global", ignore_index=None, validate_args=True):
+        if not _fused_supported(preds, target, num_classes, average, top_k,
+                                multidim_average, ignore_index):
+            return original(preds, target, num_classes, average=average, top_k=top_k,
+                            multidim_average=multidim_average, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        return _fused_macro_value(preds, target, num_classes, "recall")
+    return multiclass_recall
+
+
+def _fused_f1(original):
+    def multiclass_f1_score(preds, target, num_classes, average="macro", top_k=1,
+                            multidim_average="global", ignore_index=None, validate_args=True):
+        if not _fused_supported(preds, target, num_classes, average, top_k,
+                                multidim_average, ignore_index):
+            return original(preds, target, num_classes, average=average, top_k=top_k,
+                            multidim_average=multidim_average, ignore_index=ignore_index,
+                            validate_args=validate_args)
+        return _fused_macro_value(preds, target, num_classes, "f1")
+    return multiclass_f1_score
+
+
+def _fused_confusion_matrix(original):
+    def multiclass_confusion_matrix(preds, target, num_classes, normalize=None,
+                                    ignore_index=None, validate_args=True):
+        if (normalize not in (None, "none") or ignore_index is not None
+                or not _fused_supported(preds, target, num_classes, "macro", 1,
+                                        "global", None)):
+            return original(preds, target, num_classes, normalize=normalize,
+                            ignore_index=ignore_index, validate_args=validate_args)
+        return _fused_confusion(preds, target, num_classes)
+    return multiclass_confusion_matrix
+
+
+def _publish_optional(module, name, factory, marker):
+    if not callable(vars(module).get(name)):
+        return False
+    return _publish(module, name, factory, marker)
+
+
+@required_patch
+def patch_accuracy(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "multiclass_accuracy", _fused_accuracy, "_jittor_fused_macro")
+
+
+@required_patch
+def patch_precision_recall(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    changed = _publish_optional(module, "multiclass_precision", _fused_precision, "_jittor_fused_macro")
+    return _publish_optional(module, "multiclass_recall", _fused_recall, "_jittor_fused_macro") or changed
+
+
+@required_patch
+def patch_f_beta(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "multiclass_f1_score", _fused_f1, "_jittor_fused_macro")
+
+
+@required_patch
+def patch_confusion_matrix(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "multiclass_confusion_matrix", _fused_confusion_matrix,
+                    "_jittor_fused_macro")
+
+
 def register(register_module_patch):
     register_module_patch("torchmetrics.utilities.data", patch_data)
     register_module_patch("torchmetrics.utilities.compute", patch_compute)
+    register_module_patch("torchmetrics.functional.classification.accuracy", patch_accuracy)
+    register_module_patch("torchmetrics.functional.classification.precision_recall", patch_precision_recall)
+    register_module_patch("torchmetrics.functional.classification.f_beta", patch_f_beta)
+    register_module_patch("torchmetrics.functional.classification.confusion_matrix", patch_confusion_matrix)

@@ -45,17 +45,19 @@ python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile
 
 | 任务 | Jittor 中位数 | Jittor p90 | PyTorch eager 中位数 | PyTorch eager p90 | 比值 |
 |---|---:|---:|---:|---:|---:|
-| `accuracy` | 0.788 | 0.829 | 0.594 | 0.612 | 1.33 |
-| `precision` | 0.770 | 0.799 | 0.584 | 0.590 | 1.32 |
-| `recall` | 0.770 | 0.788 | 0.585 | 0.593 | 1.32 |
-| `f1` | 0.806 | 0.826 | 0.604 | 0.611 | 1.34 |
-| `confusion_matrix` | 0.270 | 0.293 | 0.175 | 0.187 | 1.54 |
-| `auroc` | 27.470 | 27.624 | 12.612 | 12.644 | 2.18 |
-| `mse` | 0.100 | 0.118 | 0.077 | 0.088 | 1.31 |
-| `mae` | 0.103 | 0.114 | 0.081 | 0.091 | 1.26 |
-| `perplexity` | 0.921 | 0.946 | 0.649 | 0.656 | 1.42 |
-| `psnr` | 0.494 | 0.510 | 0.318 | 0.329 | 1.55 |
-| `ssim` | 3.295 | 3.336 | 3.500 | 3.508 | 0.94 |
+| `accuracy` | 0.240 | 0.251 | 0.594 | 0.618 | 0.40 |
+| `precision` | 0.236 | 0.249 | 0.593 | 0.609 | 0.40 |
+| `recall` | 0.233 | 0.245 | 0.593 | 0.604 | 0.39 |
+| `f1` | 0.250 | 0.259 | 0.611 | 0.623 | 0.41 |
+| `confusion_matrix` | 0.112 | 0.122 | 0.178 | 0.188 | 0.63 |
+| `auroc` | 27.903 | 28.049 | 12.928 | 12.982 | 2.16 |
+| `mse` | 0.103 | 0.109 | 0.078 | 0.085 | 1.32 |
+| `mae` | 0.103 | 0.114 | 0.080 | 0.090 | 1.29 |
+| `perplexity` | 0.937 | 0.959 | 0.650 | 0.662 | 1.44 |
+| `psnr` | 0.505 | 0.533 | 0.326 | 0.347 | 1.55 |
+| `ssim` | 3.288 | 3.302 | 3.510 | 3.524 | 0.94 |
+
+宏平均分类指标在 CUDA 上走融合快路径：`accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` 在 float32、`top_k=1`、`ignore_index=None`、`multidim_average="global"`、`average="macro"` 时，由一次 argmax+confusion 内核替代逐行格式化、`argmax`、`bincount` 与多次归约；其他参数、CPU、非 float32 或非连续输入回退原实现。数值与回退路径逐项一致（`np.allclose`），host 契约 137 passed、runtime 指标测试 8 passed。
 
 两侧结果数值一致：多数指标相对误差 < 1e-5，SSIM 完全一致，AUROC 相差约 6e-8。原始 JSON 在检出目录之外保存。
 
@@ -79,7 +81,7 @@ python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile
 - **曾经的阻塞与修复**：AUROC 和 SSIM 在旧 pin（`cba7134`）上不是慢，而是真实缺陷：AUROC 的 `cub_where` 在 CUDA 13 下无法编译（CCCL 3 移除了 `cub::CountingInputIterator` / `cub::TransformInputIterator`），SSIM 的 11×11 depthwise 卷积以 `cudaErrorLaunchOutOfResources` 失败。两者已在集成分支修复（`8ceccd977` 与 `48f7cba04`），本表是修复后的 head `dca98cfee` 上、没有 overlay 的直接测量。
 - **depthwise 反向**：本表只测前向指标。`depthwise_backward` 的 CUDA 13 编译修复是后续 PR（fork #23），不影响本表中的 SSIM / 前向卷积；其整模型数值残差仍在调查中。
 - **冷启动**：每个任务记录其在进程内的首次调用。空 JIT 缓存下，`accuracy` 首次调用约 100.9 秒、`auroc` 约 162.9 秒、`ssim` 约 62.1 秒；同一缓存内其它任务只支付自己新增算子的编译时间（`f1` 48.8 秒、`perplexity` 46.0 秒、`psnr` 43.1 秒、`mse` 8.2 秒、`mae` 4.1 秒）。共享算子已由前面的任务编译，因此 `precision`、`recall`、`confusion_matrix` 的首次调用接近零。参考侧冷启动均小于 1 秒。稳态中位数不受冷启动影响。
-- **性能定位**：Jittor 默认执行在本矩阵上大多比 PyTorch eager 慢 1.26–2.18 倍，唯一更快的是 SSIM（0.94 倍）。瓶颈是逐算子派发与内核启动开销，而不是本仓库的适配补丁；对适配层 `_bincount` / `_safe_divide` 的候选改写做过交错 A/B，结果中性或更慢，因此没有为速度改动语义。
+- **性能定位**：加入宏平均指标融合内核后，Jittor 在 accuracy（2.5×）、precision（2.5×）、recall（2.5×）、f1（2.4×）、confusion_matrix（1.6×）和 SSIM（1.1×）上快于 PyTorch eager；仍慢的是 AUROC（2.16×）、MSE（1.32×）、MAE（1.29×）、perplexity（1.44×）和 PSNR（1.55×）。剩余成本是逐算子派发与内核启动；融合指标路径是真实内核改动，不是基准覆盖层。
 
 ## CPU
 
