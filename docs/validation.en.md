@@ -174,9 +174,9 @@ Original selected nodes:
 | selection | — |
 | script | examples/text/perplexity.py |
 | upstream_example | examples/text/perplexity.py |
-| assertions | metric: Perplexity; tolerance: atol: 1e-05; rtol: 0.001; values: loss_exp: 227.27999877929688; shifted: 227.2801055908203; unshifted: 1929.9970703125 |
+| assertions | metric: Perplexity; tolerance: atol: 1e-05; rtol: 0.001; values: loss_exp: 227.28033447265625; shifted: 227.28021240234375; unshifted: 1929.9970703125 |
 | reference | backend: torch; device: cpu; script_sha256: 8fd565239bd31f33098ab5872cfdfb2f3b385fe8902ba13f84693fa3c5f5e51a; hardware: x86_64; versions: torchmetrics: 1.7.4; torch: 2.6.0+cpu; assertions: metric: Perplexity; tolerance: atol: 1e-05; rtol: 0.001; values: loss_exp: 227.27783203125; shifted: 227.27783203125; unshifted: 1929.9822998046875 |
-| comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: loss_exp; candidate: 227.27999877929688; reference: 227.27783203125; abs_difference: 0.002166748046875; limit: 0.22728783203125003; passed: True, name: shifted; candidate: 227.2801055908203; reference: 227.27783203125; abs_difference: 0.0022735595703125; limit: 0.22728783203125003; passed: True, name: unshifted; candidate: 1929.9970703125; reference: 1929.9822998046875; abs_difference: 0.0147705078125; limit: 1.9299922998046877; passed: True |
+| comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: loss_exp; candidate: 227.28033447265625; reference: 227.27783203125; abs_difference: 0.00250244140625; limit: 0.22728783203125003; passed: True, name: shifted; candidate: 227.28021240234375; reference: 227.27783203125; abs_difference: 0.00238037109375; limit: 0.22728783203125003; passed: True, name: unshifted; candidate: 1929.9970703125; reference: 1929.9822998046875; abs_difference: 0.0147705078125; limit: 1.9299922998046877; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
 | framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
@@ -236,9 +236,9 @@ Original selected nodes:
 | selection | — |
 | script | examples/image/clip_score.py |
 | upstream_example | examples/image/clip_score.py |
-| assertions | metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.844270706176758; cat: 29.211410522460938; coffee: 29.949304580688477 |
-| reference | backend: torch; device: cpu; script_sha256: 1bafcab33047fde6e2d013c89dda88a3f48dc9c8cf1df03d68f7a242e7fb064e; hardware: x86_64; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.158052444458008; cat: 29.122798919677734; coffee: 29.641590118408203 |
-| comparison | atol: 0.5; rtol: 0.05; passed: True; values: name: astronaut; candidate: 27.844270706176758; reference: 27.158052444458008; abs_difference: 0.68621826171875; limit: 1.8579026222229005; passed: True, name: cat; candidate: 29.211410522460938; reference: 29.122798919677734; abs_difference: 0.08861160278320312; limit: 1.9561399459838869; passed: True, name: coffee; candidate: 29.949304580688477; reference: 29.641590118408203; abs_difference: 0.30771446228027344; limit: 1.9820795059204102; passed: True |
+| assertions | metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.844268798828125; cat: 29.211416244506836; coffee: 29.94930076599121 |
+| reference | backend: torch; device: cpu; script_sha256: 1bafcab33047fde6e2d013c89dda88a3f48dc9c8cf1df03d68f7a242e7fb064e; hardware: x86_64; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.158052444458008; cat: 29.122798919677734; coffee: 29.641584396362305 |
+| comparison | atol: 0.5; rtol: 0.05; passed: True; values: name: astronaut; candidate: 27.844268798828125; reference: 27.158052444458008; abs_difference: 0.6862163543701172; limit: 1.8579026222229005; passed: True, name: cat; candidate: 29.211416244506836; reference: 29.122798919677734; abs_difference: 0.08861732482910156; limit: 1.9561399459838869; passed: True, name: coffee; candidate: 29.94930076599121; reference: 29.641584396362305; abs_difference: 0.30771636962890625; limit: 1.9820792198181154; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
 | framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
@@ -298,9 +298,9 @@ Original selected nodes:
 | selection | — |
 | script | examples/audio/text_to_speech.py |
 | upstream_example | examples/audio/text_to_speech.py |
-| assertions | metric: SpeechT5+PESQ; tolerance: atol: 0.05; rtol: 0.02; values: speaker1: 1.171908974647522; speaker2: 1.264573097229004 |
-| reference | backend: torch; device: cpu; script_sha256: 06145ae40b4de886e3757d732f68151af38906e428ce222efdaa48243b5578ec; hardware: x86_64; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: SpeechT5+PESQ; tolerance: atol: 0.05; rtol: 0.02; values: speaker1: 1.2130979299545288; speaker2: 1.264527678489685 |
-| comparison | atol: 0.05; rtol: 0.02; passed: True; values: name: speaker1; candidate: 1.171908974647522; reference: 1.2130979299545288; abs_difference: 0.041188955307006836; limit: 0.07426195859909057; passed: True, name: speaker2; candidate: 1.264573097229004; reference: 1.264527678489685; abs_difference: 4.5418739318847656e-05; limit: 0.07529055356979371; passed: True |
+| assertions | metric: SpeechT5+PESQ; tolerance: atol: 0.05; rtol: 0.02; values: speaker1: 1.1718928813934326; speaker2: 1.2645701169967651 |
+| reference | backend: torch; device: cpu; script_sha256: 06145ae40b4de886e3757d732f68151af38906e428ce222efdaa48243b5578ec; hardware: x86_64; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: SpeechT5+PESQ; tolerance: atol: 0.05; rtol: 0.02; values: speaker1: 1.2130765914916992; speaker2: 1.221278429031372 |
+| comparison | atol: 0.05; rtol: 0.02; passed: True; values: name: speaker1; candidate: 1.1718928813934326; reference: 1.2130765914916992; abs_difference: 0.0411837100982666; limit: 0.07426153182983398; passed: True, name: speaker2; candidate: 1.2645701169967651; reference: 1.221278429031372; abs_difference: 0.043291687965393066; limit: 0.07442556858062745; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
 | framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
@@ -484,9 +484,9 @@ Original selected nodes:
 | selection | — |
 | script | examples/audio/signal_to_noise_ratio.py |
 | upstream_example | examples/audio/signal_to_noise_ratio.py |
-| assertions | metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910359859466553; reconstructed: 3.494884967803955 |
+| assertions | metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884490966797 |
 | reference | backend: torch; device: cuda; script_sha256: 06181684518d27914909b3d0555ec19e15c39b174e6bba07e54e7e654fbe9e8d; hardware: NVIDIA GeForce RTX 4090; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884967803955 |
-| comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910359859466553; reference: 3.1910362243652344; abs_difference: 2.384185791015625e-07; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884967803955; reference: 3.494884967803955; abs_difference: 0.0; limit: 4.4948849678039554e-05; passed: True |
+| comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910362243652344; reference: 3.1910362243652344; abs_difference: 0.0; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884490966797; reference: 3.494884967803955; abs_difference: 4.76837158203125e-07; limit: 4.4948849678039554e-05; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
 | framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
