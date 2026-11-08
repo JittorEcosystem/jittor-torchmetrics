@@ -45,19 +45,19 @@ One NVIDIA GeForce RTX 4090; Jittor 2.0.2 (integration branch `dca98cfee`, CUDA 
 
 | Task | Jittor median | Jittor p90 | PyTorch eager median | PyTorch eager p90 | Ratio |
 |---|---:|---:|---:|---:|---:|
-| `accuracy` | 0.240 | 0.251 | 0.594 | 0.618 | 0.40 |
-| `precision` | 0.236 | 0.249 | 0.593 | 0.609 | 0.40 |
-| `recall` | 0.233 | 0.245 | 0.593 | 0.604 | 0.39 |
-| `f1` | 0.250 | 0.259 | 0.611 | 0.623 | 0.41 |
-| `confusion_matrix` | 0.112 | 0.122 | 0.178 | 0.188 | 0.63 |
-| `auroc` | 27.903 | 28.049 | 12.928 | 12.982 | 2.16 |
-| `mse` | 0.103 | 0.109 | 0.078 | 0.085 | 1.32 |
-| `mae` | 0.103 | 0.114 | 0.080 | 0.090 | 1.29 |
-| `perplexity` | 0.937 | 0.959 | 0.650 | 0.662 | 1.44 |
-| `psnr` | 0.505 | 0.533 | 0.326 | 0.347 | 1.55 |
-| `ssim` | 3.288 | 3.302 | 3.510 | 3.524 | 0.94 |
+| `accuracy` | 0.271 | 0.302 | 0.675 | 0.707 | 0.40 |
+| `precision` | 0.269 | 0.285 | 0.672 | 0.681 | 0.40 |
+| `recall` | 0.270 | 0.282 | 0.670 | 0.679 | 0.40 |
+| `f1` | 0.287 | 0.301 | 0.689 | 0.702 | 0.42 |
+| `confusion_matrix` | 0.128 | 0.139 | 0.201 | 0.214 | 0.64 |
+| `auroc` | 27.739 | 27.943 | 14.355 | 14.427 | 1.93 |
+| `mse` | 0.085 | 0.093 | 0.087 | 0.101 | 0.98 |
+| `mae` | 0.084 | 0.091 | 0.083 | 0.095 | 1.01 |
+| `perplexity` | 0.948 | 1.004 | 0.652 | 0.661 | 1.45 |
+| `psnr` | 0.135 | 0.150 | 0.320 | 0.343 | 0.42 |
+| `ssim` | 3.425 | 3.437 | 3.548 | 3.570 | 0.97 |
 
-Macro classification metrics use a fused CUDA fast path: `accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` with float32, `top_k=1`, `ignore_index=None`, `multidim_average="global"` and `average="macro"` replace row formatting, `argmax`, `bincount` and several reductions with one argmax+confusion kernel; other options, CPU, non-float32 or non-contiguous inputs fall back to the original implementation. Values match the fallback path (`np.allclose`); host contracts 137 passed and the runtime metric tests 8 passed.
+Macro classification metrics use a fused CUDA fast path: `accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` with float32, `top_k=1`, `ignore_index=None`, `multidim_average="global"` and `average="macro"` replace row formatting, `argmax`, `bincount` and several reductions with one argmax+confusion kernel; `mean_squared_error` / `mean_absolute_error` / `peak_signal_noise_ratio` use one elementwise-reduction kernel for float32, equal-shape, contiguous inputs, `num_outputs=1` (PSNR additionally needs numeric `data_range`, `base=10`, `elementwise_mean`, `dim=None`). Other options, CPU, other dtypes or non-contiguous inputs fall back to the original implementation. Classification values match the fallback path (`np.allclose`); PSNR differs by at most 5e-4 from float32 reduction order. Host contracts 137 passed and the runtime metric tests 12 passed.
 
 Both sides agree numerically: most metrics within 1e-5 relative error, SSIM exactly, AUROC within about 6e-8. Raw JSON records are kept outside the checkout.
 
@@ -81,7 +81,7 @@ Compiling helps perplexity/psnr/ssim in `default` mode and hurts `mse`; `reduce-
 - **Previously blocked, now fixed**: AUROC and SSIM were not merely slow on the old pin (`cba7134`) — they were real bugs. AUROC's `cub_where` did not compile on CUDA 13 (CCCL 3 removed `cub::CountingInputIterator` / `cub::TransformInputIterator`), and SSIM's 11×11 depthwise convolution failed to launch with `cudaErrorLaunchOutOfResources`. Both were fixed on the integration branch (`8ceccd977` and `48f7cba04`). The rows above are direct measurements on the fixed head `dca98cfee` with no overlay.
 - **Depthwise backward**: this table measures forward metrics only. The CUDA 13 compile fix for `depthwise_backward` is a follow-up (fork PR #23) and does not affect the SSIM / forward-convolution rows; its whole-model numerical residual is still under investigation.
 - **Cold start**: each task records its first call in the process. Against an empty JIT cache, `accuracy` takes about 100.9 s, `auroc` about 162.9 s and `ssim` about 62.1 s; later tasks in the same cache pay only their own operators (`f1` 48.8 s, `perplexity` 46.0 s, `psnr` 43.1 s, `mse` 8.2 s, `mae` 4.1 s). Shared operators were already compiled by earlier tasks, so the first call of `precision`, `recall` and `confusion_matrix` is near zero. Reference cold starts are all below 1 s. Steady-state medians do not depend on the cold start.
-- **Where the time goes**: with the fused macro-metric kernel, Jittor is faster than PyTorch eager on accuracy (2.5×), precision (2.5×), recall (2.5×), f1 (2.4×), confusion_matrix (1.6×) and SSIM (1.1×); it remains slower on AUROC (2.16×), MSE (1.32×), MAE (1.29×), perplexity (1.44×) and PSNR (1.55×). The remaining cost is per-operator dispatch and kernel launch; the fused metric path is a real kernel change, not a benchmark overlay.
+- **Where the time goes**: with the fused metric kernels, Jittor is faster than PyTorch eager on accuracy (2.5×), precision (2.5×), recall (2.5×), f1 (2.4×), confusion_matrix (1.6×), PSNR (2.4×) and SSIM (1.03×); MSE/MAE are at parity (0.98×/1.01×). It remains slower on AUROC (1.93×) and perplexity (1.45×). The remaining cost is per-operator dispatch and kernel launch; the fused metric paths are real kernel changes, not benchmark overlays.
 
 ## CPU
 
