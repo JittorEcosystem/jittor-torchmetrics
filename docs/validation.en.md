@@ -484,9 +484,9 @@ Original selected nodes:
 | selection | — |
 | script | examples/audio/signal_to_noise_ratio.py |
 | upstream_example | examples/audio/signal_to_noise_ratio.py |
-| assertions | metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884490966797 |
+| assertions | metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910359859466553; reconstructed: 3.494884967803955 |
 | reference | backend: torch; device: cuda; script_sha256: 06181684518d27914909b3d0555ec19e15c39b174e6bba07e54e7e654fbe9e8d; hardware: NVIDIA GeForce RTX 4090; versions: torchmetrics: 1.7.4; torch: 2.6.0+cu124; assertions: metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884967803955 |
-| comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910362243652344; reference: 3.1910362243652344; abs_difference: 0.0; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884490966797; reference: 3.494884967803955; abs_difference: 4.76837158203125e-07; limit: 4.4948849678039554e-05; passed: True |
+| comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910359859466553; reference: 3.1910362243652344; abs_difference: 2.384185791015625e-07; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884967803955; reference: 3.494884967803955; abs_difference: 0.0; limit: 4.4948849678039554e-05; passed: True |
 | versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
 | upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
 | framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |

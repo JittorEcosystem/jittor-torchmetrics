@@ -21,7 +21,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -198,7 +198,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "2d7fb6aec3482e540faffe5c3d367d68fb9d33a970b51272edb978030eb6a632"
+      "raw_sha256": "d18fcf2e2726d68cbd773bc3ed7e78c17d676eeff77c0686bbe0a6341dcd87d6"
     },
     "official:example:examples/text/perplexity.py:cpu": {
       "schema_version": 1,
@@ -213,7 +213,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -227,7 +227,7 @@
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "fallback_before": 0,
       "fallback_after": 0,
-      "stdout": "Compiling gen_ops_blas_batched_matmul_blas_matmul(4/4) used: 4.349s eta: 0.000s\nRESULT_JSON {\"metric\": \"Perplexity\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 0.001}, \"values\": {\"loss_exp\": 227.28033447265625, \"shifted\": 227.28021240234375, \"unshifted\": 1929.9970703125}}\n",
+      "stdout": "RESULT_JSON {\"metric\": \"Perplexity\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 0.001}, \"values\": {\"loss_exp\": 227.28033447265625, \"shifted\": 227.28021240234375, \"unshifted\": 1929.9970703125}}\n",
       "assertions": [
         {
           "metric": "Perplexity",
@@ -300,7 +300,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "b3032841fb0581094fb459862a33de924d9139a3537da9c231e298877d600be1"
+      "raw_sha256": "c5cf0a4e5075a39873cb5b368b8b612ae779e0d1d7780b0b8ba9ac391b2ca150"
     },
     "official:example:examples/text/bertscore.py:cpu": {
       "schema_version": 1,
@@ -315,7 +315,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -432,7 +432,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "65ba5cd66a040d6478b1ead74f026d238901ab365af2c4161c3d787fbb890480"
+      "raw_sha256": "e9fe51282d9902fe00986faee32aae6b7be6b50639fb3596e6188100576cf57c"
     },
     "official:example:examples/image/clip_score.py:cpu": {
       "schema_version": 1,
@@ -447,7 +447,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -534,7 +534,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "290de432fbd516640aa002a43c9155acb9b42f2d737ab14c9c2cf3845f835151"
+      "raw_sha256": "818433370170763e39a4324382ca3ced7383775283aac61d27b9dec1d1122d89"
     },
     "official:example:examples/image/spatial_correlation_coef.py:cpu": {
       "schema_version": 1,
@@ -549,7 +549,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -626,7 +626,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "58997b98035b97fa53e78ede8a40069a6b534afb2582c7f68daa9d4e2168f52f"
+      "raw_sha256": "6f5471e0c6dd2cdec179c948a5694228a50bb39319d9c7935ab6915356e85f0a"
     },
     "official:example:examples/audio/text_to_speech.py:cpu": {
       "schema_version": 1,
@@ -641,7 +641,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -718,7 +718,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "9aa3a9eed27d4a2ea726c199d4a62795213163d95d833615d9dc1dd2bc0be542"
+      "raw_sha256": "bc035bf224c016e35d6912c9768ded6851546fed909fc6e00a1c153bdaa890ec"
     },
     "official:example:examples/audio/signal_to_noise_ratio.py:cpu": {
       "schema_version": 1,
@@ -733,7 +733,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -810,7 +810,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "c2f288549df1e95a5f72d5f8056d714de797dbaeea013e82b1ef85b2867e207a"
+      "raw_sha256": "a5c0579535a514bd743f53d5bb1c8c56ffa41e1accf34ae8f550ceb50b01d922"
     },
     "official:example:examples/audio/pesq.py:cpu": {
       "schema_version": 1,
@@ -825,7 +825,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -902,7 +902,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "479e9f20be1fdf82d2f5d7266a4041efb0dce7c5f66011046f4fa12ba22c56de"
+      "raw_sha256": "571ed62c683574ac054ae2dd5fb3107f8574e99c792a646992198bee2563d535"
     },
     "official:example:examples/text/rouge.py:cuda": {
       "schema_version": 1,
@@ -917,7 +917,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1094,7 +1094,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "c91f19840b3664027c3b8d4736858ea83488ebbed61d16b1f541c969d1c45450"
+      "raw_sha256": "2db33719251196a1bcf1a542f4d9fc3b29479c6dd95acee446a2dcbcb7257098"
     },
     "official:example:examples/text/perplexity.py:cuda": {
       "schema_version": 1,
@@ -1109,7 +1109,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1196,7 +1196,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "cf145a3b56fefba9b6c7fe8e6bc17ffcfc36523cb186a52840cf5dd67a4bf25f"
+      "raw_sha256": "e776bd961e61229fd91ec9bbfee7003efb1fa5c0ed0c125f9c027f2b135b8f8f"
     },
     "official:example:examples/image/spatial_correlation_coef.py:cuda": {
       "schema_version": 1,
@@ -1211,7 +1211,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1288,7 +1288,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "219c72369620b79a88f134ac26e9bb66c3c7e47bc01edbcc4c8ae8bede9ae8d9"
+      "raw_sha256": "ea3c12576c3a38ba734f8dd0e400e4f5d17b7ef5a61f416139e4e376e119bc34"
     },
     "official:example:examples/audio/signal_to_noise_ratio.py:cuda": {
       "schema_version": 1,
@@ -1303,7 +1303,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1317,7 +1317,7 @@
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "fallback_before": 0,
       "fallback_after": 0,
-      "stdout": "RESULT_JSON {\"metric\": \"SignalNoiseRatio\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 1e-05}, \"values\": {\"initial\": 3.1910362243652344, \"reconstructed\": 3.494884490966797}}\n",
+      "stdout": "RESULT_JSON {\"metric\": \"SignalNoiseRatio\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 1e-05}, \"values\": {\"initial\": 3.1910359859466553, \"reconstructed\": 3.494884967803955}}\n",
       "assertions": [
         {
           "metric": "SignalNoiseRatio",
@@ -1326,8 +1326,8 @@
             "rtol": 1e-05
           },
           "values": {
-            "initial": 3.1910362243652344,
-            "reconstructed": 3.494884490966797
+            "initial": 3.1910359859466553,
+            "reconstructed": 3.494884967803955
           }
         }
       ],
@@ -1362,17 +1362,17 @@
           "values": [
             {
               "name": "initial",
-              "candidate": 3.1910362243652344,
+              "candidate": 3.1910359859466553,
               "reference": 3.1910362243652344,
-              "abs_difference": 0.0,
+              "abs_difference": 2.384185791015625e-07,
               "limit": 4.191036224365235e-05,
               "passed": true
             },
             {
               "name": "reconstructed",
-              "candidate": 3.494884490966797,
+              "candidate": 3.494884967803955,
               "reference": 3.494884967803955,
-              "abs_difference": 4.76837158203125e-07,
+              "abs_difference": 0.0,
               "limit": 4.4948849678039554e-05,
               "passed": true
             }
@@ -1380,7 +1380,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "31376af8db713e969564b2c263e0dac48f85c843f2aeefb36b7f10d2afd1c6fe"
+      "raw_sha256": "4037fc74bded3f3ec1d649f32feee5501e47a9ceac239b9e7f8b24a4a0a25098"
     },
     "official:example:examples/audio/pesq.py:cuda": {
       "schema_version": 1,
@@ -1395,7 +1395,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1472,7 +1472,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "4adfebe52d5176ecc0feaa4dd5911aedc9136c22b3018bf28e7e753d5b681089"
+      "raw_sha256": "a9ed8aaed2e5dab155409f4056bb3ea4c9869516abdc829646d63833077a2d61"
     },
     "official:example:examples/image/clip_score.py:cuda": {
       "schema_version": 1,
@@ -1487,7 +1487,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1574,7 +1574,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "d83e50c6585fea73ab6e79d652f800cdeffcae647b9d1d0b2874724c1ac735d9"
+      "raw_sha256": "0669ffc4f21e02f54cf2fb90eb689742fe44a5189957fd13ad770ec0c2028177"
     },
     "official:test:tests/unittests/classification/test_accuracy.py:cpu": {
       "schema_version": 1,
@@ -1619,7 +1619,7 @@
       "runtime_files_sha256": {
         "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "de7de5d448b715cd23bfe88103233ff9103ef4b8182232553fad9720eb2afca5"
+        "jittor_torchmetrics/adapter.py": "52568505b30ebacda51d52766414428cedffb68afda829a71ad05b7b205e611a"
       },
       "backend": "jittor",
       "device": "cpu",
@@ -2345,7 +2345,7 @@
       ],
       "collection_errors": [],
       "fallback_after": 0,
-      "raw_sha256": "9f04920080e308d6805f28eb7a170af8a6b5a629f0c02aacff7a9ba6767e96dc"
+      "raw_sha256": "4ccc950398f4e913b7097845ca7805d45a1444c61527a233100be1e39e5e1c7f"
     }
   },
   "unit_selection": {
