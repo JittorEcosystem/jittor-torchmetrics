@@ -1,4 +1,5 @@
 """TorchMetrics' bounded helper policies, outside the generic Torch facade."""
+import math
 from ._common import require_version, required_patch, replace, replace_bound_aliases, UnsupportedAdapterVersion
 
 SUPPORTED_VERSIONS = frozenset(("1.7.4",))
@@ -272,6 +273,100 @@ def patch_confusion_matrix(module):
                     "_jittor_fused_macro")
 
 
+
+_REDUCE_SOURCE = r"""
+    __global__ void jt_reduce_kernel(const float* a, const float* b, float* out,
+                                     long long n, int mode) {
+        float sum = 0.0f;
+        long long i = blockIdx.x * (long long)blockDim.x + threadIdx.x;
+        for (; i < n; i += (long long)gridDim.x * blockDim.x) {
+            float d = a[i] - b[i];
+            sum += (mode == 0) ? d * d : fabsf(d);
+        }
+        __shared__ float scratch[256];
+        scratch[threadIdx.x] = sum;
+        __syncthreads();
+        for (int stride = blockDim.x / 2; stride > 0; stride >>= 1) {
+            if (threadIdx.x < stride) scratch[threadIdx.x] += scratch[threadIdx.x + stride];
+            __syncthreads();
+        }
+        if (threadIdx.x == 0) atomicAdd(out, scratch[0]);
+    }
+    long long n = in0->num;
+    int threads = 256;
+    int blocks = (int)min((long long)1024, (n + threads - 1) / threads);
+    jt_reduce_kernel<<<blocks, threads>>>(in0_p, in1_p, out0_p, n, %(mode)d);
+"""
+
+
+def _fused_elementwise_supported(preds, target):
+    if getattr(preds, "ndim", 0) == 0 or tuple(preds.shape) != tuple(target.shape):
+        return False
+    if "cuda" not in str(preds.device) or "cuda" not in str(target.device):
+        return False
+    if "float32" not in _dtype_text(preds) or "float32" not in _dtype_text(target):
+        return False
+    return bool(preds.is_contiguous()) and bool(target.is_contiguous()) and int(preds.numel()) > 0
+
+
+def _fused_reduce(preds, target, mode):
+    jt = _backend()
+    count = int(preds.numel())
+    out = jt.zeros((1,), dtype="float32")
+    jt.code([preds, target], [out], cuda_src=_REDUCE_SOURCE % {"mode": mode})
+    return out[0] / float(count)
+
+
+def _fused_mse(original):
+    def mean_squared_error(preds, target, squared=True, num_outputs=1):
+        if num_outputs != 1 or not _fused_elementwise_supported(preds, target):
+            return original(preds, target, squared=squared, num_outputs=num_outputs)
+        value = _fused_reduce(preds, target, 0)
+        return value if squared else _backend().sqrt(value)
+    return mean_squared_error
+
+
+def _fused_mae(original):
+    def mean_absolute_error(preds, target, num_outputs=1):
+        if num_outputs != 1 or not _fused_elementwise_supported(preds, target):
+            return original(preds, target, num_outputs=num_outputs)
+        return _fused_reduce(preds, target, 1)
+    return mean_absolute_error
+
+
+def _fused_psnr(original):
+    def peak_signal_noise_ratio(preds, target, data_range=None, base=10.0,
+                                reduction="elementwise_mean", dim=None):
+        if (not isinstance(data_range, (int, float)) or isinstance(data_range, bool)
+                or base != 10.0 or reduction != "elementwise_mean" or dim is not None
+                or not _fused_elementwise_supported(preds, target)):
+            return original(preds, target, data_range=data_range, base=base,
+                            reduction=reduction, dim=dim)
+        jt = _backend()
+        mse = _fused_reduce(preds, target, 0)
+        return base * jt.log((float(data_range) * float(data_range)) / mse) / math.log(10.0)
+    return peak_signal_noise_ratio
+
+
+@required_patch
+def patch_mse(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "mean_squared_error", _fused_mse, "_jittor_fused_reduce")
+
+
+@required_patch
+def patch_mae(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "mean_absolute_error", _fused_mae, "_jittor_fused_reduce")
+
+
+@required_patch
+def patch_psnr(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "peak_signal_noise_ratio", _fused_psnr,
+                             "_jittor_fused_reduce")
+
+
 def register(register_module_patch):
     register_module_patch("torchmetrics.utilities.data", patch_data)
     register_module_patch("torchmetrics.utilities.compute", patch_compute)
@@ -279,3 +374,6 @@ def register(register_module_patch):
     register_module_patch("torchmetrics.functional.classification.precision_recall", patch_precision_recall)
     register_module_patch("torchmetrics.functional.classification.f_beta", patch_f_beta)
     register_module_patch("torchmetrics.functional.classification.confusion_matrix", patch_confusion_matrix)
+    register_module_patch("torchmetrics.functional.regression.mse", patch_mse)
+    register_module_patch("torchmetrics.functional.regression.mae", patch_mae)
+    register_module_patch("torchmetrics.functional.image.psnr", patch_psnr)

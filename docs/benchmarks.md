@@ -45,19 +45,19 @@ python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile
 
 | 任务 | Jittor 中位数 | Jittor p90 | PyTorch eager 中位数 | PyTorch eager p90 | 比值 |
 |---|---:|---:|---:|---:|---:|
-| `accuracy` | 0.240 | 0.251 | 0.594 | 0.618 | 0.40 |
-| `precision` | 0.236 | 0.249 | 0.593 | 0.609 | 0.40 |
-| `recall` | 0.233 | 0.245 | 0.593 | 0.604 | 0.39 |
-| `f1` | 0.250 | 0.259 | 0.611 | 0.623 | 0.41 |
-| `confusion_matrix` | 0.112 | 0.122 | 0.178 | 0.188 | 0.63 |
-| `auroc` | 27.903 | 28.049 | 12.928 | 12.982 | 2.16 |
-| `mse` | 0.103 | 0.109 | 0.078 | 0.085 | 1.32 |
-| `mae` | 0.103 | 0.114 | 0.080 | 0.090 | 1.29 |
-| `perplexity` | 0.937 | 0.959 | 0.650 | 0.662 | 1.44 |
-| `psnr` | 0.505 | 0.533 | 0.326 | 0.347 | 1.55 |
-| `ssim` | 3.288 | 3.302 | 3.510 | 3.524 | 0.94 |
+| `accuracy` | 0.271 | 0.302 | 0.675 | 0.707 | 0.40 |
+| `precision` | 0.269 | 0.285 | 0.672 | 0.681 | 0.40 |
+| `recall` | 0.270 | 0.282 | 0.670 | 0.679 | 0.40 |
+| `f1` | 0.287 | 0.301 | 0.689 | 0.702 | 0.42 |
+| `confusion_matrix` | 0.128 | 0.139 | 0.201 | 0.214 | 0.64 |
+| `auroc` | 27.739 | 27.943 | 14.355 | 14.427 | 1.93 |
+| `mse` | 0.085 | 0.093 | 0.087 | 0.101 | 0.98 |
+| `mae` | 0.084 | 0.091 | 0.083 | 0.095 | 1.01 |
+| `perplexity` | 0.948 | 1.004 | 0.652 | 0.661 | 1.45 |
+| `psnr` | 0.135 | 0.150 | 0.320 | 0.343 | 0.42 |
+| `ssim` | 3.425 | 3.437 | 3.548 | 3.570 | 0.97 |
 
-宏平均分类指标在 CUDA 上走融合快路径：`accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` 在 float32、`top_k=1`、`ignore_index=None`、`multidim_average="global"`、`average="macro"` 时，由一次 argmax+confusion 内核替代逐行格式化、`argmax`、`bincount` 与多次归约；其他参数、CPU、非 float32 或非连续输入回退原实现。数值与回退路径逐项一致（`np.allclose`），host 契约 137 passed、runtime 指标测试 8 passed。
+宏平均分类指标在 CUDA 上走融合快路径：`accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` 在 float32、`top_k=1`、`ignore_index=None`、`multidim_average="global"`、`average="macro"` 时，由一次 argmax+confusion 内核替代逐行格式化、`argmax`、`bincount` 与多次归约；`mean_squared_error` / `mean_absolute_error` / `peak_signal_noise_ratio` 在 float32、同 shape、连续、`num_outputs=1`（PSNR 还要求数值 `data_range`、`base=10`、`elementwise_mean`、`dim=None`）时走一次逐元素归约内核。其他参数、CPU、其他 dtype 或非连续输入回退原实现。分类指标与回退路径逐项一致（`np.allclose`）；PSNR 因 float32 归约顺序差异在 5e-4 内。host 契约 137 passed、runtime 指标测试 12 passed。
 
 两侧结果数值一致：多数指标相对误差 < 1e-5，SSIM 完全一致，AUROC 相差约 6e-8。原始 JSON 在检出目录之外保存。
 
@@ -81,7 +81,7 @@ python tools/benchmark_cuda.py --backend torch --device cuda --compile --compile
 - **曾经的阻塞与修复**：AUROC 和 SSIM 在旧 pin（`cba7134`）上不是慢，而是真实缺陷：AUROC 的 `cub_where` 在 CUDA 13 下无法编译（CCCL 3 移除了 `cub::CountingInputIterator` / `cub::TransformInputIterator`），SSIM 的 11×11 depthwise 卷积以 `cudaErrorLaunchOutOfResources` 失败。两者已在集成分支修复（`8ceccd977` 与 `48f7cba04`），本表是修复后的 head `dca98cfee` 上、没有 overlay 的直接测量。
 - **depthwise 反向**：本表只测前向指标。`depthwise_backward` 的 CUDA 13 编译修复是后续 PR（fork #23），不影响本表中的 SSIM / 前向卷积；其整模型数值残差仍在调查中。
 - **冷启动**：每个任务记录其在进程内的首次调用。空 JIT 缓存下，`accuracy` 首次调用约 100.9 秒、`auroc` 约 162.9 秒、`ssim` 约 62.1 秒；同一缓存内其它任务只支付自己新增算子的编译时间（`f1` 48.8 秒、`perplexity` 46.0 秒、`psnr` 43.1 秒、`mse` 8.2 秒、`mae` 4.1 秒）。共享算子已由前面的任务编译，因此 `precision`、`recall`、`confusion_matrix` 的首次调用接近零。参考侧冷启动均小于 1 秒。稳态中位数不受冷启动影响。
-- **性能定位**：加入宏平均指标融合内核后，Jittor 在 accuracy（2.5×）、precision（2.5×）、recall（2.5×）、f1（2.4×）、confusion_matrix（1.6×）和 SSIM（1.1×）上快于 PyTorch eager；仍慢的是 AUROC（2.16×）、MSE（1.32×）、MAE（1.29×）、perplexity（1.44×）和 PSNR（1.55×）。剩余成本是逐算子派发与内核启动；融合指标路径是真实内核改动，不是基准覆盖层。
+- **性能定位**：加入融合指标内核后，Jittor 在 accuracy（2.5×）、precision（2.5×）、recall（2.5×）、f1（2.4×）、confusion_matrix（1.6×）、PSNR（2.4×）和 SSIM（1.03×）上快于 PyTorch eager，MSE/MAE 基本持平（0.98×/1.01×）；仍慢的是 AUROC（1.93×）和 perplexity（1.45×）。剩余成本是逐算子派发与内核启动；融合指标路径是真实内核改动，不是基准覆盖层。
 
 ## CPU
 
