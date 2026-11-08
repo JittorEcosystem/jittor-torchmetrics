@@ -419,6 +419,83 @@ def patch_auroc(module):
                              "_jittor_fused_auroc")
 
 
+
+_PERPLEXITY_SOURCE = r"""
+    __global__ void jt_perplexity_kernel(const float* x, const long long* target,
+                                         float* out, int rows, int vocab) {
+        int row = blockIdx.x;
+        if (row >= rows) return;
+        const float* p = x + (long long)row * vocab;
+        long long label = target[row];
+        if (label < 0 || label >= vocab) {
+            if (threadIdx.x == 0) atomicAdd(&out[1], 1.0f);
+            return;
+        }
+        float lmax = -3.402823466e+38F;
+        float lsum = 0.0f;
+        for (int i = threadIdx.x; i < vocab; i += blockDim.x) {
+            float value = p[i];
+            if (value > lmax) {
+                lsum = lsum * expf(lmax - value) + 1.0f;
+                lmax = value;
+            } else {
+                lsum += expf(value - lmax);
+            }
+        }
+        __shared__ float smax[256];
+        __shared__ float ssum[256];
+        smax[threadIdx.x] = lmax;
+        ssum[threadIdx.x] = lsum;
+        __syncthreads();
+        for (int stride = blockDim.x / 2; stride > 0; stride >>= 1) {
+            if (threadIdx.x < stride) {
+                float a = smax[threadIdx.x], b = smax[threadIdx.x + stride];
+                float m = fmaxf(a, b);
+                ssum[threadIdx.x] = ssum[threadIdx.x] * expf(a - m)
+                                  + ssum[threadIdx.x + stride] * expf(b - m);
+                smax[threadIdx.x] = m;
+            }
+            __syncthreads();
+        }
+        if (threadIdx.x == 0) {
+            float logsumexp = smax[0] + logf(ssum[0]);
+            atomicAdd(out, logsumexp - p[label]);
+        }
+    }
+    int rows = in0->shape[0] * in0->shape[1];
+    int vocab = in0->shape[2];
+    jt_perplexity_kernel<<<rows, 256>>>(in0_p, in1_p, out0_p, rows, vocab);
+"""
+
+
+def _fused_perplexity(original):
+    def perplexity(preds, target, ignore_index=None):
+        supported = (
+            ignore_index is None
+            and getattr(preds, "ndim", 0) == 3 and getattr(target, "ndim", 0) == 2
+            and tuple(preds.shape[:2]) == tuple(target.shape)
+            and "cuda" in str(preds.device) and "cuda" in str(target.device)
+            and "float32" in _dtype_text(preds) and "int64" in _dtype_text(target)
+            and bool(preds.is_contiguous()) and bool(target.is_contiguous())
+        )
+        if not supported:
+            return original(preds, target, ignore_index=ignore_index)
+        jt = _backend()
+        rows = int(preds.shape[0]) * int(preds.shape[1])
+        out = jt.zeros((2,), dtype="float32")
+        jt.code([preds, target], [out], cuda_src=_PERPLEXITY_SOURCE)
+        if int(out[1].item()):
+            raise ValueError("target values must be in [0, vocab_size)")
+        return jt.exp(out[0] / float(rows))
+    return perplexity
+
+
+@required_patch
+def patch_perplexity(module):
+    require_version("torchmetrics", SUPPORTED_VERSIONS)
+    return _publish_optional(module, "perplexity", _fused_perplexity, "_jittor_fused_perplexity")
+
+
 def register(register_module_patch):
     register_module_patch("torchmetrics.utilities.data", patch_data)
     register_module_patch("torchmetrics.utilities.compute", patch_compute)
@@ -430,3 +507,4 @@ def register(register_module_patch):
     register_module_patch("torchmetrics.functional.regression.mae", patch_mae)
     register_module_patch("torchmetrics.functional.image.psnr", patch_psnr)
     register_module_patch("torchmetrics.functional.classification.auroc", patch_auroc)
+    register_module_patch("torchmetrics.functional.text.perplexity", patch_perplexity)

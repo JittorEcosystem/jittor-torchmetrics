@@ -45,19 +45,19 @@ One NVIDIA GeForce RTX 4090; Jittor 2.0.2 (integration branch `dca98cfee`, CUDA 
 
 | Task | Jittor median | Jittor p90 | PyTorch eager median | PyTorch eager p90 | Ratio |
 |---|---:|---:|---:|---:|---:|
-| `accuracy` | 0.270 | 0.281 | 0.607 | 0.637 | 0.44 |
-| `precision` | 0.260 | 0.280 | 0.607 | 0.617 | 0.43 |
-| `recall` | 0.237 | 0.247 | 0.605 | 0.613 | 0.39 |
-| `f1` | 0.284 | 0.295 | 0.628 | 0.638 | 0.45 |
-| `confusion_matrix` | 0.124 | 0.138 | 0.182 | 0.193 | 0.68 |
-| `auroc` | 1.421 | 1.453 | 12.931 | 14.611 | 0.11 |
-| `mse` | 0.093 | 0.104 | 0.081 | 0.092 | 1.16 |
-| `mae` | 0.083 | 0.092 | 0.085 | 0.096 | 0.97 |
-| `perplexity` | 0.937 | 0.958 | 0.651 | 0.657 | 1.44 |
-| `psnr` | 0.116 | 0.126 | 0.328 | 0.347 | 0.35 |
-| `ssim` | 3.290 | 3.341 | 3.518 | 3.532 | 0.94 |
+| `accuracy` | 0.242 | 0.270 | 0.598 | 0.629 | 0.40 |
+| `precision` | 0.237 | 0.246 | 0.592 | 0.622 | 0.40 |
+| `recall` | 0.238 | 0.248 | 0.643 | 0.671 | 0.37 |
+| `f1` | 0.253 | 0.259 | 0.607 | 0.616 | 0.42 |
+| `confusion_matrix` | 0.115 | 0.122 | 0.180 | 0.190 | 0.64 |
+| `auroc` | 1.400 | 1.436 | 12.621 | 13.513 | 0.11 |
+| `mse` | 0.081 | 0.089 | 0.079 | 0.086 | 1.02 |
+| `mae` | 0.082 | 0.086 | 0.081 | 0.091 | 1.01 |
+| `perplexity` | 0.361 | 0.373 | 0.650 | 0.661 | 0.56 |
+| `psnr` | 0.116 | 0.127 | 0.328 | 0.333 | 0.35 |
+| `ssim` | 3.280 | 3.294 | 3.517 | 3.525 | 0.93 |
 
-Macro classification metrics use a fused CUDA fast path: `accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` with float32, `top_k=1`, `ignore_index=None`, `multidim_average="global"` and `average="macro"` replace row formatting, `argmax`, `bincount` and several reductions with one argmax+confusion kernel; `mean_squared_error` / `mean_absolute_error` / `peak_signal_noise_ratio` use one elementwise-reduction kernel for float32, equal-shape, contiguous inputs, `num_outputs=1` (PSNR additionally needs numeric `data_range`, `base=10`, `elementwise_mean`, `dim=None`); `multilabel_auroc(average="macro", thresholds=None, ignore_index=None)` uses one sort+gather+cumsum vectorized ROC-area pass for float32 binary targets. Other options, CPU, other dtypes or non-contiguous inputs fall back; tie-heavy inputs with more than 0.1% adjacent equal scores also fall back to avoid the average-rank approximation. Classification values match the fallback path (`np.allclose`); PSNR differs by at most 5e-4 from float32 reduction order. Host contracts 137 passed and the runtime metric tests 15 passed.
+Metrics use fused CUDA fast paths: `accuracy` / `precision` / `recall` / `f1` / `confusion_matrix` with float32, `top_k=1`, `ignore_index=None`, `multidim_average="global"` and `average="macro"` replace row formatting, `argmax`, `bincount` and several reductions with one argmax+confusion kernel; `mean_squared_error` / `mean_absolute_error` / `peak_signal_noise_ratio` use one elementwise-reduction kernel for float32, equal-shape, contiguous inputs, `num_outputs=1` (PSNR additionally needs numeric `data_range`, `base=10`, `elementwise_mean`, `dim=None`); `multilabel_auroc(average="macro", thresholds=None, ignore_index=None)` uses one sort+gather+cumsum vectorized ROC-area pass for float32 binary targets; `perplexity` uses one single-pass online-softmax kernel for [batch, seq, vocab] float32 logits with int64 targets and no ignore_index. Other options, CPU, other dtypes or non-contiguous inputs fall back; tie-heavy AUROC inputs with more than 0.1% adjacent equal scores also fall back to avoid the average-rank approximation. Values match the fallback path (`np.allclose`); PSNR differs by at most 5e-4 from float32 reduction order. Host contracts 137 passed and the runtime metric tests 18 passed.
 
 Both sides agree numerically: most metrics within 1e-5 relative error, SSIM exactly, AUROC within about 6e-8. Raw JSON records are kept outside the checkout.
 
@@ -81,7 +81,7 @@ Compiling helps perplexity/psnr/ssim in `default` mode and hurts `mse`; `reduce-
 - **Previously blocked, now fixed**: AUROC and SSIM were not merely slow on the old pin (`cba7134`) — they were real bugs. AUROC's `cub_where` did not compile on CUDA 13 (CCCL 3 removed `cub::CountingInputIterator` / `cub::TransformInputIterator`), and SSIM's 11×11 depthwise convolution failed to launch with `cudaErrorLaunchOutOfResources`. Both were fixed on the integration branch (`8ceccd977` and `48f7cba04`). The rows above are direct measurements on the fixed head `dca98cfee` with no overlay.
 - **Depthwise backward**: this table measures forward metrics only. The CUDA 13 compile fix for `depthwise_backward` is a follow-up (fork PR #23) and does not affect the SSIM / forward-convolution rows; its whole-model numerical residual is still under investigation.
 - **Cold start**: each task records its first call in the process. Against an empty JIT cache, `accuracy` takes about 100.9 s, `auroc` about 162.9 s and `ssim` about 62.1 s; later tasks in the same cache pay only their own operators (`f1` 48.8 s, `perplexity` 46.0 s, `psnr` 43.1 s, `mse` 8.2 s, `mae` 4.1 s). Shared operators were already compiled by earlier tasks, so the first call of `precision`, `recall` and `confusion_matrix` is near zero. Reference cold starts are all below 1 s. Steady-state medians do not depend on the cold start.
-- **Where the time goes**: with the fused metric kernels, Jittor is faster than PyTorch eager on accuracy (2.3×), precision (2.3×), recall (2.6×), f1 (2.2×), confusion_matrix (1.5×), AUROC (9.1×), PSNR (2.8×) and SSIM (1.07×); MSE/MAE are at parity (1.16×/0.97×), and perplexity (1.44×) is the only remaining slower task. The remaining cost is per-operator dispatch and kernel launch; the fused metric paths are real kernel changes, not benchmark overlays.
+- **Where the time goes**: with the fused metric kernels, Jittor is faster than PyTorch eager on accuracy (2.5×), precision (2.5×), recall (2.7×), f1 (2.4×), confusion_matrix (1.6×), AUROC (9.0×), perplexity (1.8×), PSNR (2.8×) and SSIM (1.07×); MSE/MAE are at parity (1.02×/1.01×). The remaining cost is per-operator dispatch and kernel launch; the fused metric paths are real kernel changes, not benchmark overlays.
 
 ## CPU
 
