@@ -28,7 +28,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/text/rouge.py; selection: script: examples/text/rouge.py; upstream_example: examples/text/rouge.py; metrics: ROUGE; reference: native torch cpu; test_nodes: examples/text/rouge.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-text-rouge-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | NVIDIA / CUDA | official:example:examples/text/rouge.py; selection: script: examples/text/rouge.py; upstream_example: examples/text/rouge.py; metrics: ROUGE; reference: native torch cuda; test_nodes: examples/text/rouge.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-text-rouge-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | AMD / ROCm | official:example:examples/text/rouge.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
-| Ascend | official:example:examples/text/rouge.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
+| Ascend | official:example:examples/text/rouge.py; selection: script: examples/text/rouge.py; upstream_example: examples/text/rouge.py; metrics: ROUGE; reference: native torch ascend; test_nodes: examples/text/rouge.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-text-rouge-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 
 <a id="examples-text-perplexity-py"></a>
 
@@ -41,7 +41,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/text/perplexity.py; selection: script: examples/text/perplexity.py; upstream_example: examples/text/perplexity.py; metrics: Perplexity; reference: native torch cpu; test_nodes: examples/text/perplexity.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-text-perplexity-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 | NVIDIA / CUDA | official:example:examples/text/perplexity.py; selection: script: examples/text/perplexity.py; upstream_example: examples/text/perplexity.py; metrics: Perplexity; reference: native torch cuda; test_nodes: examples/text/perplexity.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-text-perplexity-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 | AMD / ROCm | official:example:examples/text/perplexity.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
-| Ascend | official:example:examples/text/perplexity.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
+| Ascend | official:example:examples/text/perplexity.py; selection: script: examples/text/perplexity.py; upstream_example: examples/text/perplexity.py; metrics: Perplexity; reference: native torch ascend; test_nodes: examples/text/perplexity.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-text-perplexity-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 
 <a id="examples-text-bertscore-py"></a>
 
@@ -67,7 +67,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/image/clip_score.py; selection: script: examples/image/clip_score.py; upstream_example: examples/image/clip_score.py; metrics: CLIPScore; reference: native torch cpu; test_nodes: examples/image/clip_score.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-image-clip-score-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 | NVIDIA / CUDA | official:example:examples/image/clip_score.py; selection: script: examples/image/clip_score.py; upstream_example: examples/image/clip_score.py; metrics: CLIPScore; reference: native torch cuda; test_nodes: examples/image/clip_score.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-image-clip-score-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 | AMD / ROCm | official:example:examples/image/clip_score.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
-| Ascend | official:example:examples/image/clip_score.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
+| Ascend | official:example:examples/image/clip_score.py; selection: script: examples/image/clip_score.py; upstream_example: examples/image/clip_score.py; metrics: CLIPScore; reference: native torch ascend; test_nodes: examples/image/clip_score.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-image-clip-score-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected. |
 
 <a id="examples-image-spatial-correlation-coef-py"></a>
 
@@ -80,7 +80,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/image/spatial_correlation_coef.py; selection: script: examples/image/spatial_correlation_coef.py; upstream_example: examples/image/spatial_correlation_coef.py; metrics: SpatialCorrelationCoefficient; reference: native torch cpu; test_nodes: examples/image/spatial_correlation_coef.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-image-spatial-correlation-coef-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | NVIDIA / CUDA | official:example:examples/image/spatial_correlation_coef.py; selection: script: examples/image/spatial_correlation_coef.py; upstream_example: examples/image/spatial_correlation_coef.py; metrics: SpatialCorrelationCoefficient; reference: native torch cuda; test_nodes: examples/image/spatial_correlation_coef.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-image-spatial-correlation-coef-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | AMD / ROCm | official:example:examples/image/spatial_correlation_coef.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
-| Ascend | official:example:examples/image/spatial_correlation_coef.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
+| Ascend | official:example:examples/image/spatial_correlation_coef.py; selection: script: examples/image/spatial_correlation_coef_ascend.py; upstream_example: examples/image/spatial_correlation_coef.py; metrics: SpatialCorrelationCoefficient; reference: native torch ascend; test_nodes: examples/image/spatial_correlation_coef_ascend.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-image-spatial-correlation-coef-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 
 <a id="examples-audio-signal-to-noise-ratio-py"></a>
 
@@ -93,7 +93,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/audio/signal_to_noise_ratio.py; selection: script: examples/audio/signal_to_noise_ratio.py; upstream_example: examples/audio/signal_to_noise_ratio.py; metrics: SignalNoiseRatio; reference: native torch cpu; test_nodes: examples/audio/signal_to_noise_ratio.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-audio-signal-to-noise-ratio-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | NVIDIA / CUDA | official:example:examples/audio/signal_to_noise_ratio.py; selection: script: examples/audio/signal_to_noise_ratio.py; upstream_example: examples/audio/signal_to_noise_ratio.py; metrics: SignalNoiseRatio; reference: native torch cuda; test_nodes: examples/audio/signal_to_noise_ratio.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-audio-signal-to-noise-ratio-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | AMD / ROCm | official:example:examples/audio/signal_to_noise_ratio.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
-| Ascend | official:example:examples/audio/signal_to_noise_ratio.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
+| Ascend | official:example:examples/audio/signal_to_noise_ratio.py; selection: script: examples/audio/signal_to_noise_ratio_ascend.py; upstream_example: examples/audio/signal_to_noise_ratio.py; metrics: SignalNoiseRatio; reference: native torch ascend; test_nodes: examples/audio/signal_to_noise_ratio_ascend.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-audio-signal-to-noise-ratio-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 
 <a id="examples-audio-pesq-py"></a>
 
@@ -106,7 +106,7 @@ Tasks are ordered by recommended implementation priority; start from the top. Re
 | CPU | official:example:examples/audio/pesq.py; selection: script: examples/audio/pesq.py; upstream_example: examples/audio/pesq.py; metrics: PerceptualEvaluationSpeechQuality; reference: native torch cpu; test_nodes: examples/audio/pesq.py; hardware: x86_64 | Verified | [Execution summary](#execution-official-example-examples-audio-pesq-py-cpu) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | NVIDIA / CUDA | official:example:examples/audio/pesq.py; selection: script: examples/audio/pesq.py; upstream_example: examples/audio/pesq.py; metrics: PerceptualEvaluationSpeechQuality; reference: native torch cuda; test_nodes: examples/audio/pesq.py; hardware: NVIDIA GeForce RTX 4090 | Verified | [Execution summary](#execution-official-example-examples-audio-pesq-py-cuda) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 | AMD / ROCm | official:example:examples/audio/pesq.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
-| Ascend | official:example:examples/audio/pesq.py; Selection not recorded | Unverified | — | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
+| Ascend | official:example:examples/audio/pesq.py; selection: script: examples/audio/pesq_ascend.py; upstream_example: examples/audio/pesq.py; metrics: PerceptualEvaluationSpeechQuality; reference: native torch ascend; test_nodes: examples/audio/pesq_ascend.py; hardware: Ascend 910B3 | Verified | [Execution summary](#execution-official-example-examples-audio-pesq-py-ascend) | Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected. |
 
 <a id="examples-audio-text-to-speech-py"></a>
 
@@ -623,3 +623,230 @@ Original selected nodes:
 - `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]`
 - `tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_cpu[dtype1-input[single_dim-probs]]`
 - `tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task`
+
+<a id="execution-official-example-examples-text-rouge-py-ascend"></a>
+
+### official:example:examples/text/rouge.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/text/rouge.py |
+| upstream_example | examples/text/rouge.py |
+| assertions | metric: ROUGE; tolerance: atol: 0.0; rtol: 0.0; values: rouge1_fmeasure: 0.8055555820465088; rouge1_precision: 0.8055555820465088; rouge1_recall: 0.8055555820465088; rouge2_fmeasure: 0.550000011920929; rouge2_precision: 0.550000011920929; rouge2_recall: 0.550000011920929; rougeL_fmeasure: 0.8055555820465088; rougeL_precision: 0.8055555820465088; rougeL_recall: 0.8055555820465088; rougeLsum_fmeasure: 0.8055555820465088; rougeLsum_precision: 0.8055555820465088; rougeLsum_recall: 0.8055555820465088 |
+| reference | backend: torch; device: ascend; script_sha256: a9104988d3135dcafbfdf98316466cbda1d2e93ab06aec7b23b8b3f349d99270; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: ROUGE; tolerance: atol: 0.0; rtol: 0.0; values: rouge1_fmeasure: 0.8055555820465088; rouge1_precision: 0.8055555820465088; rouge1_recall: 0.8055555820465088; rouge2_fmeasure: 0.550000011920929; rouge2_precision: 0.550000011920929; rouge2_recall: 0.550000011920929; rougeL_fmeasure: 0.8055555820465088; rougeL_precision: 0.8055555820465088; rougeL_recall: 0.8055555820465088; rougeLsum_fmeasure: 0.8055555820465088; rougeLsum_precision: 0.8055555820465088; rougeLsum_recall: 0.8055555820465088 |
+| comparison | atol: 0.0; rtol: 0.0; passed: True; values: name: rouge1_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge1_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_fmeasure; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_precision; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rouge2_recall; candidate: 0.550000011920929; reference: 0.550000011920929; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeL_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_fmeasure; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_precision; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True, name: rougeLsum_recall; candidate: 0.8055555820465088; reference: 0.8055555820465088; abs_difference: 0.0; limit: 0.0; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-example-examples-text-perplexity-py-ascend"></a>
+
+### official:example:examples/text/perplexity.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/text/perplexity.py |
+| upstream_example | examples/text/perplexity.py |
+| assertions | metric: Perplexity; tolerance: atol: 1e-05; rtol: 0.001; values: loss_exp: 227.2782745361328; shifted: 227.27838134765625; unshifted: 1929.9970703125 |
+| reference | backend: torch; device: ascend; script_sha256: 8fd565239bd31f33098ab5872cfdfb2f3b385fe8902ba13f84693fa3c5f5e51a; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: Perplexity; tolerance: atol: 1e-05; rtol: 0.001; values: loss_exp: 227.2782745361328; shifted: 227.2781524658203; unshifted: 1929.993408203125 |
+| comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: loss_exp; candidate: 227.2782745361328; reference: 227.2782745361328; abs_difference: 0.0; limit: 0.22728827453613282; passed: True, name: shifted; candidate: 227.27838134765625; reference: 227.2781524658203; abs_difference: 0.0002288818359375; limit: 0.22728815246582032; passed: True, name: unshifted; candidate: 1929.9970703125; reference: 1929.993408203125; abs_difference: 0.003662109375; limit: 1.9300034082031252; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-example-examples-image-clip-score-py-ascend"></a>
+
+### official:example:examples/image/clip_score.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/image/clip_score.py |
+| upstream_example | examples/image/clip_score.py |
+| assertions | metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.158042907714844; cat: 29.122798919677734; coffee: 29.641586303710938 |
+| reference | backend: torch; device: ascend; script_sha256: 1bafcab33047fde6e2d013c89dda88a3f48dc9c8cf1df03d68f7a242e7fb064e; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: CLIPScore; tolerance: atol: 0.5; rtol: 0.05; values: astronaut: 27.150047302246094; cat: 29.216171264648438; coffee: 29.685894012451172 |
+| comparison | atol: 0.5; rtol: 0.05; passed: True; values: name: astronaut; candidate: 27.158042907714844; reference: 27.150047302246094; abs_difference: 0.00799560546875; limit: 1.8575023651123048; passed: True, name: cat; candidate: 29.122798919677734; reference: 29.216171264648438; abs_difference: 0.09337234497070312; limit: 1.960808563232422; passed: True, name: coffee; candidate: 29.641586303710938; reference: 29.685894012451172; abs_difference: 0.044307708740234375; limit: 1.9842947006225586; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-example-examples-audio-pesq-py-ascend"></a>
+
+### official:example:examples/audio/pesq.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/audio/pesq_ascend.py |
+| upstream_example | examples/audio/pesq.py |
+| assertions | metric: PerceptualEvaluationSpeechQuality; tolerance: atol: 0.0001; rtol: 0.0; values: enhanced: 3.020730495452881; noisy: 3.020731210708618 |
+| reference | backend: torch; device: ascend; script_sha256: d7a898c60c63934fc5f2c7cecfe3633c576d4b681df4b54677ae1742b5e233e4; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: PerceptualEvaluationSpeechQuality; tolerance: atol: 0.0001; rtol: 0.0; values: enhanced: 3.020730495452881; noisy: 3.020731210708618 |
+| comparison | atol: 0.0001; rtol: 0.0; passed: True; values: name: enhanced; candidate: 3.020730495452881; reference: 3.020730495452881; abs_difference: 0.0; limit: 0.0001; passed: True, name: noisy; candidate: 3.020731210708618; reference: 3.020731210708618; abs_difference: 0.0; limit: 0.0001; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-example-examples-audio-signal-to-noise-ratio-py-ascend"></a>
+
+### official:example:examples/audio/signal_to_noise_ratio.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/audio/signal_to_noise_ratio_ascend.py |
+| upstream_example | examples/audio/signal_to_noise_ratio.py |
+| assertions | metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884967803955 |
+| reference | backend: torch; device: ascend; script_sha256: 5827cf11def74a78841ea6c0be74ef29fd7915cefdfeb099c21042ee115dcbcc; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: SignalNoiseRatio; tolerance: atol: 1e-05; rtol: 1e-05; values: initial: 3.1910362243652344; reconstructed: 3.494884967803955 |
+| comparison | atol: 1e-05; rtol: 1e-05; passed: True; values: name: initial; candidate: 3.1910362243652344; reference: 3.1910362243652344; abs_difference: 0.0; limit: 4.191036224365235e-05; passed: True, name: reconstructed; candidate: 3.494884967803955; reference: 3.494884967803955; abs_difference: 0.0; limit: 4.4948849678039554e-05; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-example-examples-image-spatial-correlation-coef-py-ascend"></a>
+
+### official:example:examples/image/spatial_correlation_coef.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | example |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 0 |
+| call_results |  |
+| selection | — |
+| script | examples/image/spatial_correlation_coef_ascend.py |
+| upstream_example | examples/image/spatial_correlation_coef.py |
+| assertions | metric: SpatialCorrelationCoefficient; tolerance: atol: 1e-05; rtol: 0.001; values: identity: 0.1706390380859375; reconstruction: 0.14591339230537415 |
+| reference | backend: torch; device: ascend; script_sha256: bd2963bc75a6f4909375f66990c6a68010a8f68fe359925156b0d49542f9fc12; hardware: Ascend 910B3; versions: torchmetrics: 1.7.4; torch: 2.10.0+cpu; assertions: metric: SpatialCorrelationCoefficient; tolerance: atol: 1e-05; rtol: 0.001; values: identity: 0.1706390380859375; reconstruction: 0.14591339230537415 |
+| comparison | atol: 1e-05; rtol: 0.001; passed: True; values: name: identity; candidate: 0.1706390380859375; reference: 0.1706390380859375; abs_difference: 0.0; limit: 0.0001806390380859375; passed: True, name: reconstruction; candidate: 0.14591339230537415; reference: 0.14591339230537415; abs_difference: 0.0; limit: 0.00015591339230537415; passed: True |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+
+<a id="execution-official-test-tests-unittests-bases-test-aggregation-py-ascend"></a>
+
+### official:test:tests/unittests/bases/test_aggregation.py:ascend
+
+| Field | Recorded value |
+|---|---|
+| kind | — |
+| backend | jittor |
+| device | ascend |
+| hardware | Ascend 910B3 |
+| exit_code | 0 |
+| collected_nodes | 10 |
+| call_results | passed: 10 |
+| selection | — |
+| script | — |
+| upstream_example | — |
+| assertions | — |
+| reference | — |
+| comparison | — |
+| versions | torchmetrics: 1.7.4; torch: 2.0.2; jittor: 2.0.2; jittor-compat: 2.0.2; jittor-torchmetrics: 2.0.0.dev1 |
+| upstream_commit | 986eb900b8bc660ff8174c95ec8f702e0e5cb6ca |
+| framework_source_commit | dca98cfee99d234ef36954db89c20c2c7980e6f1 |
+| fallback_before | 0 |
+| fallback_after | 0 |
+| placement_scope | Probe/workload and parent fallback counters; not all official tests or subprocesses. |
+| command | — |
+| error | — |
+
+Original selected nodes:
+
+- `tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[False-WrappedMaxMetric-compare_max-values1-weights1]`
+- `tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[True-WrappedMinMetric-compare_min-values0-weights0]`
+- `tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[True-WrappedSumMetric-compare_sum-values2-weights2]`
+- `tests/unittests/bases/test_aggregation.py::test_error_on_wrong_nan_strategy[MinMetric]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_error[CatMetric-error-value0]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_error[MinMetric-error-value0]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_error[SumMetric-error-value0]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_expected[MeanMetric-disable-value20-expected20]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_expected[MinMetric-disable-value4-expected4]`
+- `tests/unittests/bases/test_aggregation.py::test_nan_expected[SumMetric-ignore-value12-12.0]`

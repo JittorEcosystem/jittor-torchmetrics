@@ -571,7 +571,21 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "bounded_pass",
+          "run_id": "official:test:tests/unittests/bases/test_aggregation.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[False-WrappedMaxMetric-compare_max-values1-weights1]",
+            "tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[True-WrappedMinMetric-compare_min-values0-weights0]",
+            "tests/unittests/bases/test_aggregation.py::TestAggregation::test_aggreagation[True-WrappedSumMetric-compare_sum-values2-weights2]",
+            "tests/unittests/bases/test_aggregation.py::test_error_on_wrong_nan_strategy[MinMetric]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_error[CatMetric-error-value0]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_error[MinMetric-error-value0]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_error[SumMetric-error-value0]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_expected[MeanMetric-disable-value20-expected20]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_expected[MinMetric-disable-value4-expected4]",
+            "tests/unittests/bases/test_aggregation.py::test_nan_expected[SumMetric-ignore-value12-12.0]"
+          ]
         }
       },
       "limitations": "",
@@ -5113,7 +5127,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/audio/pesq.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/audio/pesq_ascend.py"
+          ],
+          "selection": {
+            "script": "examples/audio/pesq_ascend.py",
+            "upstream_example": "examples/audio/pesq.py",
+            "metrics": [
+              "PerceptualEvaluationSpeechQuality"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
@@ -5169,7 +5196,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/audio/signal_to_noise_ratio.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/audio/signal_to_noise_ratio_ascend.py"
+          ],
+          "selection": {
+            "script": "examples/audio/signal_to_noise_ratio_ascend.py",
+            "upstream_example": "examples/audio/signal_to_noise_ratio.py",
+            "metrics": [
+              "SignalNoiseRatio"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
@@ -5268,7 +5308,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/image/clip_score.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/image/clip_score.py"
+          ],
+          "selection": {
+            "script": "examples/image/clip_score.py",
+            "upstream_example": "examples/image/clip_score.py",
+            "metrics": [
+              "CLIPScore"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected.",
@@ -5324,7 +5377,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/image/spatial_correlation_coef.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/image/spatial_correlation_coef_ascend.py"
+          ],
+          "selection": {
+            "script": "examples/image/spatial_correlation_coef_ascend.py",
+            "upstream_example": "examples/image/spatial_correlation_coef.py",
+            "metrics": [
+              "SpatialCorrelationCoefficient"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",
@@ -5423,7 +5489,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/text/perplexity.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/text/perplexity.py"
+          ],
+          "selection": {
+            "script": "examples/text/perplexity.py",
+            "upstream_example": "examples/text/perplexity.py",
+            "metrics": [
+              "Perplexity"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other checkpoints not selected.",
@@ -5479,7 +5558,20 @@
           "status": "unverified"
         },
         "ascend": {
-          "status": "unverified"
+          "status": "supported",
+          "run_id": "official:example:examples/text/rouge.py:ascend",
+          "hardware": "Ascend 910B3",
+          "test_nodes": [
+            "examples/text/rouge.py"
+          ],
+          "selection": {
+            "script": "examples/text/rouge.py",
+            "upstream_example": "examples/text/rouge.py",
+            "metrics": [
+              "ROUGE"
+            ],
+            "reference": "native torch ascend"
+          }
         }
       },
       "limitations": "Declared scope: CPU and CUDA representative configurations pass against independent native references; ROCm/Ascend hardware unavailable (non-blocking); other configurations not selected.",

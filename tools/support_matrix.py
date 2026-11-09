@@ -7,6 +7,9 @@ from upstream_inventory import check, ROOT
 from feature_inventory import refresh, sections
 
 DEVICES=('cpu','cuda','rocm','ascend')
+TORCH_DEVICES={'ascend':'npu'}
+def tensor_device_matches(value,device):
+    return bool(value) and value.split(':')[0]==TORCH_DEVICES.get(device,device)
 
 def validate_example_evidence(record, case, device, lock):
     if record.get('kind')!='example':
@@ -26,7 +29,7 @@ def validate_example_evidence(record, case, device, lock):
     expected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/config['module']).rglob('*.py')}
     if record.get('runtime_files_sha256')!=expected:
         raise ValueError('integration source hashes differ')
-    if record.get('tensor_device','').split(':')[0]!=device or not record.get('hardware'):
+    if not tensor_device_matches(record.get('tensor_device',''),device) or not record.get('hardware'):
         raise ValueError('measured device or hardware identity differs')
     if record.get('exit_code')!=0 or record.get('error'):
         raise ValueError('example did not complete successfully')
@@ -70,7 +73,7 @@ def validate_evidence(record, case, device, lock):
     expected={str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for p in (ROOT/config['module']).rglob('*.py')}
     if record.get('runtime_files_sha256')!=expected:
         raise ValueError('integration source hashes differ')
-    if record.get('tensor_device','').split(':')[0]!=device or not record.get('hardware'):
+    if not tensor_device_matches(record.get('tensor_device',''),device) or not record.get('hardware'):
         raise ValueError('measured device or hardware identity differs')
     if record.get('exit_code')!=0 or record.get('collection_errors'):
         raise ValueError('evidence did not complete successfully')
