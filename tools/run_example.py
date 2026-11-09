@@ -74,7 +74,7 @@ def reference_block(path, script_sha, device):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=["jittor", "torch"], required=True)
-    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--device", choices=["cpu", "cuda", "ascend"], default="cpu")
     parser.add_argument("--script", required=True, help="repository example path")
     parser.add_argument("--upstream-example", required=True, help="official example this script represents")
     parser.add_argument("--reference", type=Path, help="native-PyTorch record for numerical comparison")

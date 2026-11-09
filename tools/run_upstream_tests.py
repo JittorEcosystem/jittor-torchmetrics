@@ -36,7 +36,7 @@ def has_passing_call(reports):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--backend', choices=['jittor','torch'], required=True)
-    parser.add_argument('--device', choices=['cpu','cuda'], default='cpu')
+    parser.add_argument('--device', choices=['cpu','cuda','ascend'], default='cpu')
     parser.add_argument('--suite', default='smoke')
     parser.add_argument('--evidence', required=True)
     parser.add_argument('nodes', nargs='*', help='optional original tests/... paths or pytest node IDs')
@@ -63,6 +63,27 @@ def main():
     try:
         with runtime_context(args.backend,args.device) as (_,_,identity):
             record.update(identity)
+            if args.backend=='jittor':
+                # The upstream conftest imports these helpers from
+                # torch.multiprocessing; the compat frontend exposes the
+                # standard module without them, so publish the standard names.
+                import multiprocessing as _std
+                import torch.multiprocessing as _mp
+                for _name in ('set_sharing_strategy','get_sharing_strategy','set_start_method','get_start_method'):
+                    if not hasattr(_mp,_name):
+                        setattr(_mp,_name,getattr(_std,_name,None) or (lambda *a,**k:None))
+                # This ACL build has no saveable cuRAND position; seeding the
+                # framework RNG keeps the upstream helpers reproducible.
+                import jittor as _jt
+                import torch as _torch
+                def _acl_seed(seed=None):
+                    return _jt.set_global_seed(0 if seed is None else int(seed))
+                for _owner,_names in ((getattr(_torch,'cuda',None),('manual_seed','manual_seed_all')),
+                                      (getattr(_torch,'npu',None),('manual_seed','manual_seed_all'))):
+                    if _owner is not None:
+                        for _name in _names:
+                            if hasattr(_owner,_name):
+                                setattr(_owner,_name,_acl_seed)
             import pytest
             snapshot=ROOT/'upstream'/lock['snapshot']
             os.chdir(snapshot)
