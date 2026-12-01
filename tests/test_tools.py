@@ -129,6 +129,23 @@ def test_runtime_context_sets_device_and_rejects_fallback(monkeypatch):
     assert events[0]=={'use_cuda':0,'backend_fallback':'error'}
 
 
+def test_runtime_context_can_keep_default_device_on_cpu_for_cuda(monkeypatch):
+    default_calls=[];counts=iter([0,0])
+    class Var:pass
+    @contextmanager
+    def scope(**kwargs):
+        yield
+    jt=SimpleNamespace(Var=Var,runtime=SimpleNamespace(scope=scope),sync_all=lambda:None,
+                       core=SimpleNamespace(backend_fallback_count=lambda:next(counts)))
+    torch=SimpleNamespace(Tensor=Var,set_default_device=lambda dev:default_calls.append(dev),
+                          cuda=SimpleNamespace(synchronize=lambda:None))
+    monkeypatch.setitem(sys.modules,'jittor',jt);monkeypatch.setitem(sys.modules,'torch',torch)
+    monkeypatch.setattr(_runtime,'prepare',lambda *args:(torch,'cuda',{}))
+    with _runtime.runtime_context('jittor','cuda',set_default_device=False):
+        pass
+    assert default_calls==[]
+
+
 def test_unimplemented_device_is_rejected_before_import():
     with pytest.raises(ValueError,match='CPU/CUDA'):
         with _runtime.runtime_context('jittor','rocm'):pass

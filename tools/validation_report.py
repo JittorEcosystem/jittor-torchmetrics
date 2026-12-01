@@ -61,8 +61,20 @@ def validate(tasks,results):
                 if c['status'] in PASS and (not run or run.get('backend')!='jittor' or run.get('device')!=device or run.get('exit_code')!=0):raise ValueError('Accepted record is not matching candidate execution')
                 if c['status']=='not_applicable' and not (case.get('limitations') or c.get('scope')):raise ValueError('Not applicable requires a reason')
 
+def unit_selections(results):
+    entries={}
+    legacy=results.get('unit_selection')
+    if isinstance(legacy,dict) and legacy.get('device'):
+        entries[legacy['device']]=legacy
+    multi=results.get('unit_selections')
+    if isinstance(multi,dict):
+        for dev,entry in multi.items():
+            if isinstance(entry,dict):
+                entries[dev]=dict(entry,device=entry.get('device',dev))
+    return entries
+
 def unit_status(results,device):
-    selection=results.get('unit_selection') or {}
+    selection=unit_selections(results).get(device) or {}
     if selection.get('device')!=device:
         return None
     run=runs(results).get(selection.get('run_id'),{})
@@ -91,17 +103,28 @@ def validation(tasks,results,english,preface=''):
     for task in tasks:
         lines+=['<a id="'+anchor(task['id'])+'"></a>','','## '+task['title']['en' if english else 'zh'],'']
         if task['url']:lines+=['['+('Official example' if english else '官方示例')+']('+task['url']+')','']
-        if task['id']=='unit-tests' and results.get('unit_selection'):
-            selection=results['unit_selection']
+        selections=unit_selections(results)
+        if task['id']=='unit-tests' and selections:
             lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']
             for device in DEVICES:
                 name={'cpu':'CPU','cuda':'NVIDIA / CUDA','rocm':'AMD / ROCm','ascend':'Ascend'}[device]
-                if selection.get('device')==device:
+                selection=selections.get(device)
+                if selection:
                     scope=(('Declared selection: %d nodes from ' % len(selection.get('nodes',[]))) + ', '.join(selection.get('files',[]))) if english else (('声明选择：%d 个节点，来自 ' % len(selection.get('nodes',[]))) + ', '.join(selection.get('files',[])))
                     evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(selection['run_id'])+')'
                     lines.append('| '+name+' | '+inline(scope)+' | '+label('supported',english)+' | '+evidence+' | '+inline(selection.get('scope') or ('Unselected corpus outside scope' if english else '未选择的语料不在范围内'))+' |')
                 else:
-                    lines.append('| '+name+' | '+('No declared selection' if english else '尚未声明选择')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |')
+                    cases=registered(task['cases'],device)
+                    if not cases:
+                        lines.append('| '+name+' | '+('No declared selection' if english else '尚未声明选择')+' | '+label('unverified',english)+' | — | '+('Unverified' if english else '未验证')+' |')
+                    else:
+                        for case in cases:
+                            c=claim(case,device);run=runs(results).get(c.get('run_id'),{});state='partial' if c['status']=='bounded_pass' else c['status']
+                            if run and run.get('exit_code') not in (None,0):state='failed'
+                            selected={k:c[k] for k in ('selection','scope','test_nodes','hardware') if c.get(k)}
+                            selected.update({k:case[k] for k in ('models','parameters','oracle','tolerances') if case.get(k)})
+                            evidence='['+('Execution summary' if english else '执行摘要')+'](#execution-'+anchor(c['run_id'])+')' if c.get('run_id') else '—'
+                            lines.append('| '+name+' | '+inline(case.get('id'))+'; '+(inline(selected) if selected else ('Selection not recorded' if english else '未记录选择细节'))+' | '+label(state,english)+' | '+evidence+' | '+inline(case.get('limitations') or ('Other configurations' if english else '其他配置'))+' |')
             lines.append('')
             continue
         lines+=['| '+('Device | Selected scope | Result | Evidence | Not covered' if english else '设备 | 选定范围 | 结果 | 证据 | 未覆盖范围')+' |','|---|---|---|---|---|']

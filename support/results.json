@@ -1,11 +1,8 @@
 {
   "schema_version": 1,
   "host": {
-    "passed": 137,
-    "skipped": 0,
-    "command": "python tools/run_host_tests.py",
-    "python": "3.11",
-    "pytest": "7.4.4"
+    "passed": 139,
+    "skipped": 0
   },
   "official_runs": {
     "official:example:examples/text/rouge.py:cpu": {
@@ -310,12 +307,12 @@
       "upstream_commit": "986eb900b8bc660ff8174c95ec8f702e0e5cb6ca",
       "upstream_example": "examples/text/bertscore.py",
       "script": "examples/text/bertscore.py",
-      "script_sha256": "c782dd75a36f628256a7ec2535a49552bf80631cfda159533f5b86785150f46a",
+      "script_sha256": "d5963bdd6ea8719fa92a4244b308605d40c56fdeb31788422a4c0cad8458bfc4",
       "hardware": "x86_64",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cpu",
       "versions": {
@@ -350,7 +347,7 @@
       "reference": {
         "backend": "torch",
         "device": "cpu",
-        "script_sha256": "c782dd75a36f628256a7ec2535a49552bf80631cfda159533f5b86785150f46a",
+        "script_sha256": "d5963bdd6ea8719fa92a4244b308605d40c56fdeb31788422a4c0cad8458bfc4",
         "hardware": "x86_64",
         "versions": {
           "torchmetrics": "1.7.4",
@@ -364,11 +361,11 @@
               "rtol": 0.001
             },
             "values": {
-              "candidate0_f1": 0.9253734946250916,
-              "candidate0_precision": 0.9250606894493103,
-              "candidate0_recall": 0.9256865382194519,
-              "candidate1_f1": 0.9144756197929382,
-              "candidate1_precision": 0.9164738655090332,
+              "candidate0_f1": 0.9253734350204468,
+              "candidate0_precision": 0.9250606298446655,
+              "candidate0_recall": 0.9256864190101624,
+              "candidate1_f1": 0.9144755601882935,
+              "candidate1_precision": 0.9164738059043884,
               "candidate1_recall": 0.9124859571456909
             }
           }
@@ -383,41 +380,41 @@
             {
               "name": "candidate0_f1",
               "candidate": 0.9253734350204468,
-              "reference": 0.9253734946250916,
-              "abs_difference": 5.960464477539063e-08,
-              "limit": 0.0009353734946250916,
+              "reference": 0.9253734350204468,
+              "abs_difference": 0.0,
+              "limit": 0.0009353734350204468,
               "passed": true
             },
             {
               "name": "candidate0_precision",
               "candidate": 0.9250604510307312,
-              "reference": 0.9250606894493103,
-              "abs_difference": 2.384185791015625e-07,
-              "limit": 0.0009350606894493104,
+              "reference": 0.9250606298446655,
+              "abs_difference": 1.7881393432617188e-07,
+              "limit": 0.0009350606298446656,
               "passed": true
             },
             {
               "name": "candidate0_recall",
               "candidate": 0.9256864786148071,
-              "reference": 0.9256865382194519,
+              "reference": 0.9256864190101624,
               "abs_difference": 5.960464477539063e-08,
-              "limit": 0.000935686538219452,
+              "limit": 0.0009356864190101624,
               "passed": true
             },
             {
               "name": "candidate1_f1",
               "candidate": 0.9144753217697144,
-              "reference": 0.9144756197929382,
-              "abs_difference": 2.980232238769531e-07,
-              "limit": 0.0009244756197929382,
+              "reference": 0.9144755601882935,
+              "abs_difference": 2.384185791015625e-07,
+              "limit": 0.0009244755601882936,
               "passed": true
             },
             {
               "name": "candidate1_precision",
               "candidate": 0.9164735674858093,
-              "reference": 0.9164738655090332,
-              "abs_difference": 2.980232238769531e-07,
-              "limit": 0.0009264738655090333,
+              "reference": 0.9164738059043884,
+              "abs_difference": 2.384185791015625e-07,
+              "limit": 0.0009264738059043885,
               "passed": true
             },
             {
@@ -432,7 +429,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "b255c81e72a6e91ee15841e95c0e21db92258d5812d1137d08df8c5c60a543ea"
+      "raw_sha256": "6f4f1e1ddf129c5cce03dec621b79a2fc291eaefff14654009b5a5da85de4194"
     },
     "official:example:examples/image/clip_score.py:cpu": {
       "schema_version": 1,
@@ -915,9 +912,9 @@
       "script_sha256": "a9104988d3135dcafbfdf98316466cbda1d2e93ab06aec7b23b8b3f349d99270",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1094,7 +1091,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "ebb62e4678862b4f6207768953867c17c4c5de7dfeaa4589bfdf16931f9af68b"
+      "raw_sha256": "b36cf2a710bdacb65009a38180064829e53becb5b5b0f4c2c90b3681326d9a7e"
     },
     "official:example:examples/text/perplexity.py:cuda": {
       "schema_version": 1,
@@ -1107,9 +1104,9 @@
       "script_sha256": "8fd565239bd31f33098ab5872cfdfb2f3b385fe8902ba13f84693fa3c5f5e51a",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1196,7 +1193,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "c873ff72c7e08d8d4e06c952880f092e72a3ec0c7cc8775e81f21c01080afa70"
+      "raw_sha256": "74fc5bca3db563a85027fb3a8e525d5d12b9e400a5d941ec58a7866a254b42c0"
     },
     "official:example:examples/image/spatial_correlation_coef.py:cuda": {
       "schema_version": 1,
@@ -1209,9 +1206,9 @@
       "script_sha256": "808633d34cf64f6d6e88db5dadb5fa26eacfe857f670761e0ce617e80f833245",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1288,7 +1285,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "d0019841ed044a5c24b3eb0f74839b65dc8cf06dc9c7c52b22d02131e3325d3e"
+      "raw_sha256": "dbd3ff20184abc9c527929de413b45f457002167c5649e1f81dc7e6fc1130bdd"
     },
     "official:example:examples/audio/signal_to_noise_ratio.py:cuda": {
       "schema_version": 1,
@@ -1301,9 +1298,9 @@
       "script_sha256": "06181684518d27914909b3d0555ec19e15c39b174e6bba07e54e7e654fbe9e8d",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1317,7 +1314,7 @@
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "fallback_before": 0,
       "fallback_after": 0,
-      "stdout": "RESULT_JSON {\"metric\": \"SignalNoiseRatio\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 1e-05}, \"values\": {\"initial\": 3.1910359859466553, \"reconstructed\": 3.494885206222534}}\n",
+      "stdout": "RESULT_JSON {\"metric\": \"SignalNoiseRatio\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 1e-05}, \"values\": {\"initial\": 3.1910359859466553, \"reconstructed\": 3.494884490966797}}\n",
       "assertions": [
         {
           "metric": "SignalNoiseRatio",
@@ -1327,7 +1324,7 @@
           },
           "values": {
             "initial": 3.1910359859466553,
-            "reconstructed": 3.494885206222534
+            "reconstructed": 3.494884490966797
           }
         }
       ],
@@ -1370,9 +1367,9 @@
             },
             {
               "name": "reconstructed",
-              "candidate": 3.494885206222534,
+              "candidate": 3.494884490966797,
               "reference": 3.494884967803955,
-              "abs_difference": 2.384185791015625e-07,
+              "abs_difference": 4.76837158203125e-07,
               "limit": 4.4948849678039554e-05,
               "passed": true
             }
@@ -1380,7 +1377,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "6c357be6a1984b5de9a59bdbbce97fedf2a9cacd9a837ce26105c0b4c48ca2c0"
+      "raw_sha256": "105333e1b4d8ee56284fc455a6a858b9d98e6bccda29059e040f6b419db86b16"
     },
     "official:example:examples/audio/pesq.py:cuda": {
       "schema_version": 1,
@@ -1393,9 +1390,9 @@
       "script_sha256": "4054ff355bbac77e928e7244c0c18400807602b70a6b00fb3868de3179c329b9",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1472,7 +1469,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "a07cd37d0cd15aa390db21a8ad29a3864cc9814a83f3056a0cf1e8046102cdc7"
+      "raw_sha256": "2df8e83e24c4ef7699f34020b2ee3ff14edff6cc75e24b74f7eab9eaeb40adb7"
     },
     "official:example:examples/image/clip_score.py:cuda": {
       "schema_version": 1,
@@ -1485,9 +1482,9 @@
       "script_sha256": "1bafcab33047fde6e2d013c89dda88a3f48dc9c8cf1df03d68f7a242e7fb064e",
       "hardware": "NVIDIA GeForce RTX 4090",
       "runtime_files_sha256": {
-        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43",
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
         "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
-        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420"
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
       },
       "tensor_device": "cuda:0",
       "versions": {
@@ -1501,7 +1498,7 @@
       "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
       "fallback_before": 0,
       "fallback_after": 0,
-      "stdout": "RESULT_JSON {\"metric\": \"CLIPScore\", \"tolerance\": {\"atol\": 0.5, \"rtol\": 0.05}, \"values\": {\"astronaut\": 27.843338012695312, \"cat\": 29.21063232421875, \"coffee\": 29.949260711669922}}\n",
+      "stdout": "RESULT_JSON {\"metric\": \"CLIPScore\", \"tolerance\": {\"atol\": 0.5, \"rtol\": 0.05}, \"values\": {\"astronaut\": 27.843338012695312, \"cat\": 29.21063232421875, \"coffee\": 29.949262619018555}}\n",
       "assertions": [
         {
           "metric": "CLIPScore",
@@ -1512,7 +1509,7 @@
           "values": {
             "astronaut": 27.843338012695312,
             "cat": 29.21063232421875,
-            "coffee": 29.949260711669922
+            "coffee": 29.949262619018555
           }
         }
       ],
@@ -1564,9 +1561,9 @@
             },
             {
               "name": "coffee",
-              "candidate": 29.949260711669922,
+              "candidate": 29.949262619018555,
               "reference": 29.641586303710938,
-              "abs_difference": 0.3076744079589844,
+              "abs_difference": 0.3076763153076172,
               "limit": 1.982079315185547,
               "passed": true
             }
@@ -1574,7 +1571,7 @@
         }
       ],
       "exit_code": 0,
-      "raw_sha256": "51f1bb5335ee90a266246ef14c4e7598b56805b602ef70444b8eadbcacb715a0"
+      "raw_sha256": "232b1c96400b10bdecac0dea13a76e17c962387df998a1bc56b1a1fe467c0c01"
     },
     "official:test:tests/unittests/classification/test_accuracy.py:cpu": {
       "schema_version": 1,
@@ -3283,48 +3280,1087 @@
       "collection_errors": [],
       "fallback_after": 0,
       "raw_sha256": "6902f6461368701188285db554306c4c1e72d78b1cfade76974ec35f8ae43ad4"
+    },
+    "official:example:examples/text/bertscore.py:cuda": {
+      "schema_version": 1,
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "upstream_commit": "986eb900b8bc660ff8174c95ec8f702e0e5cb6ca",
+      "upstream_example": "examples/text/bertscore.py",
+      "script": "examples/text/bertscore.py",
+      "script_sha256": "d5963bdd6ea8719fa92a4244b308605d40c56fdeb31788422a4c0cad8458bfc4",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "runtime_files_sha256": {
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
+        "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
+      },
+      "tensor_device": "cuda:0",
+      "versions": {
+        "torchmetrics": "1.7.4",
+        "torch": "2.0.2",
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "jittor-torchmetrics": "2.0.0.dev1"
+      },
+      "framework_source_commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
+      "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "stdout": "RESULT_JSON {\"metric\": \"BERTScore\", \"tolerance\": {\"atol\": 1e-05, \"rtol\": 0.001}, \"values\": {\"candidate0_f1\": 0.9253734350204468, \"candidate0_precision\": 0.9250604510307312, \"candidate0_recall\": 0.9256864786148071, \"candidate1_f1\": 0.9144753217697144, \"candidate1_precision\": 0.9164736270904541, \"candidate1_recall\": 0.9124857783317566}}\n",
+      "assertions": [
+        {
+          "metric": "BERTScore",
+          "tolerance": {
+            "atol": 1e-05,
+            "rtol": 0.001
+          },
+          "values": {
+            "candidate0_f1": 0.9253734350204468,
+            "candidate0_precision": 0.9250604510307312,
+            "candidate0_recall": 0.9256864786148071,
+            "candidate1_f1": 0.9144753217697144,
+            "candidate1_precision": 0.9164736270904541,
+            "candidate1_recall": 0.9124857783317566
+          }
+        }
+      ],
+      "reference": {
+        "backend": "torch",
+        "device": "cuda",
+        "script_sha256": "d5963bdd6ea8719fa92a4244b308605d40c56fdeb31788422a4c0cad8458bfc4",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "versions": {
+          "torchmetrics": "1.7.4",
+          "torch": "2.6.0+cu124"
+        },
+        "assertions": [
+          {
+            "metric": "BERTScore",
+            "tolerance": {
+              "atol": 1e-05,
+              "rtol": 0.001
+            },
+            "values": {
+              "candidate0_f1": 0.9253734350204468,
+              "candidate0_precision": 0.925060510635376,
+              "candidate0_recall": 0.9256864190101624,
+              "candidate1_f1": 0.9144754409790039,
+              "candidate1_precision": 0.9164736866950989,
+              "candidate1_recall": 0.9124858975410461
+            }
+          }
+        ]
+      },
+      "comparison": [
+        {
+          "atol": 1e-05,
+          "rtol": 0.001,
+          "passed": true,
+          "values": [
+            {
+              "name": "candidate0_f1",
+              "candidate": 0.9253734350204468,
+              "reference": 0.9253734350204468,
+              "abs_difference": 0.0,
+              "limit": 0.0009353734350204468,
+              "passed": true
+            },
+            {
+              "name": "candidate0_precision",
+              "candidate": 0.9250604510307312,
+              "reference": 0.925060510635376,
+              "abs_difference": 5.960464477539063e-08,
+              "limit": 0.000935060510635376,
+              "passed": true
+            },
+            {
+              "name": "candidate0_recall",
+              "candidate": 0.9256864786148071,
+              "reference": 0.9256864190101624,
+              "abs_difference": 5.960464477539063e-08,
+              "limit": 0.0009356864190101624,
+              "passed": true
+            },
+            {
+              "name": "candidate1_f1",
+              "candidate": 0.9144753217697144,
+              "reference": 0.9144754409790039,
+              "abs_difference": 1.1920928955078125e-07,
+              "limit": 0.000924475440979004,
+              "passed": true
+            },
+            {
+              "name": "candidate1_precision",
+              "candidate": 0.9164736270904541,
+              "reference": 0.9164736866950989,
+              "abs_difference": 5.960464477539063e-08,
+              "limit": 0.0009264736866950989,
+              "passed": true
+            },
+            {
+              "name": "candidate1_recall",
+              "candidate": 0.9124857783317566,
+              "reference": 0.9124858975410461,
+              "abs_difference": 1.1920928955078125e-07,
+              "limit": 0.0009224858975410462,
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "exit_code": 0,
+      "raw_sha256": "926fd9db17ea732575b5b22b50a99ab6f9cc9778e5feb3ecbbb8adde94ccaefa"
+    },
+    "official:example:examples/audio/text_to_speech.py:cuda": {
+      "schema_version": 1,
+      "kind": "example",
+      "backend": "jittor",
+      "device": "cuda",
+      "upstream_commit": "986eb900b8bc660ff8174c95ec8f702e0e5cb6ca",
+      "upstream_example": "examples/audio/text_to_speech.py",
+      "script": "examples/audio/text_to_speech.py",
+      "script_sha256": "06145ae40b4de886e3757d732f68151af38906e428ce222efdaa48243b5578ec",
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "runtime_files_sha256": {
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
+        "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
+      },
+      "tensor_device": "cuda:0",
+      "versions": {
+        "torchmetrics": "1.7.4",
+        "torch": "2.0.2",
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "jittor-torchmetrics": "2.0.0.dev1"
+      },
+      "framework_source_commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
+      "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
+      "fallback_before": 0,
+      "fallback_after": 0,
+      "stdout": "RESULT_JSON {\"metric\": \"SpeechT5+PESQ\", \"tolerance\": {\"atol\": 0.05, \"rtol\": 0.02}, \"values\": {\"speaker1\": 1.213094711303711, \"speaker2\": 1.264561414718628}}\n",
+      "assertions": [
+        {
+          "metric": "SpeechT5+PESQ",
+          "tolerance": {
+            "atol": 0.05,
+            "rtol": 0.02
+          },
+          "values": {
+            "speaker1": 1.213094711303711,
+            "speaker2": 1.264561414718628
+          }
+        }
+      ],
+      "reference": {
+        "backend": "torch",
+        "device": "cuda",
+        "script_sha256": "06145ae40b4de886e3757d732f68151af38906e428ce222efdaa48243b5578ec",
+        "hardware": "NVIDIA GeForce RTX 4090",
+        "versions": {
+          "torchmetrics": "1.7.4",
+          "torch": "2.6.0+cu124"
+        },
+        "assertions": [
+          {
+            "metric": "SpeechT5+PESQ",
+            "tolerance": {
+              "atol": 0.05,
+              "rtol": 0.02
+            },
+            "values": {
+              "speaker1": 1.213047742843628,
+              "speaker2": 1.2645491361618042
+            }
+          }
+        ]
+      },
+      "comparison": [
+        {
+          "atol": 0.05,
+          "rtol": 0.02,
+          "passed": true,
+          "values": [
+            {
+              "name": "speaker1",
+              "candidate": 1.213094711303711,
+              "reference": 1.213047742843628,
+              "abs_difference": 4.696846008300781e-05,
+              "limit": 0.07426095485687256,
+              "passed": true
+            },
+            {
+              "name": "speaker2",
+              "candidate": 1.264561414718628,
+              "reference": 1.2645491361618042,
+              "abs_difference": 1.2278556823730469e-05,
+              "limit": 0.07529098272323609,
+              "passed": true
+            }
+          ]
+        }
+      ],
+      "exit_code": 0,
+      "raw_sha256": "6c36b82fb268d2c448099d7fefe7cc792466c7fdc3090c2fd5fb666d459e761a"
+    },
+    "official:test:tests/unittests/classification/test_accuracy.py:cuda": {
+      "schema_version": 1,
+      "requested_backend": "jittor",
+      "requested_device": "cuda",
+      "upstream_commit": "986eb900b8bc660ff8174c95ec8f702e0e5cb6ca",
+      "nodes": [
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task"
+      ],
+      "hardware": "NVIDIA GeForce RTX 4090",
+      "runtime_files_sha256": {
+        "jittor_torchmetrics/adapter.py": "55b842da70caf4678e8a12688b8f55c5c9dd63341828aef140cea8eeaaea3420",
+        "jittor_torchmetrics/__init__.py": "5a895000c893747a678f9ebfb210f7683162531b164e5e6f720b422de9a42946",
+        "jittor_torchmetrics/_common.py": "076dda8a9622fc127e7da9a02aeb533ae1c80d4610f890b52ac9859b3b0dfd43"
+      },
+      "backend": "jittor",
+      "device": "cuda",
+      "tensor_device": "cuda:0",
+      "versions": {
+        "torchmetrics": "1.7.4",
+        "torch": "2.0.2",
+        "jittor": "2.0.2",
+        "jittor-compat": "2.0.2",
+        "jittor-torchmetrics": "2.0.0.dev1"
+      },
+      "framework_source_commit": "dca98cfee99d234ef36954db89c20c2c7980e6f1",
+      "placement_scope": "Probe/workload and parent fallback counters; not all official tests or subprocesses.",
+      "fallback_before": 0,
+      "exit_code": 0,
+      "collected": [
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task"
+      ],
+      "reports": [
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task",
+          "when": "setup",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task",
+          "when": "call",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        },
+        {
+          "nodeid": "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task",
+          "when": "teardown",
+          "outcome": "passed",
+          "wasxfail": null,
+          "detail": null
+        }
+      ],
+      "collection_errors": [],
+      "fallback_after": 0,
+      "raw_sha256": "5111ef7cde7f03a5a3cfef71c8794029c93fdbb0b6ecf1a5c3cfaa2877406b05"
     }
   },
-  "unit_selection": {
-    "device": "cpu",
-    "run_id": "official:test:tests/unittests/classification/test_accuracy.py:cpu",
-    "nodes": [
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype0-input[multi_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
-      "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task"
-    ],
-    "files": [
-      "tests/unittests/classification/test_accuracy.py"
-    ],
-    "scope": "The rest of the official corpus (remaining test_accuracy.py nodes and the smoke/regression/aggregation files) is outside this declared selection."
+  "unit_selections": {
+    "cpu": {
+      "device": "cpu",
+      "run_id": "official:test:tests/unittests/classification/test_accuracy.py:cpu",
+      "nodes": [
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype0-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_cpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task"
+      ],
+      "files": [
+        "tests/unittests/classification/test_accuracy.py"
+      ],
+      "scope": "The rest of the official corpus (remaining test_accuracy.py nodes and the smoke/regression/aggregation files) is outside this declared selection."
+    },
+    "cuda": {
+      "device": "cuda",
+      "run_id": "official:test:tests/unittests/classification/test_accuracy.py:cuda",
+      "nodes": [
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global--1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-global-None-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy[False-samplewise-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_functional[samplewise--1-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype0-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestBinaryAccuracy::test_binary_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-global--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-None-samplewise--1-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-macro-global-0-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-micro-global--1-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy[False-weighted-global-None-input[single_dim-labels-missing_class]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[macro-global-None-input[single_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[micro-global-0-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_functional[weighted-samplewise--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMulticlassAccuracy::test_multiclass_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global--1-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[None-global-None-True-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[macro-global--1-True-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global--1-False-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[micro-global-None-True-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy[weighted-global-None-False-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[None-global--1-input[multi_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[macro-global--1-input[single_dim-logits]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[micro-global-None-input[multi_dim-labels]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_functional[weighted-global-None-input[multi_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::TestMultilabelAccuracy::test_multilabel_accuracy_half_gpu[dtype1-input[single_dim-probs]]",
+        "tests/unittests/classification/test_accuracy.py::test_accuracy_functional_raises_invalid_task"
+      ],
+      "files": [
+        "tests/unittests/classification/test_accuracy.py"
+      ],
+      "scope": "The rest of the official corpus (remaining test_accuracy.py nodes and the smoke/regression/aggregation files) is outside this declared selection."
+    }
   }
 }
