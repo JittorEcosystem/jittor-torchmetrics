@@ -67,7 +67,7 @@ def configure(backend):
         raise RuntimeError('reference environment inherits the Jittor shim')
 
 @contextmanager
-def runtime_context(backend, device):
+def runtime_context(backend, device, *, set_default_device=True):
     if device not in DEVICES:
         raise ValueError('runner currently supports CPU/CUDA/Ascend only')
     physical=torch_device(device)
@@ -87,7 +87,7 @@ def runtime_context(backend, device):
         if backend=='jittor':
             stack.enter_context(jt.runtime.scope(use_cuda=int(device in ('cuda','ascend')),backend_fallback='error'))
             before=int(jt.core.backend_fallback_count())
-        if device in ('cuda','ascend'):
+        if set_default_device and device in ('cuda','ascend'):
             # The example scripts name no device. Both runtimes default new
             # tensors to CPU even when CUDA is enabled, so place everything the
             # script creates -- including weights loaded by transformers -- on

@@ -52,7 +52,7 @@ def main():
     os.environ.setdefault('TRANSFORMERS_OFFLINE','1')
     sys.dont_write_bytecode=True
     os.environ['PYTHONDONTWRITEBYTECODE']='1'
-    os.environ['PYTEST_REFERENCE_CACHE']=str(output.parent/'reference-cache')
+    os.environ.setdefault('PYTEST_REFERENCE_CACHE',str(output.parent/'reference-cache'))
     os.environ['PYTEST_DISABLE_PLUGIN_AUTOLOAD']='1'
     os.environ.pop('PYTEST_ADDOPTS',None)
     os.environ.pop('PYTEST_PLUGINS',None)
@@ -61,7 +61,12 @@ def main():
                 upstream_commit=lock['commit'], nodes=nodes)
     evidence=Evidence()
     try:
-        with runtime_context(args.backend,args.device) as (_,_,identity):
+        # Upstream CUDA unit tests create CPU torch.Generator() objects at
+        # import time while MetricTester explicitly places metrics and inputs
+        # on CUDA via _select_rand_best_device()/run_precision_test_gpu().
+        # Keep the default tensor device on CPU for CUDA (matching PyTorch's
+        # own default) while preserving Ascend's default-device placement.
+        with runtime_context(args.backend,args.device,set_default_device=(args.device=='ascend')) as (_,_,identity):
             record.update(identity)
             if args.backend=='jittor':
                 # The upstream conftest imports these helpers from

@@ -86,3 +86,27 @@ def test_acceptance_criteria_live_in_testing_not_execution_ledger():
         assert '| L2' in testing and '| L2' not in ledger
         for phrase in ('不是新跑','These are recorded executions','not newly awarded'):
             assert phrase not in ledger
+
+
+def test_multi_device_unit_selections_preserve_partial_other_devices():
+    case=dict(id='official:test:tests/unittests/bases/test_aggregation.py',
+              backends={d:{'status':'unverified'} for d in vr.DEVICES})
+    case['backends']['ascend']={'status':'bounded_pass','run_id':'agg-ascend','hardware':'Ascend 910B3','test_nodes':['a::t1']}
+    task={'id':'unit-tests','title':{'zh':'单测','en':'Unit tests'},'url':None,'cases':[case]}
+    results={
+        'official_runs':{
+            'acc-cpu':{'backend':'jittor','device':'cpu','exit_code':0,'collected':['x::t1']},
+            'acc-cuda':{'backend':'jittor','device':'cuda','exit_code':0,'collected':['x::t2']},
+            'agg-ascend':{'backend':'jittor','device':'ascend','exit_code':0,'collected':['a::t1']},
+        },
+        'unit_selections':{
+            'cpu':{'device':'cpu','run_id':'acc-cpu','nodes':['x::t1'],'files':['x.py'],'scope':'rest'},
+            'cuda':{'device':'cuda','run_id':'acc-cuda','nodes':['x::t2'],'files':['x.py'],'scope':'rest'},
+        },
+    }
+    matrix=vr.support([task],results,True)
+    ledger=vr.validation([task],results,True)
+    assert '| [Unit tests](testing.en.md) | [Verified](validation.en.md#unit-tests) | [Verified](validation.en.md#unit-tests) | [Unverified](validation.en.md#unit-tests) | [Partially verified](validation.en.md#unit-tests) |' in matrix
+    assert '| CPU | Declared selection: 1 nodes from x.py | Verified | [Execution summary](#execution-acc-cpu) | rest |' in ledger
+    assert '| NVIDIA / CUDA | Declared selection: 1 nodes from x.py | Verified | [Execution summary](#execution-acc-cuda) | rest |' in ledger
+    assert '| Ascend | official:test:tests/unittests/bases/test_aggregation.py;' in ledger and 'Partially verified' in ledger

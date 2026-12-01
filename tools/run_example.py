@@ -95,8 +95,18 @@ def main():
     try:
         reference = reference_block(args.reference, script_sha, args.device) if args.reference else None
         del sys.argv[1:]
-        with runtime_context(args.backend, args.device) as (_, _, identity):
+        with runtime_context(args.backend, args.device) as (torch, _, identity):
             record.update(identity)
+            if args.device == "cuda":
+                # Keep both candidate and native reference on deterministic
+                # strict FP32 CUDA math (matching tools/benchmark_cuda.py and
+                # upstream tests/unittests/__init__.py) so TF32 tensor-op
+                # conversion and cuDNN algorithm autotuning do not inject
+                # cross-run or cross-runtime drift.
+                torch.backends.cuda.matmul.allow_tf32 = False
+                torch.backends.cudnn.allow_tf32 = False
+                torch.backends.cudnn.benchmark = False
+                torch.set_float32_matmul_precision("highest")
             with contextlib.redirect_stdout(captured):
                 runpy.run_path(str(script), run_name="__main__")
         record.update(identity)

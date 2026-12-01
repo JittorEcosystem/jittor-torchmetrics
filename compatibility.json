@@ -18,9 +18,9 @@
   "entry_point": "jittor_torchmetrics",
   "validation": {
     "host": "controlled-fixture contracts",
-    "cpu_numerics": "unverified",
-    "cuda": "unverified",
+    "cpu_numerics": "verified (declared unit selection + 8/8 representative tasks on x86_64)",
+    "cuda": "verified (declared unit selection + 8/8 representative tasks on NVIDIA GeForce RTX 4090)",
     "rocm": "unverified",
-    "ascend": "unverified"
+    "ascend": "partially verified (10 aggregation unit nodes + 6/8 representative tasks on Ascend 910B3)"
   }
 }

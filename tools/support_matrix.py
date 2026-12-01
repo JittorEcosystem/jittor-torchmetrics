@@ -96,21 +96,43 @@ def validate_evidence(record, case, device, lock):
         raise ValueError('runtime identity is missing')
     return sorted(calls)
 
-def unit_selection():
+def unit_selection(device=None):
     path=ROOT/'support/unit-selection.json'
-    return json.loads(path.read_text()) if path.is_file() else None
+    if not path.is_file():
+        return None
+    data=json.loads(path.read_text())
+    if isinstance(data.get('devices'),dict):
+        if device is None:
+            return data
+        entry=data['devices'].get(device)
+        return dict(entry,device=device) if entry is not None else None
+    if device is not None and data.get('device')!=device:
+        return None
+    return data
+
+def recorded_unit_selections(results):
+    entries={}
+    legacy=results.get('unit_selection')
+    if isinstance(legacy,dict) and legacy.get('device'):
+        entries[legacy['device']]=legacy
+    multi=results.get('unit_selections')
+    if isinstance(multi,dict):
+        for dev,entry in multi.items():
+            if isinstance(entry,dict):
+                entries[dev]=dict(entry,device=entry.get('device',dev))
+    return entries
 
 def validate_unit_selection(results):
-    selection=results.get('unit_selection')
-    if not selection:
-        return
-    run=results['official_runs'].get(selection.get('run_id'))
-    if run is None:
-        raise ValueError('unit selection has no execution record')
-    if run.get('backend')!='jittor' or run.get('device')!=selection.get('device') or run.get('exit_code')!=0:
-        raise ValueError('unit selection record is not a passing candidate run')
-    if set(run.get('collected',[]))!=set(selection.get('nodes',[])):
-        raise ValueError('unit selection nodes differ from the execution record')
+    for dev,selection in recorded_unit_selections(results).items():
+        if selection.get('device')!=dev:
+            raise ValueError('unit selection device key mismatch')
+        run=results['official_runs'].get(selection.get('run_id'))
+        if run is None:
+            raise ValueError('unit selection has no execution record')
+        if run.get('backend')!='jittor' or run.get('device')!=selection.get('device') or run.get('exit_code')!=0:
+            raise ValueError('unit selection record is not a passing candidate run')
+        if set(run.get('collected',[]))!=set(selection.get('nodes',[])):
+            raise ValueError('unit selection nodes differ from the execution record')
 
 def validate(scope, results, lock):
     for case in scope['cases']+scope.get('upstream_features',[]):
@@ -220,16 +242,19 @@ def main():
         # A validated example record covers the whole declared representative
         # configuration, so the claim is Verified rather than listed-nodes only.
         status='supported' if record.get('kind')=='example' else 'bounded_pass'
-        selection=unit_selection()
+        selection=unit_selection(args.device)
         declared=(record.get('kind')!='example' and selection is not None
                   and selection.get('device')==args.device
                   and set(selection.get('files',[]))==set(case['official_paths'])
                   and set(selection.get('nodes',[]))==set(nodes))
         if declared:
             status='supported'
-            results['unit_selection']=dict(device=args.device,run_id=run_id,
-                                           nodes=sorted(nodes),files=list(selection['files']),
-                                           scope=selection.get('unselected',''))
+            entries=recorded_unit_selections(results)
+            entries[args.device]=dict(device=args.device,run_id=run_id,
+                                      nodes=sorted(nodes),files=list(selection['files']),
+                                      scope=selection.get('unselected',''))
+            results.pop('unit_selection',None)
+            results['unit_selections']=entries
         claim=dict(status=status,run_id=run_id,hardware=args.hardware,test_nodes=nodes)
         if record.get('kind')=='example':
             claim['selection']=dict(script=record['script'],upstream_example=record['upstream_example'],
